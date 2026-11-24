@@ -1,141 +1,222 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import { EXPERIENCE_STACKS, OPERATIONS_REPOS } from "@/lib/stacks";
+import { CORE, OPERATIONS, EXPERIENCE, LIVE_COUNT, demoLink } from "@/lib/stacks";
 import { DEMO_URL } from "@/lib/site";
 
 export const metadata = {
-  title: "The Stackverse — Open K-12 Operations Software",
+  title: "The Stackverse — Live Demo",
   description:
-    "Modular, district-owned software for K-12 operations. Core and five Operations stacks (business office, purchasing, work orders, facility rentals and capital projects) are running in a live demo.",
+    "Pick a stack and work in it. Core and five Operations stacks (business office, purchasing, work orders, facility rentals and capital projects) run in a live demo district on the real rules. No sign-up, synthetic data.",
 };
 
 function ExtIcon() {
   return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
       <path d="M7 17L17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
+function Chips({ items, tone = "steel" }) {
+  if (!items?.length) return null;
+  return (
+    <ul className="mt-4 flex flex-wrap gap-1.5">
+      {items.map((m) => (
+        <li
+          key={m}
+          className={`text-xs px-2.5 py-1 rounded-full border ${
+            tone === "accent"
+              ? "border-accent/40 text-accent-400 bg-accent/10"
+              : "border-[var(--hairline)] text-steel-300"
+          }`}
+        >
+          {m}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function StackCard({ s, featured = false }) {
+  const live = !!s.live;
+  const body = (
+    <>
+      <div className="flex items-center justify-between">
+        <span className="font-mono text-xs text-steel-400">{s.no}</span>
+        <span className={`pill ${live ? "pill-live" : "pill-progress"}`}>{live ? "Live demo" : "In progress"}</span>
+      </div>
+      <h3 className={`mt-4 font-display font-semibold ${featured ? "text-3xl" : "text-xl"}`}>{s.name}</h3>
+      <div className="mt-1 text-sm text-accent">{s.tag}</div>
+      <p className="mt-3 text-steel-300 text-[0.95rem]">{s.blurb}</p>
+      <Chips items={s.modules} />
+      {s.roles && (
+        <div className="mt-5">
+          <div className="font-mono text-[0.68rem] tracking-[0.2em] uppercase text-steel-400">Sign in as</div>
+          <Chips items={s.roles} tone="accent" />
+        </div>
+      )}
+      {s.tryThis && (
+        <p className="mt-5 text-sm text-steel-200 border-l-2 border-accent/60 pl-3">
+          <span className="text-steel-400">Try this: </span>
+          {s.tryThis}
+        </p>
+      )}
+      <div className="flex-1" />
+      {live && (
+        <div className="mt-6 text-accent text-sm flex items-center gap-1.5 group-hover:gap-3 transition-all">
+          Open the stack <ExtIcon />
+        </div>
+      )}
+    </>
+  );
+  return live ? (
+    <a href={demoLink(s.id)} target="_blank" rel="noreferrer" className="panel panel-hover silver-edge h-full p-7 flex flex-col group">
+      {body}
+    </a>
+  ) : (
+    <div className="panel h-full p-7 flex flex-col opacity-70">{body}</div>
+  );
+}
+
 export default function Stacks() {
-  const live = OPERATIONS_REPOS.filter((r) => r.status === "live").length;
+  const live = OPERATIONS.filter((s) => s.live);
+  const coming = OPERATIONS.filter((s) => !s.live);
   return (
     <div className="wrap py-16 md:py-24">
+      {/* Hero */}
       <Reveal>
-        <div className="eyebrow mb-4">The Stackverse</div>
+        <div className="eyebrow mb-4">The K-12 Operations Stackverse · Live demo</div>
       </Reveal>
       <Reveal delay={60}>
         <h1 className="font-display text-4xl md:text-6xl font-bold max-w-3xl">
-          Open software, one stack at a time.
+          Just keep <span className="gradient-text">stacking.</span>
         </h1>
       </Reveal>
       <Reveal delay={120}>
         <p className="mt-5 text-lg text-steel-300 max-w-2xl">
-          Core and {live} Operations stacks are running today in a live demo district. Open any
-          one to work in it: every screen runs on the real rules, from approval limits and
-          separation of duties to Texas procurement law. The data is synthetic.
+          Pick a stack and work in it. Every screen runs on the real server rules: approval limits,
+          separation of duties, Texas procurement thresholds and the audit log. No sign-up and no
+          password. The district is synthetic, so nothing here is real data.
         </p>
       </Reveal>
       <Reveal delay={160}>
         <div className="mt-7 flex flex-wrap gap-3">
           <a href={DEMO_URL} target="_blank" rel="noreferrer" className="btn btn-primary">
-            Open the live demo <ExtIcon />
+            Open the full demo <ExtIcon />
           </a>
-          <a href={`${DEMO_URL}/#/public`} target="_blank" rel="noreferrer" className="btn btn-ghost">
+          <a href={demoLink("public")} target="_blank" rel="noreferrer" className="btn btn-ghost">
             Public bond dashboard <ExtIcon />
           </a>
         </div>
       </Reveal>
-
-      {/* Experience stacks */}
-      <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {EXPERIENCE_STACKS.map((s, i) => {
-          const body = (
-            <>
-              <div className="absolute -top-16 -right-16 w-40 h-40 rounded-full blur-3xl opacity-20" style={{ background: s.accent }} />
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-xs" style={{ color: s.accent }}>0{i + 1}</span>
-                <span className={`pill ${s.status === "live" ? "pill-live" : "pill-soon"}`}>
-                  {s.status === "live" ? "Live" : "Soon"}
-                </span>
-              </div>
-              <h3 className="mt-5 font-display text-xl font-semibold">{s.name}</h3>
-              <p className="mt-2 text-sm text-steel-300">{s.blurb}</p>
-            </>
-          );
-          return (
-            <Reveal key={s.id} delay={i * 70}>
-              {s.url ? (
-                <a href={s.url} target="_blank" rel="noreferrer" className="panel panel-hover p-6 h-full relative overflow-hidden block">{body}</a>
-              ) : (
-                <div className="panel p-6 h-full relative overflow-hidden">{body}</div>
-              )}
-            </Reveal>
-          );
-        })}
-      </div>
-
-      {/* Operations stacks */}
-      <div className="mt-20">
-        <Reveal>
-          <div className="flex items-end justify-between flex-wrap gap-4 mb-8">
-            <div>
-              <div className="eyebrow mb-2">Operations Stack</div>
-              <h2 className="font-display text-3xl md:text-4xl font-bold">The stacks</h2>
-            </div>
-            <a href={DEMO_URL} target="_blank" rel="noreferrer" className="btn btn-ghost">
-              All stacks in the demo <ExtIcon />
-            </a>
-          </div>
-        </Reveal>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {OPERATIONS_REPOS.map((r, i) => {
-            const isLive = r.status === "live";
-            const body = (
-              <>
-                <div className="flex items-center justify-between">
-                  <span className={`pill ${isLive ? "pill-live" : "pill-progress"}`}>
-                    {isLive ? "Live demo" : "In progress"}
-                  </span>
-                  {isLive && <span className="text-steel-400 group-hover:text-accent transition-colors"><ExtIcon /></span>}
-                </div>
-                <h3 className="mt-4 font-display text-xl font-semibold">{r.name}</h3>
-                {r.tag && <div className="mt-1 text-sm text-accent">{r.tag}</div>}
-                <p className="mt-2 text-sm text-steel-300 flex-1">{r.desc}</p>
-                <div className="mt-4 font-mono text-xs text-steel-400">
-                  {isLive ? "Open the stack →" : "Coming to the demo"}
-                </div>
-              </>
-            );
-            return (
-              <Reveal key={r.slug} delay={(i % 3) * 70}>
-                {isLive ? (
-                  <a href={r.url} target="_blank" rel="noreferrer" className="panel panel-hover h-full p-6 flex flex-col group">{body}</a>
-                ) : (
-                  <div className="panel h-full p-6 flex flex-col opacity-70">{body}</div>
-                )}
-                {r.extra && (
-                  <a href={r.extra.href} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm text-steel-300 hover:text-accent">
-                    {r.extra.label} <ExtIcon />
-                  </a>
-                )}
-              </Reveal>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Teaching/Student note */}
-      <Reveal>
-        <div className="mt-16 panel p-8 text-center">
-          <h3 className="font-display text-2xl font-semibold">Teaching &amp; Student Stacks</h3>
-          <p className="mt-2 text-steel-300 max-w-xl mx-auto">
-            Coming after Operations. Want to help shape them, or sponsor a stack?
-          </p>
-          <Link href="/contact" className="btn btn-ghost mt-5">Get in touch</Link>
+      <Reveal delay={200}>
+        <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm text-steel-400">
+          <Stat n={1 + LIVE_COUNT} label="stacks live" />
+          <Stat n="16" label="demo roles to try" />
+          <Stat n="0" label="passwords" />
         </div>
       </Reveal>
+
+      {/* Layer 1 */}
+      <section className="mt-20">
+        <LayerHead n="1" title="Core Stack" note="The foundation every other stack plugs into." />
+        <Reveal>
+          <StackCard s={CORE} featured />
+        </Reveal>
+      </section>
+
+      {/* Layer 2 */}
+      <section className="mt-20">
+        <LayerHead
+          n="2"
+          title="Operations Stack"
+          note="The day-to-day engine. Each stack stands alone and shares Core's people, records and events."
+        />
+        <div className="grid md:grid-cols-2 gap-5">
+          {live.map((s, i) => (
+            <Reveal key={s.id} delay={(i % 2) * 80}>
+              <StackCard s={s} />
+            </Reveal>
+          ))}
+        </div>
+        <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {coming.map((s, i) => (
+            <Reveal key={s.id} delay={i * 60}>
+              <div className="rounded-xl border border-[var(--hairline)] p-5 h-full">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs text-steel-400">{s.no}</span>
+                  <span className="pill pill-progress">In progress</span>
+                </div>
+                <div className="mt-3 font-display font-semibold text-steel-100">{s.name}</div>
+                <p className="mt-1 text-sm text-steel-400">{s.blurb}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* Layer 3 */}
+      <section className="mt-20">
+        <LayerHead n="3" title="Teaching & Student Stacks" note="Coming after Operations." />
+        <div className="grid sm:grid-cols-2 gap-4">
+          {EXPERIENCE.map((s, i) => (
+            <Reveal key={s.id} delay={i * 70}>
+              <div className="rounded-xl border border-[var(--hairline)] p-6 h-full">
+                <div className="flex items-center justify-between">
+                  <div className="font-display text-lg font-semibold text-steel-100">{s.name}</div>
+                  <span className="pill pill-soon">Planned</span>
+                </div>
+                <p className="mt-2 text-steel-400">{s.blurb}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* How the demo works */}
+      <Reveal>
+        <div className="mt-20 panel silver-edge p-8 md:p-12 grid md:grid-cols-[1.2fr_1fr] gap-10 items-center">
+          <div>
+            <div className="eyebrow mb-3">About the demo</div>
+            <h2 className="font-display text-3xl md:text-4xl font-bold">A whole district, made up.</h2>
+            <p className="mt-4 text-steel-300">
+              Demo ISD has a budget, vendors, contracts, work orders, rentals and a $110 million bond
+              program, all synthetic. The data was created by running real workflows through the same
+              rules a district would use, so approvals, stopped requisitions and overdue work are
+              exactly what the system produced. Switch roles inside any stack to see who can do what.
+            </p>
+          </div>
+          <div className="flex flex-col gap-3">
+            <a href={DEMO_URL} target="_blank" rel="noreferrer" className="btn btn-primary justify-center">
+              Open the full demo <ExtIcon />
+            </a>
+            <Link href="/contact" className="btn btn-ghost justify-center">
+              Ask for a guided walkthrough
+            </Link>
+          </div>
+        </div>
+      </Reveal>
+    </div>
+  );
+}
+
+function LayerHead({ n, title, note }) {
+  return (
+    <Reveal>
+      <div className="mb-6 flex flex-col md:flex-row md:items-baseline gap-x-4 gap-y-1">
+        <span className="eyebrow">Layer {n}</span>
+        <h2 className="font-display text-2xl md:text-3xl font-bold">{title}</h2>
+        <p className="text-steel-400">{note}</p>
+      </div>
+    </Reveal>
+  );
+}
+
+function Stat({ n, label }) {
+  return (
+    <div className="flex items-baseline gap-2">
+      <span className="font-display text-2xl font-bold text-steel-100">{n}</span>
+      <span>{label}</span>
     </div>
   );
 }
