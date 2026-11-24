@@ -2,7 +2,7 @@ import Link from "next/link";
 import HeroCanvas from "@/components/HeroCanvas";
 import Reveal from "@/components/Reveal";
 import SponsorBand from "@/components/SponsorBand";
-import { EXPERIENCE_STACKS } from "@/lib/stacks";
+import { DEMO_URL } from "@/lib/site";
 
 const TOOLS = [
   {
@@ -151,38 +151,18 @@ export default function Home() {
             </div>
           </Reveal>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {EXPERIENCE_STACKS.map((s, i) => (
-              <Reveal key={s.id} delay={i * 70}>
-                <div className="panel p-6 h-full relative overflow-hidden">
-                  <div
-                    className="absolute -top-16 -right-16 w-40 h-40 rounded-full blur-3xl opacity-20"
-                    style={{ background: s.accent }}
-                  />
-                  <div className="flex items-center justify-between">
-                    <span
-                      className="font-mono text-xs"
-                      style={{ color: s.accent }}
-                    >
-                      0{i + 1}
-                    </span>
-                    <span className={`pill ${s.status === "live" ? "pill-live" : "pill-soon"}`}>
-                      {s.status === "live" ? "Live" : "Soon"}
-                    </span>
-                  </div>
-                  <h3 className="mt-5 font-display text-xl font-semibold">{s.name}</h3>
-                  <p className="mt-2 text-sm text-steel-300">{s.blurb}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
           <Reveal delay={120}>
             <div className="mt-10">
-              <Link href="/stacks" className="btn btn-ghost">
-                Browse all stacks on GitHub
-                <Arrow />
-              </Link>
+              <div className="flex flex-wrap gap-3">
+                <Link href="/stacks" className="btn btn-ghost">
+                  Explore the Stackverse
+                  <Arrow />
+                </Link>
+                <a href={DEMO_URL} target="_blank" rel="noreferrer" className="btn btn-primary">
+                  Try the live demo
+                  <Arrow />
+                </a>
+              </div>
             </div>
           </Reveal>
         </div>
