@@ -1,44 +1,75 @@
 import Link from "next/link";
 import HeroCanvas from "@/components/HeroCanvas";
 import Reveal from "@/components/Reveal";
-import SponsorBand from "@/components/SponsorBand";
-import { DEMO_URL } from "@/lib/site";
 
-const TOOLS = [
+const PROBLEMS = [
   {
-    href: "/tools/transportation",
-    name: "Transportation Calculators",
-    desc: "Route cost, cost-per-rider, and fleet replacement scenarios in seconds.",
-    tag: "Calculators",
-    icon: "bus",
+    t: "Rented, not owned",
+    d: "Most districts lease their operations software year after year. Prices rise, contracts renew, and the district never owns what it pays for.",
   },
   {
-    href: "/tools/bond-dashboard",
-    name: "Bond Project Dashboard",
-    desc: "Track program budget, spend, and completion across every capital project.",
-    tag: "Dashboard",
-    icon: "chart",
+    t: "A dozen systems that don't talk",
+    d: "Purchasing, maintenance, rentals, construction and finance each live in a separate product. Staff re-key the same data and reconcile it by hand.",
   },
   {
-    href: "/tools/safety",
-    name: "School Safety Tools",
-    desc: "Emergency supply math, reunification throughput, and drill compliance tracking.",
-    tag: "Safety",
-    icon: "shield",
+    t: "Rules enforced by memory",
+    d: "Procurement thresholds, approval limits and separation of duties depend on people catching mistakes, and audit findings show up after the money is spent.",
   },
   {
-    href: "/tools/resources",
-    name: "Resource Library",
-    desc: "A searchable, TASBO-style library of Texas K-12 operations references.",
-    tag: "Library",
-    icon: "book",
+    t: "Data locked in someone else's system",
+    d: "Your records sit in a vendor's format on a vendor's server. Leaving means a costly migration, so districts stay.",
   },
+];
+
+const BELIEFS = [
+  {
+    t: "Districts should own their systems",
+    d: "Open code the district can run, change and keep. No per-seat license and no lock-in. The data stays the district's.",
+  },
+  {
+    t: "Built by the people who run operations",
+    d: "Designed by school operations leaders around the work as it really happens: the approvals, the audits and the board meeting.",
+  },
+  {
+    t: "The rules belong in the system",
+    d: "Approval limits, separation of duties, Texas procurement and construction law, and a tamper-evident audit log are built into every screen.",
+  },
+  {
+    t: "What one district builds, every district gets",
+    d: "Improvements are shared. A fix made for one district's workflow is available to the next one free.",
+  },
+];
+
+const STEPS = [
+  {
+    n: "01",
+    t: "Start with Core",
+    d: "One foundation for people, the org chart, approval paths, settings and the audit log. Set it up once and every stack uses it.",
+  },
+  {
+    n: "02",
+    t: "Add the stacks you need",
+    d: "Business office, purchasing, maintenance, facility rentals, capital projects. Each one stands alone and shares Core's records and rules.",
+  },
+  {
+    n: "03",
+    t: "Run it where you choose",
+    d: "In the cloud for a pilot, or on the district's own server so student and staff records stay behind the district firewall.",
+  },
+];
+
+const AUDIENCE = [
+  { r: "Chief Financial Officer", d: "Budget checks before approval, three-way match, payment runs and a clean audit trail." },
+  { r: "Chief Operations Officer", d: "Work orders, campus condition, rentals and the bond program in one place." },
+  { r: "Chief Technology Officer", d: "Open code, one database, row-level security and no new vendor to integrate." },
+  { r: "Chief Human Resources Officer", d: "One record per employee, roles that drive approvals, and credential tracking next." },
+  { r: "Board and community", d: "A public bond dashboard and monthly reports that show where the money went." },
 ];
 
 export default function Home() {
   return (
     <>
-      {/* ---------------- HERO ---------------- */}
+      {/* ---------------- HERO: the mission ---------------- */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <HeroCanvas />
@@ -46,7 +77,7 @@ export default function Home() {
         <div className="wrap pt-20 pb-24 md:pt-28 md:pb-32 grid lg:grid-cols-[1.1fr_0.9fr] gap-16 items-center">
           <div>
             <Reveal>
-              <div className="eyebrow mb-5">The K-12 Operations Stackverse</div>
+              <div className="eyebrow mb-5">Open software for public schools</div>
             </Reveal>
             <Reveal delay={80}>
               <h1 className="font-display text-[clamp(2.6rem,6vw,4.6rem)] font-extrabold leading-[1.02]">
@@ -56,27 +87,20 @@ export default function Home() {
             </Reveal>
             <Reveal delay={160}>
               <p className="mt-6 text-lg text-steel-300 max-w-xl">
-                Free, open operations tools built for the people who actually run
-                school districts. Calculators, dashboards, and references you can
-                use today — and source code you can own forever.
+                K12 Stack is building the operations software public education should have had all
+                along: open, integrated and owned by the districts that use it. Every dollar a
+                district stops spending on licenses is a dollar it can spend on students.
               </p>
             </Reveal>
             <Reveal delay={240}>
               <div className="mt-9 flex flex-wrap gap-3">
-                <Link href="/tools" className="btn btn-primary">
-                  Open the Knowledge Stack
+                <Link href="/stacks" className="btn btn-primary">
+                  See it working
                   <Arrow />
                 </Link>
-                <Link href="/stacks" className="btn btn-ghost">
-                  Explore the Stackverse
+                <Link href="/about" className="btn btn-ghost">
+                  Read the mission
                 </Link>
-              </div>
-            </Reveal>
-            <Reveal delay={320}>
-              <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-steel-400">
-                <Stat n="4" label="live tools" />
-                <Stat n="9" label="operations stacks" />
-                <Stat n="100%" label="free & open" />
               </div>
             </Reveal>
           </div>
@@ -88,87 +112,134 @@ export default function Home() {
         <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[var(--hairline-strong)] to-transparent" />
       </section>
 
-      {/* ---------------- KNOWLEDGE STACK ---------------- */}
+      {/* ---------------- THE PROBLEM ---------------- */}
       <section className="py-20 md:py-28">
         <div className="wrap">
           <Reveal>
-            <div className="eyebrow mb-4">The Knowledge Stack</div>
+            <div className="eyebrow mb-4">Why we exist</div>
           </Reveal>
           <Reveal delay={60}>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-              <h2 className="font-display text-4xl md:text-5xl font-bold max-w-2xl">
-                Tools you can use right now.
+            <div className="grid md:grid-cols-[1fr_1fr] gap-6 items-end mb-12">
+              <h2 className="font-display text-4xl md:text-5xl font-bold">
+                Districts pay too much for software they don&rsquo;t control.
               </h2>
-              <p className="text-steel-300 max-w-md">
-                No login, no license, no sales call. Every tool runs in your
-                browser and is free for any district to use.
+              <p className="text-steel-300">
+                The work that keeps schools open (paying vendors, fixing buildings, renting gyms,
+                building new campuses) runs on fragmented, rented systems. That costs money, time
+                and trust.
               </p>
             </div>
           </Reveal>
-
           <div className="grid sm:grid-cols-2 gap-5">
-            {TOOLS.map((t, i) => (
-              <Reveal key={t.href} delay={i * 80}>
-                <Link href={t.href} className="panel panel-hover silver-edge block p-7 h-full group">
-                  <div className="flex items-start justify-between">
-                    <div className="w-12 h-12 rounded-xl bg-accent/10 border border-accent/30 grid place-items-center text-accent">
-                      <Icon name={t.icon} />
-                    </div>
-                    <span className="pill pill-live">Live</span>
-                  </div>
-                  <div className="mt-6 font-mono text-xs tracking-widest uppercase text-accent">
-                    {t.tag}
-                  </div>
-                  <h3 className="mt-2 font-display text-2xl font-semibold">{t.name}</h3>
-                  <p className="mt-2 text-steel-300">{t.desc}</p>
-                  <div className="mt-5 text-accent text-sm flex items-center gap-1.5 group-hover:gap-3 transition-all">
-                    Open tool <Arrow />
-                  </div>
-                </Link>
+            {PROBLEMS.map((p, i) => (
+              <Reveal key={p.t} delay={i * 70}>
+                <div className="panel p-7 h-full">
+                  <h3 className="font-display text-xl font-semibold">{p.t}</h3>
+                  <p className="mt-2 text-steel-300">{p.d}</p>
+                </div>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ---------------- STACKVERSE OVERVIEW ---------------- */}
-      <section className="py-12 md:py-20 border-y border-[var(--hairline)] bg-ink-950/40">
+      {/* ---------------- MISSION STATEMENT ---------------- */}
+      <section className="py-16 md:py-24 border-y border-[var(--hairline)] bg-ink-950/40">
         <div className="wrap">
           <Reveal>
-            <div className="eyebrow mb-4">The Stackverse</div>
-          </Reveal>
-          <Reveal delay={60}>
-            <div className="grid md:grid-cols-[1fr_1fr] gap-6 items-end mb-12">
-              <h2 className="font-display text-4xl md:text-5xl font-bold">
-                Just keep stacking.
-              </h2>
-              <p className="text-steel-300">
-                Districts deserve technology they own, control, and shape. The
-                Stackverse is a set of modular, open systems — each one solves a
-                real operational problem, and they snap together into the
-                platform your district actually needs.
+            <div className="max-w-4xl mx-auto text-center">
+              <div className="eyebrow mb-6">Our mission</div>
+              <p className="font-display text-3xl md:text-5xl font-bold leading-[1.15]">
+                Give every school district technology it{" "}
+                <span className="gradient-text">owns, controls and shapes</span>, so more of
+                every public dollar reaches the classroom.
               </p>
-            </div>
-          </Reveal>
-
-          <Reveal delay={120}>
-            <div className="mt-10">
-              <div className="flex flex-wrap gap-3">
-                <Link href="/stacks" className="btn btn-ghost">
-                  Explore the Stackverse
-                  <Arrow />
-                </Link>
-                <a href={DEMO_URL} target="_blank" rel="noreferrer" className="btn btn-primary">
-                  Try the live demo
-                  <Arrow />
-                </a>
-              </div>
             </div>
           </Reveal>
         </div>
       </section>
 
-      <SponsorBand />
+      {/* ---------------- WHAT WE BELIEVE ---------------- */}
+      <section className="py-20 md:py-28">
+        <div className="wrap">
+          <Reveal>
+            <div className="eyebrow mb-4">What we believe</div>
+          </Reveal>
+          <Reveal delay={60}>
+            <h2 className="font-display text-4xl md:text-5xl font-bold max-w-3xl mb-12">
+              Four commitments behind every line of code.
+            </h2>
+          </Reveal>
+          <div className="grid sm:grid-cols-2 gap-5">
+            {BELIEFS.map((b, i) => (
+              <Reveal key={b.t} delay={i * 70}>
+                <div className="panel silver-edge p-7 h-full">
+                  <div className="font-mono text-accent text-sm">0{i + 1}</div>
+                  <h3 className="mt-3 font-display text-2xl font-semibold">{b.t}</h3>
+                  <p className="mt-2 text-steel-300">{b.d}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------- HOW IT WORKS ---------------- */}
+      <section className="py-16 md:py-24 border-y border-[var(--hairline)] bg-ink-950/40">
+        <div className="wrap">
+          <Reveal>
+            <div className="eyebrow mb-4">How it works</div>
+          </Reveal>
+          <Reveal delay={60}>
+            <h2 className="font-display text-4xl md:text-5xl font-bold max-w-3xl mb-12">
+              Just keep stacking.
+            </h2>
+          </Reveal>
+          <div className="grid md:grid-cols-3 gap-5">
+            {STEPS.map((s, i) => (
+              <Reveal key={s.n} delay={i * 80}>
+                <div className="panel p-7 h-full">
+                  <div className="font-mono text-accent text-sm">{s.n}</div>
+                  <h3 className="mt-3 font-display text-2xl font-semibold">{s.t}</h3>
+                  <p className="mt-2 text-steel-300">{s.d}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal delay={200}>
+            <div className="mt-10">
+              <Link href="/stacks" className="btn btn-ghost">
+                Explore the Stackverse
+                <Arrow />
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ---------------- WHO IT SERVES ---------------- */}
+      <section className="py-20 md:py-28">
+        <div className="wrap">
+          <Reveal>
+            <div className="eyebrow mb-4">Who it serves</div>
+          </Reveal>
+          <Reveal delay={60}>
+            <h2 className="font-display text-4xl md:text-5xl font-bold max-w-3xl mb-12">
+              Built for the cabinet, and the people they answer to.
+            </h2>
+          </Reveal>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {AUDIENCE.map((a, i) => (
+              <Reveal key={a.r} delay={(i % 3) * 70}>
+                <div className="rounded-xl border border-[var(--hairline)] p-6 h-full">
+                  <div className="font-display text-lg font-semibold text-steel-100">{a.r}</div>
+                  <p className="mt-1.5 text-steel-300">{a.d}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ---------------- CTA ---------------- */}
       <section className="pb-28">
@@ -177,15 +248,15 @@ export default function Home() {
             <div className="panel silver-edge p-10 md:p-16 text-center relative overflow-hidden">
               <div className="absolute inset-0 -z-10 opacity-40 bg-[radial-gradient(600px_300px_at_50%_-20%,rgba(77,159,255,0.35),transparent)]" />
               <h2 className="font-display text-3xl md:text-5xl font-bold max-w-3xl mx-auto">
-                Built by operators. Free for every district.
+                Built by operators. Owned by districts.
               </h2>
               <p className="mt-5 text-steel-300 max-w-xl mx-auto">
-                Use the tools, fork the code, and help build the operations layer
-                public education should have had all along.
+                We are looking for founding districts to pilot the stacks, shape what comes next and
+                share what they build.
               </p>
               <div className="mt-8 flex flex-wrap gap-3 justify-center">
-                <Link href="/tools" className="btn btn-primary">Start with the tools<Arrow /></Link>
-                <Link href="/about" className="btn btn-ghost">Read the mission</Link>
+                <Link href="/contact" className="btn btn-primary">Become a founding district<Arrow /></Link>
+                <Link href="/stacks" className="btn btn-ghost">Try the live demo</Link>
               </div>
             </div>
           </Reveal>
@@ -197,15 +268,6 @@ export default function Home() {
 
 /* ---------------- small pieces ---------------- */
 
-function Stat({ n, label }) {
-  return (
-    <div className="flex items-baseline gap-2">
-      <span className="font-display text-2xl font-bold text-steel-100">{n}</span>
-      <span>{label}</span>
-    </div>
-  );
-}
-
 function Arrow() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -216,10 +278,10 @@ function Arrow() {
 
 function FloatingStack() {
   const layers = [
-    { y: 0, c: "#7CC4FF", d: "0s", label: "Knowledge" },
+    { y: 0, c: "#7CC4FF", d: "0s", label: "Teaching & Student" },
     { y: 46, c: "#4D9FFF", d: "0.6s", label: "Operations" },
     { y: 92, c: "#2E7BE0", d: "1.2s", label: "Core" },
-    { y: 138, c: "#9AA7B8", d: "1.8s", label: "Data" },
+    { y: 138, c: "#9AA7B8", d: "1.8s", label: "Your data" },
   ];
   return (
     <div className="relative h-[420px] w-full">
@@ -227,32 +289,10 @@ function FloatingStack() {
         {layers.map((l, i) => (
           <g key={i} className="stack-layer" style={{ animationDelay: l.d }}>
             <g transform={`translate(40 ${30 + l.y})`}>
-              <path
-                d="M140 0 L280 56 L140 112 L0 56 Z"
-                fill={l.c}
-                opacity={0.16}
-                stroke={l.c}
-                strokeOpacity="0.6"
-              />
-              <path
-                d="M0 56 L140 112 L140 132 L0 76 Z"
-                fill={l.c}
-                opacity={0.28}
-              />
-              <path
-                d="M280 56 L140 112 L140 132 L280 76 Z"
-                fill={l.c}
-                opacity={0.14}
-              />
-              <text
-                x="140"
-                y="60"
-                textAnchor="middle"
-                fontFamily="var(--font-mono)"
-                fontSize="13"
-                fill="#EAF0F8"
-                opacity="0.85"
-              >
+              <path d="M140 0 L280 56 L140 112 L0 56 Z" fill={l.c} opacity={0.16} stroke={l.c} strokeOpacity="0.6" />
+              <path d="M0 56 L140 112 L140 132 L0 76 Z" fill={l.c} opacity={0.28} />
+              <path d="M280 56 L140 112 L140 132 L280 76 Z" fill={l.c} opacity={0.14} />
+              <text x="140" y="60" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="13" fill="#EAF0F8" opacity="0.85">
                 {l.label}
               </text>
             </g>
@@ -261,40 +301,4 @@ function FloatingStack() {
       </svg>
     </div>
   );
-}
-
-function Icon({ name }) {
-  const common = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round" };
-  switch (name) {
-    case "bus":
-      return (
-        <svg {...common}>
-          <rect x="3" y="5" width="18" height="12" rx="2" />
-          <path d="M3 11h18M7 17v2M17 17v2M7 8h4" />
-          <circle cx="7.5" cy="17.5" r="0.5" /><circle cx="16.5" cy="17.5" r="0.5" />
-        </svg>
-      );
-    case "chart":
-      return (
-        <svg {...common}>
-          <path d="M4 19V5M4 19h16M8 16v-4M12 16V8M16 16v-6" />
-        </svg>
-      );
-    case "shield":
-      return (
-        <svg {...common}>
-          <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" />
-          <path d="M9 12l2 2 4-4" />
-        </svg>
-      );
-    case "book":
-      return (
-        <svg {...common}>
-          <path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2V5z" />
-          <path d="M19 19H6a2 2 0 00-2 2" />
-        </svg>
-      );
-    default:
-      return null;
-  }
 }
