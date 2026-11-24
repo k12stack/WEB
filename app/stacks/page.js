@@ -134,7 +134,11 @@ export default function Stacks() {
         />
         <div className="grid md:grid-cols-2 gap-5">
           {live.map((s, i) => (
-            <Reveal key={s.id} delay={(i % 2) * 80}>
+            <Reveal
+              key={s.id}
+              delay={(i % 2) * 80}
+              className={live.length % 2 === 1 && i === live.length - 1 ? "md:col-span-2" : ""}
+            >
               <StackCard s={s} />
             </Reveal>
           ))}
