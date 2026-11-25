@@ -161,7 +161,9 @@ export default function About() {
             <Reveal key={c.id} delay={(i % 3) * 70}>
               <div className="panel p-6 h-full">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono text-steel-300 border border-[var(--hairline)] rounded-full px-2 py-0.5">{c.short}</span>
+                  {c.short !== c.title && (
+                    <span className="text-xs font-mono text-steel-300 border border-[var(--hairline)] rounded-full px-2 py-0.5">{c.short}</span>
+                  )}
                   <span className="font-display font-semibold text-steel-100">{c.title}</span>
                 </div>
                 <ul className="mt-4 space-y-2">
