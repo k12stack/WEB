@@ -1,17 +1,22 @@
 import Link from "next/link";
 import { NAV, SITE } from "@/lib/site";
 
+const LEGAL = [
+  { label: "Terms of Service", href: "/terms" },
+  { label: "Privacy Policy", href: "/privacy" },
+];
+
 export default function Footer() {
   return (
     <footer className="mt-24 border-t border-[var(--hairline)] bg-ink-950/60">
-      <div className="wrap py-14 grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="wrap py-14 grid gap-10 sm:grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <div className="font-display text-xl font-bold">
             K12<span className="text-accent">Stack</span>
           </div>
           <p className="mt-3 text-steel-300 max-w-sm">{SITE.tagline}</p>
           <p className="mt-4 text-sm text-steel-400 max-w-sm">
-            Free, open operations tools for K-12 school districts. Built by operators, for operators.
+            Open, district-owned operations software for K-12 school districts. Built by operators, for operators.
           </p>
         </div>
 
@@ -37,22 +42,37 @@ export default function Footer() {
               </a>
             </li>
             <li>
-              <a href={SITE.socials.linkedin} target="_blank" rel="noreferrer" className="text-steel-300 hover:text-steel-100 transition-colors">
-                LinkedIn
-              </a>
-            </li>
-            <li>
               <a href={`mailto:${SITE.email}`} className="text-steel-300 hover:text-steel-100 transition-colors">
                 {SITE.email}
               </a>
             </li>
           </ul>
         </div>
+
+        <div>
+          <div className="eyebrow mb-4">Legal</div>
+          <ul className="space-y-2.5">
+            {LEGAL.map((i) => (
+              <li key={i.href}>
+                <Link href={i.href} className="text-steel-300 hover:text-steel-100 transition-colors">
+                  {i.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
       <div className="border-t border-[var(--hairline)]">
         <div className="wrap py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-steel-400">
           <span>© {new Date().getFullYear()} {SITE.name}. Open and free for districts.</span>
-          <span className="font-mono text-xs">{SITE.domain}</span>
+          <span className="flex items-center gap-4">
+            {LEGAL.map((i) => (
+              <Link key={i.href} href={i.href} className="hover:text-steel-100 transition-colors">
+                {i.label}
+              </Link>
+            ))}
+            <span className="font-mono text-xs">{SITE.domain}</span>
+          </span>
         </div>
       </div>
     </footer>
