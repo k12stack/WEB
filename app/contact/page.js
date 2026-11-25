@@ -1,7 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { SITE } from "@/lib/site";
+import { SITE, DEMO_URL } from "@/lib/site";
+
+const TOPICS = [
+  "General",
+  "Become a founding district",
+  "Help shape a coming stack (HR, IT, governance, communications)",
+  "Contributing code",
+  "Sponsorship",
+  "Feedback on a tool",
+];
 
 export default function Contact() {
   const [name, setName] = useState("");
@@ -26,6 +35,10 @@ export default function Contact() {
         </p>
 
         <div className="mt-10 space-y-4">
+          <a href={`${DEMO_URL}/#/start`} className="panel panel-hover p-5 flex items-center gap-4 block">
+            <span className="w-10 h-10 rounded-lg bg-accent/10 border border-accent/30 grid place-items-center text-accent">→</span>
+            <span><div className="text-xs text-steel-400 font-mono uppercase tracking-wider">Free cloud pilot</div><div className="text-steel-100">Start your district now</div></span>
+          </a>
           <a href={`mailto:${SITE.email}`} className="panel panel-hover p-5 flex items-center gap-4 block">
             <span className="w-10 h-10 rounded-lg bg-accent/10 border border-accent/30 grid place-items-center text-accent">@</span>
             <span><div className="text-xs text-steel-400 font-mono uppercase tracking-wider">Email</div><div className="text-steel-100">{SITE.email}</div></span>
@@ -50,11 +63,9 @@ export default function Contact() {
           <label className="block">
             <span className="text-sm text-steel-300">Topic</span>
             <select value={topic} onChange={(e) => setTopic(e.target.value)} className="field mt-1.5">
-              <option>General</option>
-              <option>District pilot</option>
-              <option>Contributing code</option>
-              <option>Sponsorship</option>
-              <option>Feedback on a tool</option>
+              {TOPICS.map((t) => (
+                <option key={t}>{t}</option>
+              ))}
             </select>
           </label>
           <label className="block">
@@ -64,10 +75,7 @@ export default function Contact() {
           <a href={mailto} className="btn btn-primary w-full justify-center">
             Send message
           </a>
-          <p className="text-xs text-steel-400 text-center">
-            Opens your email app. To wire up a hosted form later, drop in a
-            Formspree or API route — this stays dependency-free for now.
-          </p>
+          <p className="text-xs text-steel-400 text-center">Opens your email app with your message ready to send.</p>
         </div>
       </div>
     </div>
