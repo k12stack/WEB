@@ -1,12 +1,12 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import { CORE, OPERATIONS, EXPERIENCE, LIVE_COUNT, demoLink } from "@/lib/stacks";
+import { CORE, OPERATIONS, EXPERIENCE, LIVE_COUNT, CHIEFS, chiefOf, demoLink } from "@/lib/stacks";
 import { DEMO_URL } from "@/lib/site";
 
 export const metadata = {
   title: "The Stackverse — Live Demo",
   description:
-    "Pick a stack and work in it. Core and five Operations stacks (business office, purchasing, work orders, facility rentals and capital projects) run in a live demo district on the real rules. No sign-up, synthetic data.",
+    "Pick a stack and work in it. Core and four Operations stacks (finance and business office with purchasing, work orders, facility rentals and capital projects) run in a live demo district on the real rules. No sign-up, synthetic data.",
 };
 
 function ExtIcon() {
@@ -43,7 +43,10 @@ function StackCard({ s, featured = false }) {
     <>
       <div className="flex items-center justify-between">
         <span className="font-mono text-xs text-steel-400">{s.no}</span>
-        <span className={`pill ${live ? "pill-live" : "pill-progress"}`}>{live ? "Live demo" : "In progress"}</span>
+        <span className="flex items-center gap-2">
+          {chiefOf(s) && <span className="text-xs font-mono text-steel-300 border border-[var(--hairline)] rounded-full px-2 py-0.5">{chiefOf(s).short}</span>}
+          <span className={`pill ${live ? "pill-live" : "pill-progress"}`}>{live ? "Live demo" : "Coming soon"}</span>
+        </span>
       </div>
       <h3 className={`mt-4 font-display font-semibold ${featured ? "text-3xl" : "text-xl"}`}>{s.name}</h3>
       <div className="mt-1 text-sm text-accent">{s.tag}</div>
@@ -130,7 +133,7 @@ export default function Stacks() {
         <LayerHead
           n="2"
           title="Operations Stack"
-          note="The day-to-day engine. Each stack stands alone and shares Core's people, records and events."
+          note="The day-to-day engine. Each stack belongs to one chief, and no two stacks share a screen or a department. They work together through Core's people, records and events."
         />
         <div className="grid md:grid-cols-2 gap-5">
           {live.map((s, i) => (
@@ -143,20 +146,46 @@ export default function Stacks() {
             </Reveal>
           ))}
         </div>
-        <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {coming.map((s, i) => (
             <Reveal key={s.id} delay={i * 60}>
               <div className="rounded-xl border border-[var(--hairline)] p-5 h-full">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs text-steel-400">{s.no}</span>
-                  <span className="pill pill-progress">In progress</span>
+                  <span className="pill pill-progress">Coming soon</span>
                 </div>
+                <div className="mt-2 text-xs font-mono text-steel-400">{chiefOf(s)?.title}</div>
                 <div className="mt-3 font-display font-semibold text-steel-100">{s.name}</div>
                 <p className="mt-1 text-sm text-steel-400">{s.blurb}</p>
               </div>
             </Reveal>
           ))}
         </div>
+        <Reveal>
+          <div className="mt-10 panel p-6 overflow-x-auto">
+            <div className="eyebrow mb-4">Who owns what</div>
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="text-left text-steel-400">
+                  <th className="py-2 pr-4 font-medium">Chief</th>
+                  <th className="py-2 font-medium">Stacks</th>
+                </tr>
+              </thead>
+              <tbody>
+                {CHIEFS.map((c) => (
+                  <tr key={c.id} className="border-t border-[var(--hairline)] align-top">
+                    <td className="py-2.5 pr-4 text-steel-100 whitespace-nowrap">{c.title}</td>
+                    <td className="py-2.5 text-steel-300">
+                      {OPERATIONS.filter((s) => s.chief === c.id)
+                        .map((s) => s.name + (s.live ? "" : " (coming soon)"))
+                        .join(", ")}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Reveal>
       </section>
 
       {/* Layer 3 */}

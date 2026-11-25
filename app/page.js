@@ -49,7 +49,7 @@ const STEPS = [
   {
     n: "02",
     t: "Add the stacks you need",
-    d: "Business office, purchasing, maintenance, facility rentals, capital projects. Each one stands alone and shares Core's records and rules.",
+    d: "Finance and business office (with purchasing), maintenance, facility rentals, capital projects. Each stack has one owning chief and shares Core's records and rules.",
   },
   {
     n: "03",
