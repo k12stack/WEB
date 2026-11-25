@@ -1,6 +1,7 @@
 import Link from "next/link";
 import HeroCanvas from "@/components/HeroCanvas";
 import Reveal from "@/components/Reveal";
+import { DEMO_URL } from "@/lib/site";
 
 const PROBLEMS = [
   {
@@ -9,7 +10,7 @@ const PROBLEMS = [
   },
   {
     t: "A dozen systems that don't talk",
-    d: "Purchasing, maintenance, rentals, construction and finance each live in a separate product. Staff re-key the same data and reconcile it by hand.",
+    d: "Purchasing, finance, maintenance, rentals, construction and HR each live in a separate product. Staff re-key the same data and reconcile it by hand.",
   },
   {
     t: "Rules enforced by memory",
@@ -58,11 +59,15 @@ const STEPS = [
   },
 ];
 
+// The cabinet: each chief owns one or more stacks, and no stack has two owners.
 const AUDIENCE = [
-  { r: "Chief Financial Officer", d: "Budget checks before approval, three-way match, payment runs and a clean audit trail." },
-  { r: "Chief Operations Officer", d: "Work orders, campus condition, rentals and the bond program in one place." },
-  { r: "Chief Technology Officer", d: "Open code, one database, row-level security and no new vendor to integrate." },
-  { r: "Chief Human Resources Officer", d: "One record per employee, roles that drive approvals, and credential tracking next." },
+  { r: "Superintendent", d: "One picture of the district's operations, with every official action approved by the right person and logged." },
+  { r: "Chief Financial Officer", d: "Finance and Business Office Stack: purchasing checked against contracts and budget, three-way match, payment runs and the ledger." },
+  { r: "Chief Operations Officer", d: "Work orders, facility rentals and the bond program today. Energy and transportation next." },
+  { r: "Chief Human Resources Officer", d: "Human Resource Stack, next to launch: credentials, clearances, positions and onboarding on one employee record." },
+  { r: "Chief Technology Officer", d: "Open code, one database and row-level security now. An Information Technology Stack for help desk, devices and E-Rate is coming." },
+  { r: "Chief of Staff", d: "Board and Governance Stack, coming: agendas, votes, policy, public information requests and records retention." },
+  { r: "Chief Communications Officer", d: "Communications Stack, coming: templated, multi-channel district messages and notifications." },
   { r: "Board and community", d: "A public bond dashboard and monthly reports that show where the money went." },
 ];
 
@@ -228,9 +233,9 @@ export default function Home() {
               Built for the cabinet, and the people they answer to.
             </h2>
           </Reveal>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {AUDIENCE.map((a, i) => (
-              <Reveal key={a.r} delay={(i % 3) * 70}>
+              <Reveal key={a.r} delay={(i % 4) * 70}>
                 <div className="rounded-xl border border-[var(--hairline)] p-6 h-full">
                   <div className="font-display text-lg font-semibold text-steel-100">{a.r}</div>
                   <p className="mt-1.5 text-steel-300">{a.d}</p>
@@ -256,6 +261,7 @@ export default function Home() {
               </p>
               <div className="mt-8 flex flex-wrap gap-3 justify-center">
                 <Link href="/contact" className="btn btn-primary">Become a founding district<Arrow /></Link>
+                <a href={`${DEMO_URL}/#/start`} className="btn btn-ghost">Start a free pilot</a>
                 <Link href="/stacks" className="btn btn-ghost">Try the live demo</Link>
               </div>
             </div>
