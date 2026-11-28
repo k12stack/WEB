@@ -1,6 +1,8 @@
 import Link from "next/link";
-import HeroCanvas from "@/components/HeroCanvas";
+import { ArrowRight } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import StackDiagram from "@/components/StackDiagram";
+import { buttonVariants } from "@/components/ui/button";
 import { DEMO_URL } from "@/lib/site";
 
 const PROBLEMS = [
@@ -43,17 +45,17 @@ const BELIEFS = [
 
 const STEPS = [
   {
-    n: "01",
+    n: "1",
     t: "Start with Core",
     d: "One foundation for people, the org chart, approval paths, settings and the audit log. Set it up once and every stack uses it.",
   },
   {
-    n: "02",
+    n: "2",
     t: "Add the stacks you need",
     d: "Finance and business office (with purchasing), maintenance, facility rentals, capital projects and human resources. Your district decides who runs each one, and every stack shares Core's records and rules.",
   },
   {
-    n: "03",
+    n: "3",
     t: "Run it where you choose",
     d: "In the cloud for a pilot, or on the district's own server so student and staff records stay behind the district firewall.",
   },
@@ -74,242 +76,157 @@ const AUDIENCE = [
 export default function Home() {
   return (
     <>
-      {/* ---------------- HERO: the mission ---------------- */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 -z-10">
-          <HeroCanvas />
-        </div>
-        <div className="wrap pt-20 pb-24 md:pt-28 md:pb-32 grid lg:grid-cols-[1.1fr_0.9fr] gap-16 items-center">
+      {/* Hero: the mission, with the stack itself as the picture */}
+      <section className="border-b border-line">
+        <div className="wrap grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           <div>
-            <Reveal>
-              <div className="eyebrow mb-5">Open software for public schools</div>
-            </Reveal>
-            <Reveal delay={80}>
-              <h1 className="font-display text-[clamp(2.6rem,6vw,4.6rem)] font-extrabold leading-[1.02]">
-                Invest in <span className="gradient-text">students</span>,
-                <br /> not systems.
-              </h1>
-            </Reveal>
-            <Reveal delay={160}>
-              <p className="mt-6 text-lg text-steel-300 max-w-xl">
-                K12 Stack is building the operations software public education should have had all
-                along: open, integrated and owned by the districts that use it. Every dollar a
-                district stops spending on licenses is a dollar it can spend on students.
-              </p>
-            </Reveal>
-            <Reveal delay={240}>
-              <div className="mt-9 flex flex-wrap gap-3">
-                <Link href="/stacks" className="btn btn-primary">
-                  See it working
-                  <Arrow />
-                </Link>
-                <Link href="/about" className="btn btn-ghost">
-                  Read the mission
-                </Link>
-              </div>
-            </Reveal>
-          </div>
-
-          <Reveal delay={200} className="hidden lg:block">
-            <FloatingStack />
-          </Reveal>
-        </div>
-        <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[var(--hairline-strong)] to-transparent" />
-      </section>
-
-      {/* ---------------- THE PROBLEM ---------------- */}
-      <section className="py-20 md:py-28">
-        <div className="wrap">
-          <Reveal>
-            <div className="eyebrow mb-4">Why we exist</div>
-          </Reveal>
-          <Reveal delay={60}>
-            <div className="grid md:grid-cols-[1fr_1fr] gap-6 items-end mb-12">
-              <h2 className="font-display text-4xl md:text-5xl font-bold">
-                Districts pay too much for software they don&rsquo;t control.
-              </h2>
-              <p className="text-steel-300">
-                The work that keeps schools open (paying vendors, fixing buildings, renting gyms,
-                building new campuses) runs on fragmented, rented systems. That costs money, time
-                and trust.
-              </p>
-            </div>
-          </Reveal>
-          <div className="grid sm:grid-cols-2 gap-5">
-            {PROBLEMS.map((p, i) => (
-              <Reveal key={p.t} delay={i * 70}>
-                <div className="panel p-7 h-full">
-                  <h3 className="font-display text-xl font-semibold">{p.t}</h3>
-                  <p className="mt-2 text-steel-300">{p.d}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------------- MISSION STATEMENT ---------------- */}
-      <section className="py-16 md:py-24 border-y border-[var(--hairline)] bg-ink-950/40">
-        <div className="wrap">
-          <Reveal>
-            <div className="max-w-4xl mx-auto text-center">
-              <div className="eyebrow mb-6">Our mission</div>
-              <p className="font-display text-3xl md:text-5xl font-bold leading-[1.15]">
-                Give every school district technology it{" "}
-                <span className="gradient-text">owns, controls and shapes</span>, so more of
-                every public dollar reaches the classroom.
-              </p>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ---------------- WHAT WE BELIEVE ---------------- */}
-      <section className="py-20 md:py-28">
-        <div className="wrap">
-          <Reveal>
-            <div className="eyebrow mb-4">What we believe</div>
-          </Reveal>
-          <Reveal delay={60}>
-            <h2 className="font-display text-4xl md:text-5xl font-bold max-w-3xl mb-12">
-              Four commitments behind every line of code.
-            </h2>
-          </Reveal>
-          <div className="grid sm:grid-cols-2 gap-5">
-            {BELIEFS.map((b, i) => (
-              <Reveal key={b.t} delay={i * 70}>
-                <div className="panel silver-edge p-7 h-full">
-                  <div className="font-mono text-accent text-sm">0{i + 1}</div>
-                  <h3 className="mt-3 font-display text-2xl font-semibold">{b.t}</h3>
-                  <p className="mt-2 text-steel-300">{b.d}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------------- HOW IT WORKS ---------------- */}
-      <section className="py-16 md:py-24 border-y border-[var(--hairline)] bg-ink-950/40">
-        <div className="wrap">
-          <Reveal>
-            <div className="eyebrow mb-4">How it works</div>
-          </Reveal>
-          <Reveal delay={60}>
-            <h2 className="font-display text-4xl md:text-5xl font-bold max-w-3xl mb-12">
-              Just keep stacking.
-            </h2>
-          </Reveal>
-          <div className="grid md:grid-cols-3 gap-5">
-            {STEPS.map((s, i) => (
-              <Reveal key={s.n} delay={i * 80}>
-                <div className="panel p-7 h-full">
-                  <div className="font-mono text-accent text-sm">{s.n}</div>
-                  <h3 className="mt-3 font-display text-2xl font-semibold">{s.t}</h3>
-                  <p className="mt-2 text-steel-300">{s.d}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-          <Reveal delay={200}>
-            <div className="mt-10">
-              <Link href="/stacks" className="btn btn-ghost">
-                Explore the Stackverse
-                <Arrow />
+            <p className="mb-5 text-[15px] font-semibold text-brand">Open software for public schools</p>
+            <h1 className="text-[clamp(2.5rem,6vw,4rem)] font-bold leading-[1.04] tracking-[-0.02em] text-fg">
+              Invest in students,
+              <br /> not systems.
+            </h1>
+            <p className="mt-6 max-w-xl text-lg text-fg-secondary">
+              K12 Stack is building the operations software public education should have had all
+              along: open, integrated and owned by the districts that use it. Every dollar a
+              district stops spending on licenses is a dollar it can spend on students.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link href="/stacks" className={buttonVariants({ size: "lg" })}>
+                See it working
+                <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
+              </Link>
+              <Link href="/about" className={buttonVariants({ variant: "secondary", size: "lg" })}>
+                Read the mission
               </Link>
             </div>
-          </Reveal>
+          </div>
+          <StackDiagram />
         </div>
       </section>
 
-      {/* ---------------- THE STACKS ---------------- */}
+      {/* The problem */}
       <section className="py-20 md:py-28">
         <div className="wrap">
-          <Reveal>
-            <div className="eyebrow mb-4">What each stack does</div>
-          </Reveal>
-          <Reveal delay={60}>
-            <h2 className="font-display text-4xl md:text-5xl font-bold max-w-3xl mb-12">
-              One platform. Your district decides who runs each part.
+          <div className="mb-12 grid items-end gap-6 md:grid-cols-2">
+            <h2 className="text-4xl font-bold leading-tight tracking-[-0.015em] text-fg md:text-5xl">
+              Districts pay too much for software they don&rsquo;t control.
             </h2>
-            <p className="-mt-8 mb-12 text-steel-300 max-w-2xl">
-              Every district is organized differently. Assign each stack to the
-              department that runs that work, and change it whenever your
-              organization changes.
+            <p className="text-fg-secondary">
+              The work that keeps schools open (paying vendors, fixing buildings, renting gyms,
+              building new campuses) runs on fragmented, rented systems. That costs money, time
+              and trust.
             </p>
-          </Reveal>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {AUDIENCE.map((a, i) => (
-              <Reveal key={a.r} delay={(i % 4) * 70}>
-                <div className="rounded-xl border border-[var(--hairline)] p-6 h-full">
-                  <div className="font-display text-lg font-semibold text-steel-100">{a.r}</div>
-                  <p className="mt-1.5 text-steel-300">{a.d}</p>
-                </div>
-              </Reveal>
+          </div>
+          <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            {PROBLEMS.map((p) => (
+              <div key={p.t} className="h-full border-t border-line pt-6">
+                <h3 className="text-xl font-semibold text-fg">{p.t}</h3>
+                <p className="mt-2 text-fg-secondary">{p.d}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ---------------- CTA ---------------- */}
+      {/* Mission statement */}
+      <section className="border-y border-line bg-surface-subtle py-16 md:py-24">
+        <div className="wrap">
+          <p className="mx-auto max-w-4xl text-center text-3xl font-bold leading-[1.2] tracking-[-0.015em] text-fg md:text-5xl">
+            Give every school district technology it owns, controls and shapes, so more of every
+            public dollar reaches the classroom.
+          </p>
+        </div>
+      </section>
+
+      {/* What we believe */}
+      <section className="py-20 md:py-28">
+        <div className="wrap">
+          <h2 className="mb-12 max-w-3xl text-4xl font-bold leading-tight tracking-[-0.015em] text-fg md:text-5xl">
+            Four commitments behind every line of code.
+          </h2>
+          <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            {BELIEFS.map((b) => (
+              <div key={b.t} className="h-full border-t border-line pt-6">
+                <h3 className="text-2xl font-semibold text-fg">{b.t}</h3>
+                <p className="mt-2 text-fg-secondary">{b.d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How it works: a real sequence, so the steps are numbered */}
+      <section className="border-y border-line bg-surface-subtle py-16 md:py-24">
+        <div className="wrap">
+          <h2 className="mb-12 max-w-3xl text-4xl font-bold leading-tight tracking-[-0.015em] text-fg md:text-5xl">
+            Just keep stacking.
+          </h2>
+          <ol className="grid gap-x-10 gap-y-8 md:grid-cols-3">
+            {STEPS.map((s) => (
+              <li key={s.n} className="h-full border-t border-line pt-6">
+                <div className="text-sm font-semibold text-fg-muted">Step {s.n}</div>
+                <h3 className="mt-2 text-2xl font-semibold text-fg">{s.t}</h3>
+                <p className="mt-2 text-fg-secondary">{s.d}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-10">
+            <Link href="/stacks" className={buttonVariants({ variant: "secondary" })}>
+              Explore the stacks
+              <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* The stacks */}
+      <section className="py-20 md:py-28">
+        <div className="wrap">
+          <h2 className="max-w-3xl text-4xl font-bold leading-tight tracking-[-0.015em] text-fg md:text-5xl">
+            One platform. Your district decides who runs each part.
+          </h2>
+          <p className="mb-12 mt-4 max-w-2xl text-fg-secondary">
+            Every district is organized differently. Assign each stack to the department that runs
+            that work, and change it whenever your organization changes.
+          </p>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {AUDIENCE.map((a) => (
+              <div key={a.r} className="h-full rounded-md border border-line bg-surface p-6">
+                <h3 className="text-lg font-semibold text-fg">{a.r}</h3>
+                <p className="mt-1.5 text-fg-secondary">{a.d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Call to action */}
       <section className="pb-28">
         <div className="wrap">
           <Reveal>
-            <div className="panel silver-edge p-10 md:p-16 text-center relative overflow-hidden">
-              <div className="absolute inset-0 -z-10 opacity-40 bg-[radial-gradient(600px_300px_at_50%_-20%,rgba(77,159,255,0.35),transparent)]" />
-              <h2 className="font-display text-3xl md:text-5xl font-bold max-w-3xl mx-auto">
+            <div className="rounded-md border border-line bg-surface-subtle p-10 text-center md:p-16">
+              <h2 className="mx-auto max-w-3xl text-3xl font-bold leading-tight tracking-[-0.015em] text-fg md:text-5xl">
                 Built by operators. Owned by districts.
               </h2>
-              <p className="mt-5 text-steel-300 max-w-xl mx-auto">
+              <p className="mx-auto mt-5 max-w-xl text-fg-secondary">
                 We are looking for founding districts to pilot the stacks, shape what comes next and
                 share what they build.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3 justify-center">
-                <Link href="/contact" className="btn btn-primary">Become a founding district<Arrow /></Link>
-                <a href={`${DEMO_URL}/#/start`} className="btn btn-ghost">Start a free pilot</a>
-                <Link href="/stacks" className="btn btn-ghost">Try the live demo</Link>
+              <div className="mt-8 flex flex-wrap justify-center gap-3">
+                <Link href="/contact" className={buttonVariants({ size: "lg" })}>
+                  Become a founding district
+                </Link>
+                <a href={`${DEMO_URL}/#/start`} className={buttonVariants({ variant: "secondary", size: "lg" })}>
+                  Start a free pilot
+                </a>
+                <Link href="/stacks" className={buttonVariants({ variant: "ghost", size: "lg" })}>
+                  Try the live demo
+                </Link>
               </div>
             </div>
           </Reveal>
         </div>
       </section>
     </>
-  );
-}
-
-/* ---------------- small pieces ---------------- */
-
-function Arrow() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function FloatingStack() {
-  const layers = [
-    { y: 0, c: "#7CC4FF", d: "0s", label: "Teaching & Student" },
-    { y: 46, c: "#4D9FFF", d: "0.6s", label: "Operations" },
-    { y: 92, c: "#2E7BE0", d: "1.2s", label: "Core" },
-    { y: 138, c: "#9AA7B8", d: "1.8s", label: "Your data" },
-  ];
-  return (
-    <div className="relative h-[420px] w-full">
-      <svg viewBox="0 0 360 380" className="w-full h-full overflow-visible">
-        {layers.map((l, i) => (
-          <g key={i} className="stack-layer" style={{ animationDelay: l.d }}>
-            <g transform={`translate(40 ${30 + l.y})`}>
-              <path d="M140 0 L280 56 L140 112 L0 56 Z" fill={l.c} opacity={0.16} stroke={l.c} strokeOpacity="0.6" />
-              <path d="M0 56 L140 112 L140 132 L0 76 Z" fill={l.c} opacity={0.28} />
-              <path d="M280 56 L140 112 L140 132 L280 76 Z" fill={l.c} opacity={0.14} />
-              <text x="140" y="60" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="13" fill="#EAF0F8" opacity="0.85">
-                {l.label}
-              </text>
-            </g>
-          </g>
-        ))}
-      </svg>
-    </div>
   );
 }
