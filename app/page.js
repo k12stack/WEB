@@ -2,7 +2,6 @@ import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { DEMO_URL } from "@/lib/site";
 import {
-  MotionRoot,
   Hero,
   FlowScene,
   RulesReplay,
@@ -51,7 +50,7 @@ const BELIEFS = [
 
 export default function Home() {
   return (
-    <MotionRoot>
+    <>
       <Hero />
 
       {/* The problem */}
@@ -127,6 +126,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-    </MotionRoot>
+    </>
   );
 }
