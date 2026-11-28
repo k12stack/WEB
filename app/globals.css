@@ -115,6 +115,9 @@ p { text-wrap: pretty; }
 /* Former gradient headline accents render as plain text. */
 .gradient-text { color: inherit; }
 
+/* Money and counts line up. */
+.tabular { font-variant-numeric: tabular-nums; }
+
 /* ---------- Layout ---------- */
 .wrap {
   max-width: 1120px;
