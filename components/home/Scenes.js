@@ -2,104 +2,82 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import {
-  motion,
-  AnimatePresence,
-  MotionConfig,
-  animate,
-  useInView,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "motion/react";
 import { ArrowRight, Check, Loader2, OctagonX } from "lucide-react";
 import AppWindow from "@/components/home/AppWindow";
 import { buttonVariants } from "@/components/ui/button";
+import { useInView, useReducedMotion, useScrollProgress } from "@/components/home/useScrollMotion";
 
-const EASE = [0.22, 1, 0.36, 1];
+// Motion here is CSS transitions and keyframes (globals.css: .k-rise, .k-reveal,
+// .k-pop) driven by scroll position and visibility. With reduced motion on,
+// every scene shows its final state and nothing moves.
 
-// Every scene honors the reduced-motion setting: transforms are skipped and
-// content is shown in its final state.
-export function MotionRoot({ children }) {
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
-}
+const lerp = (a, b, t) => a + (b - a) * t;
 
 /* ------------------------------------------------------------------ */
 /* Hero: three real windows rise fanned open in a tilted stack, then   */
 /* flatten and close into one system as the page scrolls.              */
 /* ------------------------------------------------------------------ */
 const HERO_LAYERS = [
-  { screen: "core", label: "Core", rest: "-46%", open: "-12%", scale: 0.9 },
-  { screen: "finance", label: "Finance and Business Office", rest: "-23%", open: "-6%", scale: 0.95 },
-  { screen: "capital", label: "Capital Projects", rest: "0%", open: "0%", scale: 1 },
+  { screen: "core", label: "Core", rest: -46, open: -12, scale: 0.9 },
+  { screen: "finance", label: "Finance and Business Office", rest: -23, open: -6, scale: 0.95 },
+  { screen: "capital", label: "Capital Projects", rest: 0, open: 0, scale: 1 },
 ];
-
-function HeroLayer({ layer, i, progress, reduce }) {
-  const y = useTransform(progress, [0, 0.55], [layer.rest, layer.open]);
-  const front = i === HERO_LAYERS.length - 1;
-  return (
-    <motion.div
-      className={front ? "relative" : "absolute inset-x-0 top-0"}
-      style={{ y: reduce ? layer.open : y, scale: layer.scale, zIndex: i, transformOrigin: "50% 0%" }}
-    >
-      <motion.div
-        initial={{ opacity: 0, y: 90 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1.1, delay: 0.45 + i * 0.15, ease: EASE }}
-      >
-        <AppWindow screen={layer.screen} priority={front} />
-      </motion.div>
-    </motion.div>
-  );
-}
+const layerTransform = (l, q) => `translateY(${lerp(l.rest, l.open, q)}%) scale(${l.scale})`;
+const stackTransform = (q) => `rotateX(${lerp(20, 0, q)}deg) scale(${lerp(0.92, 1, q)})`;
 
 export function Hero() {
-  const ref = useRef(null);
+  const section = useRef(null);
+  const stack = useRef(null);
+  const layers = useRef([]);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const tilt = useTransform(scrollYProgress, [0, 0.55], [20, 0]);
-  const scale = useTransform(scrollYProgress, [0, 0.55], [0.92, 1]);
+
+  useScrollProgress(
+    section,
+    (p) => {
+      const q = Math.min(1, p / 0.55);
+      if (stack.current) stack.current.style.transform = stackTransform(q);
+      HERO_LAYERS.forEach((l, i) => {
+        if (layers.current[i]) layers.current[i].style.transform = layerTransform(l, q);
+      });
+    },
+    [0, 0],
+    [1, 0],
+    !reduce
+  );
+
+  useEffect(() => {
+    if (!reduce) return;
+    if (stack.current) stack.current.style.transform = "none";
+    HERO_LAYERS.forEach((l, i) => {
+      if (layers.current[i]) layers.current[i].style.transform = layerTransform(l, 1);
+    });
+  }, [reduce]);
 
   return (
-    <section ref={ref} className="relative overflow-hidden border-b border-line">
+    <section ref={section} className="relative overflow-hidden border-b border-line">
       <div className="wrap pt-12 text-center md:pt-16">
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: EASE }}
-          className="text-[15px] font-semibold text-brand"
-        >
+        <p className="k-rise text-[15px] font-semibold text-brand" style={{ "--k-y": "12px" }}>
           Open operations software for public schools
-        </motion.p>
+        </p>
         <h1 className="mx-auto mt-4 max-w-4xl text-[clamp(2.75rem,6.4vw,4.75rem)] font-bold leading-[1.02] tracking-[-0.03em] text-fg">
           {["Invest in students,", "not systems."].map((line, i) => (
             <span key={line} className="block overflow-hidden pb-1">
-              <motion.span
-                className="block"
-                initial={{ y: "105%" }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.9, delay: 0.1 + i * 0.12, ease: EASE }}
-              >
+              <span className="k-line block" style={{ animationDelay: `${100 + i * 120}ms` }}>
                 {line}
-              </motion.span>
+              </span>
             </span>
           ))}
         </h1>
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.4, ease: EASE }}
-          className="mx-auto mt-5 max-w-2xl text-lg text-fg-secondary md:text-xl"
+        <p
+          className="k-rise mx-auto mt-5 max-w-2xl text-lg text-fg-secondary md:text-xl"
+          style={{ "--k-y": "12px", animationDelay: "400ms" }}
         >
           One district-owned system for the work that keeps schools open: purchasing, maintenance,
           facility rentals, bond construction and HR, all on the same people, rules and records.
-        </motion.p>
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.5, ease: EASE }}
-          className="mt-8 flex flex-wrap justify-center gap-3"
+        </p>
+        <div
+          className="k-rise mt-8 flex flex-wrap justify-center gap-3"
+          style={{ "--k-y": "12px", animationDelay: "500ms" }}
         >
           <Link href="/stacks" className={buttonVariants({ size: "lg" })}>
             See it working
@@ -108,20 +86,33 @@ export function Hero() {
           <Link href="/about" className={buttonVariants({ variant: "secondary", size: "lg" })}>
             Read the mission
           </Link>
-        </motion.div>
+        </div>
       </div>
 
       {/* The stack: separate systems fanned open, closing into one as the page scrolls */}
       <div className="wrap relative mt-6 pb-16 md:mt-8 md:pb-24" style={{ perspective: "1800px" }}>
         <div className="mx-auto max-w-[1000px]" style={{ paddingTop: "21%" }}>
-          <motion.div
-            className="relative"
-            style={reduce ? undefined : { rotateX: tilt, scale, transformOrigin: "50% 100%" }}
+          <div
+            ref={stack}
+            className="relative will-change-transform"
+            style={{ transform: stackTransform(0), transformOrigin: "50% 100%" }}
           >
-            {HERO_LAYERS.map((layer, i) => (
-              <HeroLayer key={layer.screen} layer={layer} i={i} progress={scrollYProgress} reduce={reduce} />
-            ))}
-          </motion.div>
+            {HERO_LAYERS.map((layer, i) => {
+              const front = i === HERO_LAYERS.length - 1;
+              return (
+                <div
+                  key={layer.screen}
+                  ref={(el) => (layers.current[i] = el)}
+                  className={`${front ? "relative" : "absolute inset-x-0 top-0"} will-change-transform`}
+                  style={{ transform: layerTransform(layer, 0), zIndex: i, transformOrigin: "50% 0%" }}
+                >
+                  <div className="k-rise" style={{ "--k-y": "90px", animationDuration: "1.1s", animationDelay: `${450 + i * 150}ms` }}>
+                    <AppWindow screen={layer.screen} priority={front} />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
         <ul className="mx-auto mt-10 flex max-w-[1000px] flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-fg-muted">
           {HERO_LAYERS.map((l) => (
@@ -168,14 +159,22 @@ const FLOW = [
 ];
 
 export function FlowScene() {
-  const ref = useRef(null);
+  const section = useRef(null);
+  const bar = useRef(null);
   const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const bar = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
-  useMotionValueEvent(scrollYProgress, "change", (v) => {
-    setActive(Math.min(FLOW.length - 1, Math.floor(v * FLOW.length)));
-  });
+
+  useScrollProgress(
+    section,
+    (p) => {
+      if (bar.current) bar.current.style.transform = `scaleX(${p})`;
+      const next = Math.min(FLOW.length - 1, Math.floor(p * FLOW.length));
+      setActive((cur) => (cur === next ? cur : next));
+    },
+    [0, 0],
+    [1, 1],
+    !reduce
+  );
 
   const intro = (
     <div className="max-w-2xl">
@@ -212,50 +211,49 @@ export function FlowScene() {
   }
 
   return (
-    <section ref={ref} className="relative bg-surface-subtle" style={{ height: `${FLOW.length * 90 + 40}vh` }}>
+    <section ref={section} className="relative bg-surface-subtle" style={{ height: `${FLOW.length * 90 + 40}vh` }}>
       <div className="sticky top-16 flex h-[calc(100svh-4rem)] flex-col justify-center overflow-hidden">
         <div className="wrap w-full">
           {intro}
           <div className="mt-8 grid items-center gap-8 md:mt-12 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
             <ol className="order-2 md:order-1">
-              {FLOW.map((s, i) => (
-                <li
-                  key={s.stack}
-                  className={`border-l-2 py-3 pl-5 transition-colors duration-300 ${
-                    i === active ? "border-brand" : "border-line"
-                  } ${i === active ? "" : "hidden md:block"}`}
-                >
-                  <div className={`text-sm font-semibold ${i === active ? "text-brand" : "text-fg-muted"}`}>
-                    {s.stack}
-                  </div>
-                  <h3 className={`mt-0.5 text-xl font-semibold transition-colors ${i === active ? "text-fg" : "text-fg-muted"}`}>
-                    {s.title}
-                  </h3>
-                  <motion.div
-                    initial={false}
-                    animate={{ height: i === active ? "auto" : 0, opacity: i === active ? 1 : 0 }}
-                    transition={{ duration: 0.4, ease: EASE }}
-                    className="overflow-hidden"
+              {FLOW.map((s, i) => {
+                const on = i === active;
+                return (
+                  <li
+                    key={s.stack}
+                    className={`border-l-2 py-3 pl-5 transition-colors duration-300 ${on ? "border-brand" : "border-line hidden md:block"}`}
                   >
-                    <p className="pt-1.5 text-[15px] text-fg-secondary">{s.body}</p>
-                  </motion.div>
-                </li>
-              ))}
+                    <div className={`text-sm font-semibold ${on ? "text-brand" : "text-fg-muted"}`}>{s.stack}</div>
+                    <h3 className={`mt-0.5 text-xl font-semibold transition-colors ${on ? "text-fg" : "text-fg-muted"}`}>{s.title}</h3>
+                    <div
+                      className="grid transition-[grid-template-rows,opacity] duration-400 ease-out"
+                      style={{ gridTemplateRows: on ? "1fr" : "0fr", opacity: on ? 1 : 0 }}
+                    >
+                      <p className="overflow-hidden pt-1.5 text-[15px] text-fg-secondary">{s.body}</p>
+                    </div>
+                  </li>
+                );
+              })}
             </ol>
             <div className="relative order-1 md:order-2">
-              <AnimatePresence mode="popLayout" initial={false}>
-                <motion.div
-                  key={FLOW[active].screen}
-                  initial={{ opacity: 0, y: 40, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -30, scale: 0.98 }}
-                  transition={{ duration: 0.55, ease: EASE }}
-                >
-                  <AppWindow screen={FLOW[active].screen} sizes="(min-width: 768px) 640px, 170vw" />
-                </motion.div>
-              </AnimatePresence>
+              <div className="relative">
+                {FLOW.map((s, i) => (
+                  <div
+                    key={s.screen}
+                    aria-hidden={i !== active}
+                    className={`${i === 0 ? "relative" : "absolute inset-0"} transition-[opacity,transform] duration-500 ease-out`}
+                    style={{
+                      opacity: i === active ? 1 : 0,
+                      transform: i === active ? "none" : i < active ? "translateY(-30px) scale(0.98)" : "translateY(40px) scale(0.98)",
+                    }}
+                  >
+                    <AppWindow screen={s.screen} sizes="(min-width: 768px) 640px, 170vw" />
+                  </div>
+                ))}
+              </div>
               <div className="mt-5 h-0.5 w-full overflow-hidden rounded-full bg-line" aria-hidden="true">
-                <motion.div className="h-full bg-brand" style={{ width: bar }} />
+                <div ref={bar} className="h-full origin-left bg-brand" style={{ transform: "scaleX(0)" }} />
               </div>
             </div>
           </div>
@@ -305,10 +303,15 @@ const REQS = [
   },
 ];
 const CHECK_NAMES = ["Contract with room left", "Competitive threshold (TEC 44.031)", "Budget available"];
+const TONE = {
+  ok: "bg-success/10 text-success",
+  pending: "bg-brand-subtle text-brand",
+  stop: "bg-danger/10 text-danger",
+};
 
 export function RulesReplay() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.4 });
+  const panel = useRef(null);
+  const inView = useInView(panel, 0.4);
   const reduce = useReducedMotion();
   const [sel, setSel] = useState(1);
   const [step, setStep] = useState(0);
@@ -326,12 +329,6 @@ export function RulesReplay() {
     for (let i = 1; i <= req.checks.length + 1; i++) timers.push(setTimeout(() => setStep(i), i * 650));
     return () => timers.forEach(clearTimeout);
   }, [sel, inView, reduce, req.checks.length]);
-
-  const tone = {
-    ok: "bg-success/10 text-success",
-    pending: "bg-brand-subtle text-brand",
-    stop: "bg-danger/10 text-danger",
-  }[req.result.tone];
 
   return (
     <section className="py-20 md:py-28">
@@ -363,7 +360,7 @@ export function RulesReplay() {
           </div>
         </div>
 
-        <div ref={ref} className="rounded-md border border-line bg-surface p-6 shadow-window md:p-8" aria-live="polite">
+        <div ref={panel} className="rounded-md border border-line bg-surface p-6 shadow-window md:p-8" aria-live="polite">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div>
               <div className="text-sm font-semibold text-fg-muted">{req.id}</div>
@@ -375,29 +372,28 @@ export function RulesReplay() {
           <ol className="mt-6 divide-y divide-line border-y border-line">
             {CHECK_NAMES.map((name, i) => {
               const c = req.checks[i];
-              const state = !c ? "skipped" : step > i + 1 || (step === i + 1 && done) ? "done" : step === i + 1 ? "running" : step > i ? "done" : "waiting";
               const shown = c && step >= i + 1;
               return (
-                <li key={name} className="flex gap-4 py-4">
+                <li key={`${req.id}-${name}`} className="flex gap-4 py-4">
                   <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center" aria-hidden="true">
                     {!c ? (
                       <span className="h-1.5 w-1.5 rounded-full bg-line-strong" />
                     ) : !shown ? (
                       <Loader2 size={18} className={`text-fg-muted ${step === i ? "animate-spin" : "opacity-40"}`} />
                     ) : c.ok ? (
-                      <motion.span initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="flex h-6 w-6 items-center justify-center rounded-full bg-success text-white">
+                      <span className="k-pop flex h-6 w-6 items-center justify-center rounded-full bg-success text-white">
                         <Check size={14} strokeWidth={3} />
-                      </motion.span>
+                      </span>
                     ) : (
-                      <motion.span initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="text-danger">
+                      <span className="k-pop text-danger">
                         <OctagonX size={22} strokeWidth={1.75} />
-                      </motion.span>
+                      </span>
                     )}
                   </span>
                   <div className="min-w-0">
                     <div className={`font-semibold ${c ? "text-fg" : "text-fg-muted"}`}>{name}</div>
                     <div className="text-[15px] text-fg-secondary">
-                      {!c ? "Not run. The request already stopped." : shown ? c.note : state === "waiting" ? "Waiting" : "Checking"}
+                      {!c ? "Not run. The request already stopped." : shown ? c.note : step === i ? "Checking" : "Waiting"}
                     </div>
                   </div>
                 </li>
@@ -405,17 +401,15 @@ export function RulesReplay() {
             })}
           </ol>
           <div className="mt-5 h-8">
-            <AnimatePresence>
-              {done && (
-                <motion.span
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className={`inline-flex items-center rounded-full px-3 py-1.5 text-sm font-semibold ${tone}`}
-                >
-                  {req.result.text}
-                </motion.span>
-              )}
-            </AnimatePresence>
+            {done && (
+              <span
+                key={req.id}
+                className={`k-rise inline-flex items-center rounded-full px-3 py-1.5 text-sm font-semibold ${TONE[req.result.tone]}`}
+                style={{ "--k-y": "6px", animationDuration: "0.4s" }}
+              >
+                {req.result.text}
+              </span>
+            )}
           </div>
         </div>
       </div>
@@ -428,14 +422,21 @@ export function RulesReplay() {
 /* ------------------------------------------------------------------ */
 function CountUp({ value, prefix = "", suffix = "", decimals = 0 }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
+  const inView = useInView(ref, 0.6);
   const reduce = useReducedMotion();
   const fmt = (n) => `${prefix}${n.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}${suffix}`;
   const [text, setText] = useState(fmt(value));
   useEffect(() => {
     if (!inView || reduce) return;
-    const controls = animate(0, value, { duration: 1.4, ease: EASE, onUpdate: (n) => setText(fmt(n)) });
-    return () => controls.stop();
+    let frame;
+    const start = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / 1400);
+      setText(fmt(value * (1 - Math.pow(1 - t, 3))));
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inView, reduce, value]);
   return (
@@ -448,26 +449,32 @@ function CountUp({ value, prefix = "", suffix = "", decimals = 0 }) {
 function Parallax({ children, distance = 60, className = "" }) {
   const ref = useRef(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [distance, -distance]);
+  useScrollProgress(
+    ref,
+    (p) => {
+      if (ref.current) ref.current.style.transform = `translateY(${lerp(distance, -distance, p)}px)`;
+    },
+    [0, 1],
+    [1, 0],
+    !reduce
+  );
+  useEffect(() => {
+    if (reduce && ref.current) ref.current.style.transform = "none";
+  }, [reduce]);
   return (
-    <motion.div ref={ref} style={reduce ? undefined : { y }} className={className}>
+    <div ref={ref} className={`will-change-transform ${className}`}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
 function Reveal({ children, className = "", delay = 0 }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, 0.3);
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.8, delay, ease: EASE }}
-    >
+    <div ref={ref} className={`k-reveal ${inView ? "is-in" : ""} ${className}`} style={{ transitionDelay: `${delay}ms` }}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -588,32 +595,36 @@ export function Showcases() {
 /* ------------------------------------------------------------------ */
 const MISSION =
   "Give every school district technology it owns, controls and shapes, so more of every public dollar reaches the classroom.";
-
-function Word({ children, progress, range }) {
-  const opacity = useTransform(progress, range, [0.18, 1]);
-  return (
-    <motion.span style={{ opacity }} className="inline-block whitespace-pre">
-      {children}
-    </motion.span>
-  );
-}
+const WORDS = MISSION.split(" ");
 
 export function MissionReveal() {
-  const ref = useRef(null);
+  const section = useRef(null);
+  const words = useRef([]);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.45"] });
-  const words = MISSION.split(" ");
+  useScrollProgress(
+    section,
+    (p) => {
+      const n = WORDS.length;
+      words.current.forEach((el, i) => {
+        if (el) el.style.opacity = String(lerp(0.18, 1, Math.min(1, Math.max(0, p * n - i))));
+      });
+    },
+    [0, 0.85],
+    [1, 0.45],
+    !reduce
+  );
+  useEffect(() => {
+    if (reduce) words.current.forEach((el) => el && (el.style.opacity = "1"));
+  }, [reduce]);
   return (
-    <section ref={ref} className="border-y border-line py-24 md:py-36">
+    <section ref={section} className="border-y border-line py-24 md:py-36">
       <div className="wrap">
         <p className="mx-auto max-w-4xl text-center text-3xl font-bold leading-[1.18] tracking-[-0.02em] text-fg md:text-5xl lg:text-6xl">
-          {reduce
-            ? MISSION
-            : words.map((w, i) => (
-                <Word key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>
-                  {w + (i < words.length - 1 ? " " : "")}
-                </Word>
-              ))}
+          {WORDS.map((w, i) => (
+            <span key={i} ref={(el) => (words.current[i] = el)} className="transition-opacity duration-150">
+              {w + (i < WORDS.length - 1 ? " " : "")}
+            </span>
+          ))}
         </p>
       </div>
     </section>
@@ -624,6 +635,11 @@ export function MissionReveal() {
 /* What's next: unfinished layers waiting to stack on.                 */
 /* ------------------------------------------------------------------ */
 const NEXT = [
+  {
+    name: "District AI assistant",
+    d: "A chat assistant inside every stack, running on a model the district can host itself and trained for school operations. The goal: free, or close to it, for public school districts.",
+    note: "Until it's ready, districts on a subscription will be able to connect an assistant they already use, such as Microsoft Copilot, ChatGPT, Claude, Gemini or Grok.",
+  },
   { name: "Transportation", d: "Routing, fleet and rider-cost intelligence for student transportation." },
   { name: "Energy Management", d: "Utility usage, demand monitoring and flagged savings opportunities." },
   { name: "Information Technology", d: "Help desk, devices, network, cybersecurity and E-Rate." },
@@ -632,6 +648,8 @@ const NEXT = [
 ];
 
 export function NextLayers() {
+  const list = useRef(null);
+  const inView = useInView(list, 0.2);
   return (
     <section className="py-20 md:py-28">
       <div className="wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
@@ -639,25 +657,24 @@ export function NextLayers() {
           <h2 className="text-4xl font-bold leading-tight tracking-[-0.02em] text-fg md:text-5xl">Just keep stacking.</h2>
           <p className="mt-4 text-lg text-fg-secondary">
             Five stacks run today on Core. These are next, and each will plug into the same people,
-            rules and records the moment it's ready.
+            rules and records the moment it's ready, including an AI assistant built for school
+            districts.
           </p>
         </Reveal>
-        <ul className="relative" style={{ perspective: "1400px" }}>
+        <ul ref={list} className="relative" style={{ perspective: "1400px" }}>
           {NEXT.map((n, i) => (
-            <motion.li
+            <li
               key={n.name}
-              initial={{ opacity: 0, y: -24, rotateX: 25 }}
-              whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-              viewport={{ once: true, amount: 0.6 }}
-              transition={{ duration: 0.7, delay: i * 0.08, ease: EASE }}
-              className="mb-2 flex items-center justify-between gap-4 rounded-md border border-dashed border-line-strong/60 bg-surface px-5 py-4"
+              className={`k-drop ${inView ? "is-in" : ""} mb-2 flex items-center justify-between gap-4 rounded-md border border-dashed border-line-strong/60 bg-surface px-5 py-4`}
+              style={{ transitionDelay: `${i * 80}ms` }}
             >
               <div className="min-w-0">
                 <div className="font-semibold text-fg">{n.name}</div>
                 <div className="text-[15px] text-fg-muted">{n.d}</div>
+                {n.note && <div className="mt-2 text-[15px] text-fg-secondary">{n.note}</div>}
               </div>
               <span className="pill pill-soon shrink-0">Next</span>
-            </motion.li>
+            </li>
           ))}
           <li className="mt-3 rounded-md bg-brand px-5 py-4 text-brand-on">
             <div className="font-semibold">Core</div>
