@@ -1,34 +1,5 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-
-export default function Reveal({ children, delay = 0, className = "", as: Tag = "div" }) {
-  const ref = useRef(null);
-  const [shown, setShown] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShown(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  return (
-    <Tag
-      ref={ref}
-      className={`reveal ${shown ? "in" : ""} ${className}`}
-      style={{ animationDelay: `${delay}ms` }}
-    >
-      {children}
-    </Tag>
-  );
+// Content is visible on first paint. Reveal is kept as a plain wrapper so
+// existing pages keep their structure; it no longer hides or animates content.
+export default function Reveal({ children, className = "", as: Tag = "div" }) {
+  return <Tag className={className}>{children}</Tag>;
 }

@@ -1,7 +1,14 @@
 import "./globals.css";
+import { Public_Sans } from "next/font/google";
 import { SITE } from "@/lib/site";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+
+const publicSans = Public_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-sans",
+});
 
 export const metadata = {
   metadataBase: new URL(`https://${SITE.domain}`),
@@ -18,23 +25,22 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#060B17",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 };
 
+// Light is the default. Applies a saved dark choice before first paint so the page never flashes.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();`;
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={publicSans.variable} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
-          rel="stylesheet"
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
+        <a href="#main-content" className="skip-link">Skip to content</a>
         <Nav />
         <main id="main-content">{children}</main>
         <Footer />
