@@ -66,7 +66,7 @@ export default function Knowledge() {
 
       {/* Tools */}
       <section className="mt-20">
-        <SectionHead id="tools" eyebrow="Run it in your browser" title="Free tools" note="Calculators and dashboards for the numbers districts have to defend. Nothing to install." />
+        <SectionHead id="tools" eyebrow="Run it in your browser" title="Free tools" note="Calculators for the deadlines, rules and costs operations offices deal with every week. Nothing to install." />
         <div className="grid sm:grid-cols-2 gap-5">
           {TOOLS.map((t, i) => (
             <Reveal key={t.href} delay={(i % 2) * 80}>
