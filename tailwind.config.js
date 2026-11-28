@@ -1,4 +1,9 @@
 /** @type {import('tailwindcss').Config} */
+// Colors are CSS variables (RGB channels) defined in app/globals.css for the
+// light and dark themes. Semantic names are preferred; the legacy steel, ink,
+// accent and signal names map onto the same tokens so older pages follow along.
+const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 module.exports = {
   content: [
     "./app/**/*.{js,jsx}",
@@ -8,44 +13,33 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        ink: {
-          950: "#060B17",
-          900: "#0A1424",
-          800: "#0E1B30",
-          700: "#13243E",
-          600: "#1A3052",
-          500: "#22406B",
-        },
-        steel: {
-          100: "#EAF0F8",
-          200: "#C7D0DC",
-          300: "#9AA7B8",
-          400: "#6E7E94",
-          500: "#4A5972",
-        },
-        accent: {
-          DEFAULT: "#4D9FFF",
-          400: "#7CC4FF",
-          600: "#2E7BE0",
-        },
-        signal: {
-          green: "#4ADE80",
-          amber: "#FBBF24",
-          red: "#F87171",
-        },
+        canvas: v("canvas"),
+        surface: { DEFAULT: v("surface"), subtle: v("surface-subtle") },
+        line: { DEFAULT: v("line"), strong: v("line-strong") },
+        fg: { DEFAULT: v("ink"), secondary: v("ink-secondary"), muted: v("ink-muted") },
+        brand: { DEFAULT: v("brand"), hover: v("brand-hover"), subtle: v("brand-subtle"), on: v("on-brand") },
+        success: v("success"),
+        warning: v("warning"),
+        danger: v("danger"),
+        // Legacy names used across existing pages
+        ink: { 950: v("canvas"), 900: v("surface-subtle"), 800: v("surface-subtle"), 700: v("line"), 600: v("line"), 500: v("line-strong") },
+        steel: { 100: v("ink"), 200: v("ink"), 300: v("ink-secondary"), 400: v("ink-muted"), 500: v("ink-muted") },
+        accent: { DEFAULT: v("brand"), 400: v("brand"), 600: v("brand-hover") },
+        signal: { green: v("success"), amber: v("warning"), red: v("danger") },
       },
       fontFamily: {
-        display: ["var(--font-display)", "system-ui", "sans-serif"],
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+        sans: ["var(--font-sans)", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "system-ui", "sans-serif"],
+        display: ["var(--font-sans)", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "system-ui", "sans-serif"],
+        // Monospace is not used for labels; legacy font-mono renders in the text face.
+        mono: ["var(--font-sans)", "-apple-system", "BlinkMacSystemFont", "system-ui", "sans-serif"],
       },
+      borderRadius: { sm: "6px", DEFAULT: "6px", md: "10px", lg: "10px", xl: "10px", "2xl": "10px" },
       boxShadow: {
-        glow: "0 0 0 1px rgba(124,196,255,0.25), 0 0 40px -8px rgba(77,159,255,0.45)",
-        panel: "0 24px 60px -20px rgba(0,0,0,0.6)",
+        menu: "0 8px 24px rgb(0 0 0 / 0.10), 0 0 0 1px rgb(0 0 0 / 0.04)",
+        glow: "none",
+        panel: "none",
       },
-      maxWidth: {
-        site: "1240px",
-      },
+      maxWidth: { site: "1120px", prose: "680px" },
     },
   },
   plugins: [],
