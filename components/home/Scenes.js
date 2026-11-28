@@ -642,7 +642,6 @@ const NEXT = [
   },
   { name: "Transportation", d: "Routing, fleet and rider-cost intelligence for student transportation." },
   { name: "Energy Management", d: "Utility usage, demand monitoring and flagged savings opportunities." },
-  { name: "Information Technology", d: "Help desk, devices, network, cybersecurity and E-Rate." },
   { name: "Board and Governance", d: "Agendas, votes, the policy library, public information requests and records retention." },
   { name: "Communications", d: "Templated, multi-channel district communications and notifications." },
 ];
@@ -656,7 +655,7 @@ export function NextLayers() {
         <Reveal>
           <h2 className="text-4xl font-bold leading-tight tracking-[-0.02em] text-fg md:text-5xl">Just keep stacking.</h2>
           <p className="mt-4 text-lg text-fg-secondary">
-            Five stacks run today on Core. These are next, and each will plug into the same people,
+            Six stacks run today on Core. These are next, and each will plug into the same people,
             rules and records the moment it's ready, including an AI assistant built for school
             districts.
           </p>

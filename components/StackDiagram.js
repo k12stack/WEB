@@ -3,7 +3,7 @@ import { STACK_LAYERS } from "@/lib/stackLayers";
 // The home page hero picture: each stack sits on Core, which they all share.
 export default function StackDiagram({ className = "" }) {
   return (
-    <figure className={className} aria-label="The K12 Stack: five stacks built on a shared Core">
+    <figure className={className} aria-label="The K12 Stack: six stacks built on a shared Core">
       <ul className="flex flex-col gap-2">
         {STACK_LAYERS.map((layer) => (
           <li key={layer.name} className="flex items-center justify-between gap-4 rounded-md border border-line bg-surface px-4 py-3">
