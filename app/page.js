@@ -50,7 +50,7 @@ const STEPS = [
   {
     n: "02",
     t: "Add the stacks you need",
-    d: "Finance and business office (with purchasing), maintenance, facility rentals, capital projects. Each stack has one owning chief and shares Core's records and rules.",
+    d: "Finance and business office (with purchasing), maintenance, facility rentals, capital projects and human resources. Your district decides who runs each one, and every stack shares Core's records and rules.",
   },
   {
     n: "03",
@@ -59,15 +59,15 @@ const STEPS = [
   },
 ];
 
-// The cabinet: each chief owns one or more stacks, and no stack has two owners.
+// What each stack does. The district, not the site, decides who owns each one.
 const AUDIENCE = [
-  { r: "Superintendent", d: "One picture of the district's operations, with every official action approved by the right person and logged." },
-  { r: "Chief Financial Officer", d: "Finance and Business Office Stack: purchasing checked against contracts and budget, three-way match, payment runs and the ledger." },
-  { r: "Chief Operations Officer", d: "Work orders, facility rentals and the bond program today. Energy and transportation next." },
-  { r: "Chief Human Resources Officer", d: "Human Resource Stack, next to launch: credentials, clearances, positions and onboarding on one employee record." },
-  { r: "Chief Technology Officer", d: "Open code, one database and row-level security now. An Information Technology Stack for help desk, devices and E-Rate is coming." },
-  { r: "Chief of Staff", d: "Board and Governance Stack, coming: agendas, votes, policy, public information requests and records retention." },
-  { r: "Chief Communications Officer", d: "Communications Stack, coming: templated, multi-channel district messages and notifications." },
+  { r: "Core", d: "People, the org chart, approval paths, settings and the audit log that every stack shares." },
+  { r: "Finance and Business Office", d: "Purchasing checked against contracts and budget, three-way match, payment runs and the ledger." },
+  { r: "Work Orders", d: "Maintenance requests, preventive maintenance, inspections and campus health." },
+  { r: "Facility Rentals", d: "Community use requests, insurance, fees and payments, with setup work orders sent to maintenance." },
+  { r: "Capital Projects", d: "The bond program from voter authorization to closeout, with a public dashboard." },
+  { r: "Human Resources", d: "Positions, credentials, clearances, pay rates and onboarding on one employee record." },
+  { r: "Coming next", d: "Energy, Transportation, Information Technology, Board and Governance, and Communications." },
   { r: "Board and community", d: "A public bond dashboard and monthly reports that show where the money went." },
 ];
 
@@ -222,16 +222,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------------- WHO IT SERVES ---------------- */}
+      {/* ---------------- THE STACKS ---------------- */}
       <section className="py-20 md:py-28">
         <div className="wrap">
           <Reveal>
-            <div className="eyebrow mb-4">Who it serves</div>
+            <div className="eyebrow mb-4">What each stack does</div>
           </Reveal>
           <Reveal delay={60}>
             <h2 className="font-display text-4xl md:text-5xl font-bold max-w-3xl mb-12">
-              Built for the cabinet, and the people they answer to.
+              One platform. Your district decides who runs each part.
             </h2>
+            <p className="-mt-8 mb-12 text-steel-300 max-w-2xl">
+              Every district is organized differently. Assign each stack to the
+              department that runs that work, and change it whenever your
+              organization changes.
+            </p>
           </Reveal>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {AUDIENCE.map((a, i) => (
