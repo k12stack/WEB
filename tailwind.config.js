@@ -38,6 +38,8 @@ module.exports = {
         menu: "0 8px 24px rgb(0 0 0 / 0.10), 0 0 0 1px rgb(0 0 0 / 0.04)",
         glow: "none",
         panel: "none",
+        // Product windows float above the page.
+        window: "0 1px 2px rgb(0 0 0 / 0.06), 0 30px 60px -24px rgb(0 0 0 / 0.28)",
       },
       maxWidth: { site: "1120px", prose: "680px" },
     },

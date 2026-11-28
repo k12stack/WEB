@@ -12,6 +12,25 @@ export default function ThemeToggle({ className = "" }) {
     setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
   }, []);
 
+  // Carry the current theme into the live demo so the hand-off looks seamless.
+  useEffect(() => {
+    const onClick = (e) => {
+      const a = e.target.closest && e.target.closest('a[href*="demo.k12stack.org"]');
+      if (!a) return;
+      try {
+        const url = new URL(a.href);
+        url.searchParams.set("theme", document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
+        a.href = url.toString();
+      } catch (err) {}
+    };
+    document.addEventListener("click", onClick, true);
+    document.addEventListener("auxclick", onClick, true);
+    return () => {
+      document.removeEventListener("click", onClick, true);
+      document.removeEventListener("auxclick", onClick, true);
+    };
+  }, []);
+
   function toggle() {
     const next = theme === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
