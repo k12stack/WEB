@@ -87,11 +87,11 @@ export default function Stacks() {
     <div className="wrap py-16 md:py-24">
       {/* Hero */}
       <Reveal>
-        <div className="eyebrow mb-4">The K-12 Operations Stackverse · Live demo</div>
+        <div className="eyebrow mb-4">Live demo</div>
       </Reveal>
       <Reveal delay={60}>
         <h1 className="font-display text-4xl md:text-6xl font-bold max-w-3xl">
-          Just keep <span className="gradient-text">stacking.</span>
+          Just keep stacking.
         </h1>
       </Reveal>
       <Reveal delay={120}>
@@ -209,7 +209,7 @@ export default function Stacks() {
 function LayerHead({ n, title, note }) {
   return (
     <Reveal>
-      <div className="mb-6 flex flex-col md:flex-row md:items-baseline gap-x-4 gap-y-1">
+      <div className="mb-8 flex flex-col gap-2">
         <span className="eyebrow">Layer {n}</span>
         <h2 className="font-display text-2xl md:text-3xl font-bold">{title}</h2>
         <p className="text-steel-400">{note}</p>
