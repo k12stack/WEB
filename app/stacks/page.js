@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import { CORE, OPERATIONS, EXPERIENCE, LIVE_COUNT, demoLink } from "@/lib/stacks";
+import { CORE, OPERATIONS, EXPERIENCE, demoLink } from "@/lib/stacks";
 import { DEMO_URL } from "@/lib/site";
 
 export const metadata = {
@@ -100,23 +100,6 @@ export default function Stacks() {
           separation of duties, Texas procurement thresholds and the audit log. No sign-up and no
           password. The district is synthetic, so nothing here is real data.
         </p>
-      </Reveal>
-      <Reveal delay={160}>
-        <div className="mt-7 flex flex-wrap gap-3">
-          <a href={DEMO_URL} target="_blank" rel="noreferrer" className="btn btn-primary">
-            Open the full demo <ExtIcon />
-          </a>
-          <a href={demoLink("public")} target="_blank" rel="noreferrer" className="btn btn-ghost">
-            Public bond dashboard <ExtIcon />
-          </a>
-        </div>
-      </Reveal>
-      <Reveal delay={200}>
-        <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm text-steel-400">
-          <Stat n={1 + LIVE_COUNT} label="stacks live" />
-          <Stat n="16" label="demo roles to try" />
-          <Stat n="0" label="passwords" />
-        </div>
       </Reveal>
 
       {/* Layer 1 */}
@@ -218,11 +201,3 @@ function LayerHead({ n, title, note }) {
   );
 }
 
-function Stat({ n, label }) {
-  return (
-    <div className="flex items-baseline gap-2">
-      <span className="font-display text-2xl font-bold text-steel-100">{n}</span>
-      <span>{label}</span>
-    </div>
-  );
-}
