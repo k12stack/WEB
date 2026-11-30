@@ -71,6 +71,7 @@ export default function Footer() {
                 {i.label}
               </Link>
             ))}
+            <Link href="/ops" className="text-xs hover:text-steel-100 transition-colors">K12 Stack status</Link>
             <span className="font-mono text-xs">{SITE.domain}</span>
           </span>
         </div>

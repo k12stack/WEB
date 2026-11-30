@@ -1,10 +1,19 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Scene from "./Scene";
 
 const TONE_VAR = { ok: "var(--hud-ok)", warn: "var(--hud-warn)", bad: "var(--hud-bad)", off: "var(--hud-off)" };
-const STATE = { live: "Live", manual: "Check by hand", not_connected: "Not connected", error: "Error" };
+const NAMES = { claude: "Claude", supabase: "Supabase", github: "GitHub", vercel: "Vercel", resend: "Resend" };
+
+function ago(iso) {
+  const mins = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+  if (mins < 2) return "just now";
+  if (mins < 60) return mins + " min ago";
+  if (mins < 60 * 36) return Math.round(mins / 60) + " hr ago";
+  return Math.round(mins / 1440) + " days ago";
+}
+const stateText = (s) => s.status === "live" ? "Live" : s.status === "entered" ? "Updated " + ago(s.asOf) : s.status === "error" ? "Error" : "Standing by";
 const SHORT = { claude: "AI", supabase: "DB", github: "Git", vercel: "Web", resend: "Mail", domain: "DNS" };
 const ORDER_LEFT = ["claude", "supabase", "resend"];
 
@@ -15,6 +24,7 @@ function fmt(v, unit) {
     if (v >= 1024) return (v / 1024).toFixed(0) + " KB";
     return v + " B";
   }
+  if (unit === "percent") return Number(v) + "%";
   const n = Number(v).toLocaleString("en-US");
   return unit === "minutes" ? n + " min" : unit === "days" ? n + " days" : n;
 }
@@ -38,7 +48,8 @@ function sourceTone(s) {
 
 function headline(s) {
   const m = s.metrics.find((x) => x.limit) || s.metrics[0];
-  if (!m) return STATE[s.status];
+  if (!m) return stateText(s);
+  if (m.unit === "percent") return m.value + "% used";
   if (m.limit) return Math.round((m.value / m.limit) * 100) + "% of " + fmt(m.limit, m.unit);
   return fmt(m.value, m.unit);
 }
@@ -48,10 +59,10 @@ function Card({ s, i }) {
   return (
     <section className="ops-card" data-tone={tone} style={{ "--i": i, "--tone": TONE_VAR[tone] }} aria-labelledby={"ops-" + s.id}>
       <div className="ops-card-head">
-        <span className="ops-dot" data-live={s.status === "live" ? 1 : 0} aria-hidden="true" />
+        <span className="ops-dot" data-live={s.status === "live" || s.status === "entered" ? 1 : 0} aria-hidden="true" />
         <h2 id={"ops-" + s.id}>{s.name}</h2>
         {s.plan ? <span className="ops-plan">{s.plan}</span> : null}
-        <span className="ops-state">{STATE[s.status]}</span>
+        <span className="ops-state">{stateText(s)}</span>
       </div>
       {s.metrics.map((m) => {
         const t = metricTone(m), pct = m.limit ? Math.min(100, (m.value / m.limit) * 100) : null;
@@ -60,7 +71,7 @@ function Card({ s, i }) {
             <div className="ops-metric-row">
               <span className="ops-metric-label">{m.label}</span>
               <span className="ops-metric-value">{fmt(m.value, m.unit)}</span>
-              {m.limit ? <span className="ops-metric-of">of {fmt(m.limit, m.unit)}{m.unverifiedLimit ? " (limit not confirmed)" : ""}</span> : null}
+              {m.limit && m.unit !== "percent" ? <span className="ops-metric-of">of {fmt(m.limit, m.unit)}{m.unverifiedLimit ? " (limit not confirmed)" : ""}</span> : null}
             </div>
             {pct !== null ? (
               <div className="ops-bar" role="meter" aria-label={m.label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct)}>
@@ -78,7 +89,68 @@ function Card({ s, i }) {
   );
 }
 
+// The readings console: a drawer that slides in from the top bar. Cards never open it.
+function Readings({ fields, open, onClose, onSaved }) {
+  const ref = useRef(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState(null);
+  useEffect(() => {
+    const d = ref.current; if (!d) return;
+    if (open && !d.open) { setErr(null); d.showModal(); } else if (!open && d.open) d.close();
+  }, [open]);
+  const groups = Object.keys(NAMES).map((id) => ({ id, list: fields.filter((f) => f.source === id && !f.live) })).filter((g) => g.list.length);
+
+  async function save(e) {
+    e.preventDefault();
+    const form = new FormData(e.currentTarget), readings = {};
+    for (const f of fields) {
+      if (f.live) continue;
+      const raw = String(form.get(f.source + "." + f.key) ?? "").trim();
+      const before = f.value === null ? "" : String(f.value);
+      if (raw === before) continue;
+      (readings[f.source] ||= {})[f.key] = raw === "" ? null : Number(raw);
+    }
+    if (!Object.keys(readings).length) { onClose(); return; }
+    setBusy(true); setErr(null);
+    try {
+      const res = await fetch("/api/ops/readings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ readings }) });
+      if (res.status === 401) { window.location.href = "/ops/login"; return; }
+      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "Couldn't save.");
+      await onSaved(); onClose();
+    } catch (x) { setErr(String(x.message || x)); } finally { setBusy(false); }
+  }
+
+  return (
+    <dialog ref={ref} className="ops-drawer" onClose={onClose} aria-labelledby="ops-readings-title">
+      <form onSubmit={save} key={open ? "open" : "shut"}>
+        <div className="ops-drawer-head">
+          <h2 id="ops-readings-title">Update readings</h2>
+          <button type="button" className="ops-btn" onClick={onClose}>Close</button>
+        </div>
+        <p className="ops-note">Enter what each service shows now. Leave a box empty to clear it.</p>
+        {groups.map((g) => (
+          <fieldset key={g.id} className="ops-fieldset">
+            <legend>{NAMES[g.id]}</legend>
+            {g.list.map((f) => (
+              <label key={f.key} className="ops-field">
+                <span>{f.label}</span>
+                <span className="ops-input">
+                  <input name={f.source + "." + f.key} type="number" inputMode="decimal" min="0" max={f.max ?? undefined} step="any" defaultValue={f.value ?? ""} />
+                  <em>{f.input}</em>
+                </span>
+              </label>
+            ))}
+          </fieldset>
+        ))}
+        {err ? <p className="ops-error" role="alert">{err}</p> : null}
+        <button type="submit" className="ops-btn ops-btn-primary" disabled={busy}>{busy ? "Saving…" : "Save readings"}</button>
+      </form>
+    </dialog>
+  );
+}
+
 export default function Hud() {
+  const [editing, setEditing] = useState(false);
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [clock, setClock] = useState("");
@@ -88,7 +160,10 @@ export default function Hud() {
       const res = await fetch("/api/ops/data" + (fresh ? "?fresh=1" : ""), { cache: "no-store" });
       if (res.status === 401) { window.location.href = "/ops/login"; return; }
       if (!res.ok) throw new Error("The console could not load usage (" + res.status + ").");
-      setData(await res.json()); setError(null);
+      const body = await res.json();
+      setData(body); setError(null);
+      // A signed-out read right after the owner's stores the copy of the readings that visitors see.
+      if (body.owner) setTimeout(() => fetch("/api/ops/data", { credentials: "omit", cache: "no-store" }).catch(() => {}), 800);
     } catch (e) { setError(String(e.message || e)); }
   }, []);
 
@@ -115,8 +190,18 @@ export default function Hud() {
         <span className="ops-sub">{data ? "Updated " + new Date(data.at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : "Loading usage…"}</span>
         <span className="ops-spacer" />
         <span className="ops-clock" aria-hidden="true">{clock}</span>
-        <button type="button" className="ops-btn" onClick={() => load(true)}>Refresh</button>
-        <form method="post" action="/api/ops/logout"><button type="submit" className="ops-btn">Sign out</button></form>
+        {data?.owner ? (
+          <>
+            <button type="button" className="ops-btn" onClick={() => setEditing(true)}>Update readings</button>
+            <button type="button" className="ops-btn" onClick={() => load(true)}>Refresh</button>
+            <form method="post" action="/api/ops/logout"><button type="submit" className="ops-btn">Sign out</button></form>
+          </>
+        ) : (
+          <>
+            <a className="ops-btn" href="/">K12 Stack home</a>
+            <a className="ops-owner" href="/ops/login">Owner sign-in</a>
+          </>
+        )}
       </header>
 
       <div>
@@ -131,6 +216,8 @@ export default function Hud() {
           <div className="ops-col ops-col-right">{right.map((s, i) => <Card key={s.id} s={s} i={i + 3} />)}</div>
         </div>
       </div>
+
+      <Readings fields={data?.fields || []} open={editing} onClose={() => setEditing(false)} onSaved={() => load(false)} />
 
       <section className="ops-card ops-ready" data-tone={done === gates.length && gates.length ? "ok" : "warn"} style={{ "--i": 6 }} aria-labelledby="ops-ready">
         <div className="ops-ready-score">
