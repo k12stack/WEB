@@ -638,7 +638,7 @@ const NEXT = [
   {
     name: "District AI assistant",
     d: "A chat assistant inside every stack, running on a model the district can host itself and trained for school operations. The goal: free, or close to it, for public school districts.",
-    note: "Until it's ready, districts on a subscription will be able to connect an assistant they already use, such as Microsoft Copilot, ChatGPT, Claude, Gemini or Grok.",
+    note: "Until it's ready, districts will be able to connect an assistant they already use, such as Microsoft Copilot, ChatGPT, Claude, Gemini or Grok.",
   },
   { name: "Transportation", d: "Routing, fleet and rider-cost intelligence for student transportation." },
   { name: "Energy Management", d: "Utility usage, demand monitoring and flagged savings opportunities." },

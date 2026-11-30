@@ -25,7 +25,7 @@ const SECTIONS = [
           "The cloud pilot: sign in with Google or Microsoft, create an organization, and turn on the stacks you want. The pilot is offered free while K12 Stack is being built, and features may change.",
         ],
       },
-      "K12 Stack's source code is offered separately under its own open-source license. These terms cover the hosted Services, not your use of the code.",
+      "K12 Stack's source code will be released separately under an open-source license. These terms cover the hosted Services, not your use of the code.",
     ],
   },
   {

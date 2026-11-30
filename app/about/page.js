@@ -10,7 +10,7 @@ export const metadata = {
 };
 
 const PRINCIPLES = [
-  { t: "Districts own it", d: "No license you rent forever. The code is open — fork it, host it, change it. Your data and your systems stay yours." },
+  { t: "Districts own it", d: "No license you rent forever. K12 Stack will be released as open source. The repository is private while we finish review. Your data and your systems stay yours." },
   { t: "Built for operations", d: "Finance and purchasing, facilities, rentals, construction, HR, technology, governance and communications. The unglamorous work that keeps schools open every single day." },
   { t: "Integrated, not bolted on", d: "Each stack speaks to the others through shared records and events. One cohesive platform instead of a dozen disconnected vendors and manual workarounds." },
   { t: "Free where it counts", d: "Public dollars are scarce. The tools that help you stretch them shouldn't cost a fortune to access." },
