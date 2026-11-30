@@ -111,6 +111,27 @@
 .ops-login-card input { font: inherit; font-size: 18px; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--hud-line); background: rgba(3, 9, 18, 0.7); color: var(--hud-ink); }
 .ops-error { color: var(--hud-bad) !important; font-weight: 600; }
 
+/* Readings drawer */
+.ops-drawer { margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(460px, 100vw); max-width: none; border: 0; border-left: 1px solid var(--hud-line);
+  padding: 22px 24px 28px; color: var(--hud-ink); overflow: auto; font-size: 17px;
+  background: linear-gradient(160deg, rgba(14, 46, 74, 0.97), rgba(4, 16, 28, 0.98)); box-shadow: -30px 0 80px -20px rgba(0,0,0,.8), 0 0 40px -10px rgba(92,225,255,.5); }
+.ops-drawer[open] { animation: ops-slide .45s cubic-bezier(.2,.7,.2,1); }
+.ops-drawer::backdrop { background: rgba(2, 8, 16, 0.55); backdrop-filter: blur(3px); }
+@keyframes ops-slide { from { transform: translateX(100%); opacity: .4; } to { transform: none; opacity: 1; } }
+.ops-drawer form { display: grid; gap: 14px; }
+.ops-drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ops-drawer-head h2 { font-size: 24px; margin: 0; letter-spacing: 0; }
+.ops-fieldset { border: 1px solid var(--hud-line); border-radius: 12px; padding: 10px 16px 14px; margin: 0; display: grid; gap: 10px; }
+.ops-fieldset legend { font-size: 20px; font-weight: 700; padding: 0 8px; color: var(--hud-cyan); }
+.ops-field { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; }
+.ops-field > span:first-child { color: var(--hud-ink); }
+.ops-input { display: flex; align-items: center; gap: 8px; }
+.ops-input input { font: inherit; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; width: 110px; text-align: right; padding: 8px 10px; border-radius: 8px;
+  border: 1px solid var(--hud-line); background: rgba(3, 9, 18, 0.7); color: var(--hud-ink); }
+.ops-input input:focus { border-color: var(--hud-cyan); box-shadow: 0 0 16px rgba(92,225,255,.4); outline: none; }
+.ops-input em { font-style: normal; color: var(--hud-dim); font-size: 15px; min-width: 62px; }
+.ops-btn:disabled { opacity: .6; cursor: default; }
+
 @media (max-width: 1180px) {
   .ops-main { grid-template-columns: 1fr; perspective: none; }
   .ops-col-left, .ops-col-right { transform: none; }
@@ -120,4 +141,5 @@
 @media (prefers-reduced-motion: reduce) {
   .ops-root::before, .ops-card, .ops-card::after, .ops-bar > i::after, .ops-dot { animation: none !important; }
   .ops-col { transition: none; transform: none !important; }
+  .ops-drawer[open] { animation: none; }
 }

@@ -23,13 +23,17 @@ Mark each one Sensitive. Redeploy after adding them. A panel without its token s
 
 Optional: `SUPABASE_PROJECT_REF`, `VERCEL_TEAM_ID`, `OPS_GITHUB_REPOS` (comma-separated) override the defaults.
 
+## Readings you enter
+
+**Update readings** in the top bar opens a drawer for numbers no provider hands over: Claude's session and weekly limits, Supabase egress, and any service whose token isn't set yet. A card with your readings shows "Updated 5 min ago" and behaves like the others. A live reading always replaces a hand-entered one for the same number. Readings are saved to the owner's Supabase account record (`user_metadata.ops_manual`), so they follow you across devices. The fields are listed in `lib/ops/manual.js`.
+
 ## What is and isn't live
 
 - **Supabase**: database size, 30-day active users, storage, organizations, failed scheduled jobs. Read with one read-only query. Egress is not available this way; use the link.
 - **Resend**: counted from K12 Stack's own `email_outbox`, not from Resend.
 - **GitHub**: Actions minutes are an estimate from run times. The billing page is the official figure.
 - **Vercel**: deployments in the last 24 hours.
-- **Claude**: there is no documented way to read subscription limits from outside. The panel links to the usage page.
+- **Claude**: there is no documented way to read subscription limits from outside, so these are readings you enter.
 - **Domain**: renewal date is entered by hand in `lib/ops/limits.js`.
 
 Plan limits live in `lib/ops/limits.js`. Limits marked `verified: null` have not been confirmed against the provider; the console labels them "limit not confirmed".
