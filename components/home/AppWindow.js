@@ -5,7 +5,7 @@ import Image from "next/image";
 // by the frame.
 export const SCREENS = {
   core: { src: "/screens/core.jpg", alt: "Core overview in the demo district: 35 people, 6 departments, 51 approval rules, 38 settings, 5 stacks on" },
-  finance: { src: "/screens/finance.jpg", alt: "Finance and Business Office overview: requisitions waiting, one stopped by a check, $2.2M operating budget" },
+  finance: { src: "/screens/finance.jpg", alt: "Business and Finance overview: requisitions waiting, one stopped by a check, $2.2M operating budget" },
   requisitions: { src: "/screens/requisitions.jpg", alt: "Requisitions list with each request's contract, threshold and budget check result" },
   capital: { src: "/screens/capital-projects.jpg", alt: "Bond program overview: $110.0M authorized by voters, $79.0M sold, $12.6M spent" },
   workOrders: { src: "/screens/work-orders.jpg", alt: "Maintenance overview: 27 open work orders, 8 emergency or high priority, campus health scores by school" },

@@ -20,8 +20,8 @@ const ROLES = ["Clerk", "Specialist", "Manager", "Assistant Director", "Director
 
 const LINKS = [
   ["Facility Rental", "approves a booking", "Work Order", "opens the setup work and schedules HVAC"],
-  ["Finance and Business Office", "releases a purchase order", "Project Management", "commits it to the project budget"],
-  ["Finance and Business Office", "hits a contract limit", "Board and Governance", "adds a board item"],
+  ["Business and Finance", "releases a purchase order", "Project Management", "commits it to the project budget"],
+  ["Business and Finance", "hits a contract limit", "Board and Governance", "adds a board item"],
   ["Human Resource", "records a departure", "Information Technology", "removes the person's access"],
 ];
 
@@ -31,7 +31,7 @@ const ROADMAP = [
     tone: "live",
     items: [
       "Core Stack: people, org chart, approval paths, settings, bulk import and the audit log",
-      "Finance and Business Office, Work Order, Facility Rental and Project Management stacks",
+      "Business and Finance, Work Order, Facility Rental and Project Management stacks",
       "Pilot districts: ask us. A separate pilot environment for real district data is being set up",
       "A private demo sandbox for every visitor",
     ],
