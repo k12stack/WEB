@@ -10,7 +10,7 @@ const SECTIONS = [
     id: "agreement",
     title: "Agreement",
     body: [
-      "These terms apply to k12stack.org (the website), demo.k12stack.org (the live demo) and accounts and organizations on the K12 Stack cloud pilot. Together we call these the Services. \"K12 Stack\", \"we\" and \"us\" mean OWNER: [legal name of the operator: an LLC, a nonprofit, or a named person], which operates them. By using the Services you agree to these terms and to our Privacy Policy.",
+      "These terms apply to k12stack.org (the website), demo.k12stack.org (the live demo) and accounts and organizations on the K12 Stack cloud pilot. Together we call these the Services. \"K12 Stack\", \"we\" and \"us\" mean Thomas D. Lawing, who operates them. By using the Services you agree to these terms and to our Privacy Policy.",
       "If you create an organization or accept these terms for a school district or other entity, you confirm you are authorized to do so, and \"you\" includes that entity.",
     ],
   },
@@ -117,8 +117,8 @@ const SECTIONS = [
     id: "contact",
     title: "Contact",
     body: [
-      "K12 Stack is operated by OWNER: [legal name of the operator: an LLC, a nonprofit, or a named person]. Contact: OWNER: [name and title of the contact person].",
-      "Notices: OWNER: [postal address for notices]. Email hello@k12stack.org with any question about these terms.",
+      "K12 Stack is operated by its owner, Thomas D. Lawing.",
+      "Notices: 803 Buena Vista Dr., Rockport, Texas 78382. Email hello@k12stack.org with any question about these terms.",
       "Security: report a vulnerability or a suspected incident to security@k12stack.org.",
     ],
   },

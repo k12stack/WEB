@@ -255,10 +255,10 @@ export default function About() {
           <div className="mt-10 panel p-6 max-w-3xl">
             <div className="eyebrow mb-2">Who runs K12 Stack</div>
             <p className="text-steel-200">
-              K12 Stack is operated by OWNER: [legal name of the operator]. OWNER: [one or two sentences on who built it and why].
+              K12 Stack is operated by Thomas D. Lawing.
             </p>
             <p className="mt-3 text-sm text-steel-400">
-              Contact: OWNER: [name and title] · hello@k12stack.org · Security: security@k12stack.org · OWNER: [postal address]
+              hello@k12stack.org · Security: security@k12stack.org · 803 Buena Vista Dr., Rockport, Texas 78382
             </p>
           </div>
         </Reveal>
