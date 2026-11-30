@@ -1,19 +1,20 @@
 export const dynamic = "force-dynamic";
 
-const MESSAGES = { 1: "That key didn't match.", wait: "Too many tries. Wait 15 minutes." };
+const MESSAGES = {
+  denied: "That Google account can't open this console.",
+  failed: "Sign-in didn't finish. Try again.",
+};
 
 export default function OpsLogin({ searchParams }) {
   const msg = MESSAGES[searchParams?.e];
   return (
     <div className="ops-login">
-      <form method="post" action="/api/ops/login" className="ops-card ops-login-card">
+      <div className="ops-card ops-login-card">
         <h1>K12 Stack operations</h1>
-        <p>Owner only. Enter the operations key.</p>
-        <label htmlFor="ops-key">Operations key</label>
-        <input id="ops-key" name="key" type="password" autoComplete="current-password" required autoFocus />
+        <p>Owner only. Sign in with the K12 Stack Google account.</p>
         {msg ? <p className="ops-error" role="alert">{msg}</p> : null}
-        <button type="submit" className="ops-btn ops-btn-primary">Open the console</button>
-      </form>
+        <a href="/api/ops/login" className="ops-btn ops-btn-primary" style={{ textAlign: "center", marginTop: 8 }}>Sign in with Google</a>
+      </div>
     </div>
   );
 }

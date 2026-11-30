@@ -3,13 +3,18 @@
 An owner-only console at `https://www.k12stack.org/ops` that shows plan usage for the services
 K12 Stack runs on, and the market-readiness gates.
 
-It is closed by default. Until `OPS_KEY` is set in Vercel, `/ops` answers 404.
+Only one Google account can open it: `k12stack@gmail.com`. The address is set in `lib/ops/auth.js`.
 
-## Turn it on (Vercel › web › Settings › Environment Variables, Production only)
+## How sign-in works
+
+`/ops` sends you to Google through the K12 Stack Supabase project. Supabase reports who signed in, and the site lets in only an account whose Google-verified email is the owner's. Anonymous demo visitors, other Google accounts, and email-code sign-ins are refused. A session lasts up to one hour, then you sign in again.
+
+**One-time setup in Supabase** (Authentication › URL Configuration › Redirect URLs): add `https://www.k12stack.org/ops/callback`. Without it Supabase sends you to the demo after Google instead of back to the console.
+
+## Usage tokens (Vercel › web › Settings › Environment Variables, Production only)
 
 | Variable | What it is | Needed for |
 |---|---|---|
-| `OPS_KEY` | A random secret of 24+ characters (`openssl rand -hex 24`). Keep it in a password manager. | Opening the console |
 | `SUPABASE_ACCESS_TOKEN` | A Supabase access token (Account › Access Tokens). | Supabase and Resend panels |
 | `GITHUB_TOKEN` | Fine-grained token, read-only: Actions and Metadata, on the k12stack repos. | GitHub panel |
 | `VERCEL_TOKEN` | A Vercel token scoped to the k12stack team. | Vercel panel |
@@ -34,9 +39,10 @@ Readiness gates live in `lib/ops/readiness.js`. Set `done: true` only when the g
 ## Security notes
 
 - Tokens are read only on the server. The browser receives numbers, never tokens.
-- The Supabase access token can do anything your Supabase account can. Treat `OPS_KEY` like a password, and move these tokens to a separate private project when the pilot opens (work order T-27).
-- Sign-in sets one httpOnly cookie for 12 hours. The public pages set none.
-- Sign-in slowdown is per server instance. Put a Vercel firewall rate limit on `/api/ops/login` (T-27).
+- The Supabase access token can do anything your Supabase account can. Move these tokens to a separate private project when the pilot opens (work order T-27).
+- Access depends on the security of the `k12stack@gmail.com` Google account. Turn on two-step verification for it.
+- The console signs in through the demo Supabase project. When the pilot project exists (T-08), decide which project the console trusts.
+- Sign-in sets httpOnly cookies on `/ops` only. The public pages set none.
 - `OPS_DEMO=1` shows sample numbers on preview deployments only. It is ignored in production.
 
 ## Design
@@ -44,5 +50,7 @@ Readiness gates live in `lib/ops/readiness.js`. Set `done: true` only when the g
 This page deliberately does not follow the design system (dark, animated, glowing) at the owner's request. The exception applies to `/ops` only. Its colors are in `app/ops/ops.css`.
 
 ## Not yet tested
+
+The Google sign-in round trip has not been completed against the real Supabase project (it needs the owner's Google sign-in). The owner check was tested against a stand-in server.
 
 The three provider calls in `lib/ops/sources.js` were written against the providers' documentation and have not run with real tokens. The Supabase query itself was run against production and works. First run: open `/ops`, and if a panel says "Error", the message names the provider and status code.
