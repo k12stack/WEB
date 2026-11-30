@@ -142,7 +142,11 @@ const SECTIONS = [
   {
     id: "contact",
     title: "Contact",
-    body: ["Email hello@k12stack.org with any question about privacy."],
+    body: [
+      "K12 Stack is operated by OWNER: [legal name of the operator: an LLC, a nonprofit, or a named person], which is responsible for this policy. Contact: OWNER: [name and title of the contact person].",
+      "Postal address: OWNER: [postal address for notices]. Email hello@k12stack.org with any question about privacy.",
+      "Security: report a vulnerability or a suspected incident to security@k12stack.org.",
+    ],
   },
 ];
 
