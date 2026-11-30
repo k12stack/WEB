@@ -2,8 +2,16 @@ import "./ops.css";
 
 export const metadata = { title: "Operations", robots: { index: false, follow: false } };
 
-// The operations dashboard is owner-only and deliberately does not follow the public design
-// system: it is a dark, animated console (owner's request, Nov 2026). It covers the site chrome.
+// The operations dashboard deliberately does not follow the public design system: it is an animated console
+// (owner's request, Nov 2026) that covers the site chrome. Dark by default; the sun and moon button switches to
+// light, and this script applies a saved choice before the first paint.
+const modeScript = `(function(){try{var m=localStorage.getItem("ops-mode");if(m==="light"||m==="dark")document.getElementById("ops-root").dataset.mode=m}catch(e){}})();`;
+
 export default function OpsLayout({ children }) {
-  return <div className="ops-root">{children}</div>;
+  return (
+    <div className="ops-root" id="ops-root" data-mode="dark" suppressHydrationWarning>
+      <script dangerouslySetInnerHTML={{ __html: modeScript }} />
+      {children}
+    </div>
+  );
 }

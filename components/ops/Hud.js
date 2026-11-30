@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import ModeToggle from "./ModeToggle";
 import Scene from "./Scene";
 
 const TONE_VAR = { ok: "var(--hud-ok)", warn: "var(--hud-warn)", bad: "var(--hud-bad)", off: "var(--hud-off)" };
@@ -191,6 +192,7 @@ export default function Hud() {
         <span className="ops-sub">{data ? "Updated " + new Date(data.at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : "Loading usage…"}</span>
         <span className="ops-spacer" />
         <span className="ops-clock" aria-hidden="true">{clock}</span>
+        <ModeToggle />
         {data?.owner ? (
           <>
             <button type="button" className="ops-btn" onClick={() => setEditing(true)}>Update readings</button>

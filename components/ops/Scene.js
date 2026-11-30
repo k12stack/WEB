@@ -18,9 +18,19 @@ export default function Scene({ nodes, score, total }) {
   useEffect(() => {
     const canvas = ref.current;
     const ctx = canvas.getContext("2d");
-    const css = getComputedStyle(canvas);
-    const C = (n) => css.getPropertyValue(n).trim();
-    const tone = { ok: C("--hud-ok"), warn: C("--hud-warn"), bad: C("--hud-bad"), off: C("--hud-off"), cyan: C("--hud-cyan"), ink: C("--hud-ink"), dim: C("--hud-dim") };
+    // Colours come from the console's palette, and are read again when it switches between dark and light.
+    let tone = {};
+    const readTone = () => {
+      const css = getComputedStyle(canvas);
+      const C = (n) => css.getPropertyValue(n).trim();
+      tone = { ok: C("--hud-ok"), warn: C("--hud-warn"), bad: C("--hud-bad"), off: C("--hud-off"), cyan: C("--hud-cyan"), ink: C("--hud-ink"), dim: C("--hud-dim"),
+        plate: C("--hud-plate"), mid: C("--hud-node-mid"), out: C("--hud-node-out"), coreA: C("--hud-core-a"), coreB: C("--hud-core-b"), packet: C("--hud-packet"),
+        glow: parseFloat(C("--hud-glowk")) || 0, line: parseFloat(C("--hud-linea")) || 0.32 };
+    };
+    readTone();
+    const root = canvas.closest(".ops-root");
+    const mo = new MutationObserver(() => { readTone(); if (still) draw(performance.now()); });
+    if (root) mo.observe(root, { attributes: true, attributeFilter: ["data-mode"] });
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let w = 0, h = 0, dpr = 1, raf = 0, t0 = performance.now();
@@ -54,7 +64,7 @@ export default function Scene({ nodes, score, total }) {
         const q = project(bez(a, c, b, i / 24), spin, tilt);
         i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y);
       }
-      ctx.strokeStyle = color; ctx.globalAlpha = 0.32; ctx.lineWidth = 1.4; ctx.stroke(); ctx.globalAlpha = 1;
+      ctx.strokeStyle = color; ctx.globalAlpha = tone.line; ctx.lineWidth = 1.4; ctx.stroke(); ctx.globalAlpha = 1;
       if (still || rate <= 0) return;
       let list = packets.get(key);
       if (!list) { list = []; packets.set(key, list); }
@@ -65,8 +75,8 @@ export default function Scene({ nodes, score, total }) {
         for (let s = 0; s < 7; s++) { // head plus fading tail
           const q = project(bez(a, c, b, Math.max(0, pk.t - s * 0.018)), spin, tilt);
           ctx.beginPath(); ctx.arc(q.x, q.y, Math.max(0.8, (3.4 - s * 0.4) * q.k), 0, 7);
-          ctx.fillStyle = s ? color : "#ffffff"; ctx.globalAlpha = (1 - s / 7) * 0.9;
-          ctx.shadowColor = color; ctx.shadowBlur = s ? 0 : 16; ctx.fill();
+          ctx.fillStyle = s ? color : tone.packet; ctx.globalAlpha = (1 - s / 7) * 0.9;
+          ctx.shadowColor = color; ctx.shadowBlur = s ? 0 : 16 * tone.glow; ctx.fill();
         }
         ctx.shadowBlur = 0; ctx.globalAlpha = 1;
       }
@@ -109,7 +119,7 @@ export default function Scene({ nodes, score, total }) {
       // the core: a wire sphere turning inside two instrument rings
       const cp = project(core, spin, tilt), cr = 92 * cp.k;
       const glow = ctx.createRadialGradient(cp.x, cp.y, 0, cp.x, cp.y, cr * 2.4);
-      glow.addColorStop(0, "rgba(92,225,255,0.38)"); glow.addColorStop(1, "rgba(92,225,255,0)");
+      glow.addColorStop(0, tone.coreA); glow.addColorStop(1, tone.coreB);
       ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(cp.x, cp.y, cr * 2.4, 0, 7); ctx.fill();
       ctx.strokeStyle = tone.cyan; ctx.lineWidth = 1;
       const s2 = spin * 2.2;
@@ -129,7 +139,7 @@ export default function Scene({ nodes, score, total }) {
       for (const [rad, dir, gap, lw] of [[1.42, 1, 0.5, 3], [1.66, -1, 1.3, 1.5], [1.86, 1, 2.4, 1]]) {
         const a0 = (still ? 0.4 : time * 0.5 * dir) + rad;
         ctx.beginPath(); ctx.arc(cp.x, cp.y, cr * rad, a0, a0 + Math.PI * 2 - gap);
-        ctx.lineWidth = lw; ctx.globalAlpha = 0.75; ctx.shadowColor = tone.cyan; ctx.shadowBlur = 12; ctx.stroke(); ctx.shadowBlur = 0;
+        ctx.lineWidth = lw; ctx.globalAlpha = 0.75; ctx.shadowColor = tone.cyan; ctx.shadowBlur = 12 * tone.glow; ctx.stroke(); ctx.shadowBlur = 0;
       }
       // readiness arc on the innermost ring
       if (total) {
@@ -149,12 +159,12 @@ export default function Scene({ nodes, score, total }) {
         const col = tone[n.tone] || tone.cyan, r = 30 * q.k, near = Math.max(0.55, Math.min(1, 1.15 - q.z / 700));
         ctx.globalAlpha = near;
         const g = ctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, r * 2.2);
-        g.addColorStop(0, col); g.addColorStop(0.35, "rgba(10,40,64,0.9)"); g.addColorStop(1, "rgba(10,40,64,0)");
+        g.addColorStop(0, col); g.addColorStop(0.35, tone.mid); g.addColorStop(1, tone.out);
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q.x, q.y, r * 2.2, 0, 7); ctx.fill();
-        ctx.beginPath(); ctx.arc(q.x, q.y, r, 0, 7); ctx.fillStyle = "rgba(4,16,28,0.92)"; ctx.fill();
+        ctx.beginPath(); ctx.arc(q.x, q.y, r, 0, 7); ctx.fillStyle = tone.plate; ctx.fill();
         ctx.lineWidth = 1.5; ctx.strokeStyle = col; ctx.globalAlpha = near * 0.5; ctx.stroke();
         ctx.beginPath(); ctx.arc(q.x, q.y, r, -Math.PI / 2, -Math.PI / 2 + Math.max(0.02, n.pct ?? 1) * Math.PI * 2);
-        ctx.lineWidth = 5 * q.k; ctx.globalAlpha = near; ctx.shadowColor = col; ctx.shadowBlur = 14; ctx.stroke(); ctx.shadowBlur = 0;
+        ctx.lineWidth = 5 * q.k; ctx.globalAlpha = near; ctx.shadowColor = col; ctx.shadowBlur = 14 * tone.glow; ctx.stroke(); ctx.shadowBlur = 0;
         ctx.fillStyle = tone.ink; ctx.font = `700 ${Math.max(13, 16 * q.k)}px ${font}`;
         if (r > 15) ctx.fillText(n.short, q.x, q.y);
         const small = w < 560; // on a phone the panels below carry the numbers
@@ -174,7 +184,7 @@ export default function Scene({ nodes, score, total }) {
     window.addEventListener("pointermove", move);
     size();
     raf = requestAnimationFrame(draw);
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener("pointermove", move); };
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); mo.disconnect(); window.removeEventListener("pointermove", move); };
   }, []);
 
   return <canvas ref={ref} role="img" aria-label="Animated model of the services K12 Stack runs on. The same numbers are in the panels beside it." />;
