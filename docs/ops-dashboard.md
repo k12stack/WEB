@@ -60,3 +60,6 @@ This page deliberately does not follow the design system (dark, animated, glowin
 The Google sign-in round trip has not been completed against the real Supabase project (it needs the owner's Google sign-in). The owner check was tested against a stand-in server.
 
 The three provider calls in `lib/ops/sources.js` were written against the providers' documentation and have not run with real tokens. The Supabase query itself was run against production and works. First run: open `/ops`, and if a panel says "Error", the message names the provider and status code.
+
+## Light and dark
+The console is dark by default. The sun and moon button in the top bar switches it to light and back; the choice is kept in that browser (`localStorage` key `ops-mode`) and applied before the first paint by `app/ops/layout.js`. Both palettes live in `app/ops/ops.css` (`.ops-root` and `.ops-root[data-mode="light"]`); the canvas scene reads its colours from the same variables.
