@@ -251,6 +251,17 @@ export default function About() {
             stack sooner, tell us.
           </p>
         </Reveal>
+        <Reveal>
+          <div className="mt-10 panel p-6 max-w-3xl">
+            <div className="eyebrow mb-2">Who runs K12 Stack</div>
+            <p className="text-steel-200">
+              K12 Stack is operated by Thomas D. Lawing.
+            </p>
+            <p className="mt-3 text-sm text-steel-400">
+              hello@k12stack.org · Security: security@k12stack.org · 803 Buena Vista Dr., Rockport, Texas 78382
+            </p>
+          </div>
+        </Reveal>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/stacks" className="btn btn-primary">See the Stackverse</Link>
           <a href={`${DEMO_URL}/#/start`} className="btn btn-ghost">Start a free pilot</a>

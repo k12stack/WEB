@@ -142,7 +142,11 @@ const SECTIONS = [
   {
     id: "contact",
     title: "Contact",
-    body: ["Email hello@k12stack.org with any question about privacy."],
+    body: [
+      "K12 Stack is operated by its owner, Thomas D. Lawing, who is responsible for this policy.",
+      "Postal address: 803 Buena Vista Dr., Rockport, Texas 78382. Email hello@k12stack.org with any question about privacy.",
+      "Security: report a vulnerability or a suspected incident to security@k12stack.org.",
+    ],
   },
 ];
 
