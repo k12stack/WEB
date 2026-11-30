@@ -57,3 +57,6 @@ real GitHub handle. Every stack repo link is built from it automatically.
 - Sponsor slots are static placeholders; add a logo to `public/` and set it in `lib/site.js`.
 - The contact form opens the visitor's email app (no backend). Swap in Formspree
   or a Next API route later if you want hosted submissions.
+
+## License
+Copyright (C) 2026 Thomas D. Lawing. Licensed under the GNU Affero General Public License v3.0 (`LICENSE`).
