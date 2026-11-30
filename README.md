@@ -1,18 +1,21 @@
-# K12 Stack
+# K12 Stack website
 
-Free, open operations tools for K-12 school districts. Built with Next.js 14 (App Router) and deployable to Vercel in minutes.
+The public site at k12stack.org: what K12 Stack is, the Stackverse, the job board, free tools and Texas references, and the legal pages. The product itself (the live demo and cloud pilot) is a separate repository, `k12stack/k12-stack`, served at demo.k12stack.org.
 
-## What's inside
+K12 Stack will be released as open source. This repository is private while we finish review.
 
-- **Animated home page** — node-network hero, floating "stack" graphic, scroll reveals
-- **Knowledge Stack** (`/tools`) — four live, browser-based tools:
-  - Transportation Calculators — route cost, cost-per-rider, fleet replacement
-  - Bond Project Dashboard — KPIs, charts, filterable project table (recharts)
-  - School Safety Tools — emergency supply, reunification throughput, drill compliance
-  - Resource Library — searchable, TASBO-style reference library
-- **Stackverse** (`/stacks`) — experience stacks + Operations repos linking to your GitHub
-- **About**, **Contact**, sponsor slots, fully mobile responsive
-- Dark navy + silver theme, IBM Plex + Bricolage Grotesque type, large readable sizing
+Built with Next.js 14 (App Router) and Tailwind CSS, deployed on Vercel. Light and dark themes; Public Sans.
+
+## Pages
+
+| Route | What it is |
+|---|---|
+| `/` | Home: the stacks, screenshots from the demo, what comes next |
+| `/stacks` | Stackverse: each stack, live or coming soon, linking into the demo |
+| `/jobs`, `/jobs/[district]`, `/jobs/districts` | Public job board, read from the K12 Stack database (`lib/jobs.js`) |
+| `/tools` | Knowledge: software cost calculator, procurement and public information references, resource library |
+| `/about`, `/contact` | About K12 Stack; contact (opens the visitor's email app) |
+| `/terms`, `/privacy` | Terms of Use and Privacy Policy |
 
 ## Run locally
 
@@ -21,42 +24,22 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
-## Deploy to Vercel
+## Settings
 
-**Option A — Git (recommended)**
-1. Push this folder to a new GitHub repo.
-2. Go to vercel.com → New Project → import the repo.
-3. Framework preset auto-detects **Next.js**. Click Deploy. Done.
+| Variable | Used by |
+|---|---|
+| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | The job board (`lib/jobs.js`). The publishable key is public by design; never put a secret key here. |
 
-**Option B — CLI**
-```bash
-npm i -g vercel
-vercel            # follow prompts
-vercel --prod
-```
-
-Point your `k12stack.org` domain at the project in Vercel → Settings → Domains
-(update your GoDaddy DNS to Vercel's nameservers or add the records Vercel shows).
-
-## Edit the content (one place each)
+## Edit the content
 
 | What | File |
 |------|------|
-| GitHub username, brand, email, socials, sponsors | `lib/site.js` |
-| Stack names + repo slugs (the `/stacks` cards) | `lib/stacks.js` |
-| Resource library entries | `lib/resources.js` |
-| Bond dashboard demo data | `app/tools/bond-dashboard/page.js` (`PROJECTS`) |
-| Theme colors | `tailwind.config.js` + `app/globals.css` |
+| Brand, email, navigation | `lib/site.js` |
+| Stacks and their status | `lib/stacks.js` |
+| Resource library | `lib/resources.js` |
+| Theme | `tailwind.config.js`, `app/globals.css` |
 
-### ⚠️ First thing to set
-Open `lib/site.js` and change `GITHUB_USER` from `"YOUR_GITHUB_USERNAME"` to your
-real GitHub handle. Every stack repo link is built from it automatically.
-
-## Notes
-- Static site — no database or server needed. Perfect for Vercel's free tier.
-- Sponsor slots are static placeholders; add a logo to `public/` and set it in `lib/site.js`.
-- The contact form opens the visitor's email app (no backend). Swap in Formspree
-  or a Next API route later if you want hosted submissions.
+Pushes to `main` deploy to production on Vercel; pull requests get a preview link.
 
 ## License
 Copyright (C) 2026 Thomas D. Lawing. Licensed under the GNU Affero General Public License v3.0 (`LICENSE`).

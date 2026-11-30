@@ -16,7 +16,7 @@ export default function Footer() {
           </div>
           <p className="mt-3 text-steel-300 max-w-sm">{SITE.tagline}</p>
           <p className="mt-4 text-sm text-steel-400 max-w-sm">
-            Open, district-owned operations software for K-12 school districts. Built by operators, for operators.
+            District-owned operations software for K-12 school districts. Built by operators, for operators.
           </p>
         </div>
 
@@ -36,11 +36,6 @@ export default function Footer() {
         <div>
           <div className="eyebrow mb-4">Connect</div>
           <ul className="space-y-2.5">
-            <li>
-              <a href={SITE.githubOrgUrl} target="_blank" rel="noreferrer" className="text-steel-300 hover:text-steel-100 transition-colors">
-                GitHub
-              </a>
-            </li>
             <li>
               <a href={`mailto:${SITE.email}`} className="text-steel-300 hover:text-steel-100 transition-colors">
                 {SITE.email}
@@ -64,7 +59,7 @@ export default function Footer() {
       </div>
       <div className="border-t border-[var(--hairline)]">
         <div className="wrap py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-steel-400">
-          <span>© {new Date().getFullYear()} {SITE.name}. Open and free for districts.</span>
+          <span>© {new Date().getFullYear()} {SITE.name}. The cloud pilot is free while K12 Stack is in development. We'll publish any price for hosting before it applies.</span>
           <span className="flex items-center gap-4">
             {LEGAL.map((i) => (
               <Link key={i.href} href={i.href} className="hover:text-steel-100 transition-colors">

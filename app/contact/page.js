@@ -43,10 +43,6 @@ export default function Contact() {
             <span className="w-10 h-10 rounded-lg bg-accent/10 border border-accent/30 grid place-items-center text-accent">@</span>
             <span><div className="text-xs text-steel-400 font-mono uppercase tracking-wider">Email</div><div className="text-steel-100">{SITE.email}</div></span>
           </a>
-          <a href={SITE.githubOrgUrl} target="_blank" rel="noreferrer" className="panel panel-hover p-5 flex items-center gap-4 block">
-            <span className="w-10 h-10 rounded-lg bg-accent/10 border border-accent/30 grid place-items-center text-accent">›_</span>
-            <span><div className="text-xs text-steel-400 font-mono uppercase tracking-wider">GitHub</div><div className="text-steel-100">Fork the stacks</div></span>
-          </a>
         </div>
       </div>
 
