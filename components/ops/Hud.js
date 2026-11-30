@@ -15,7 +15,8 @@ function ago(iso) {
 }
 const stateText = (s) => s.status === "live" ? "Live" : s.status === "entered" ? "Updated " + ago(s.asOf) : s.status === "error" ? "Error" : "Standing by";
 const SHORT = { claude: "AI", supabase: "DB", github: "Git", vercel: "Web", resend: "Mail", domain: "DNS" };
-const ORDER_LEFT = ["claude", "supabase", "resend"];
+const ORDER_LEFT = ["claude", "supabase"]; // the two tallest cards; the rest stack on the right
+const ORDER_RIGHT = ["github", "vercel", "resend", "domain"];
 
 function fmt(v, unit) {
   if (unit === "bytes") {
@@ -177,7 +178,7 @@ export default function Hud() {
   const gates = data?.gates || [];
   const done = gates.filter((g) => g.done).length;
   const left = sources.filter((s) => ORDER_LEFT.includes(s.id));
-  const right = sources.filter((s) => !ORDER_LEFT.includes(s.id));
+  const right = sources.filter((s) => !ORDER_LEFT.includes(s.id)).sort((a, b) => ORDER_RIGHT.indexOf(a.id) - ORDER_RIGHT.indexOf(b.id));
   const nodes = sources.map((s) => {
     const m = s.metrics.find((x) => x.limit);
     return { id: s.id, name: s.name, short: SHORT[s.id] || s.name.slice(0, 3), tone: sourceTone(s), pct: m ? Math.min(1, m.value / m.limit) : null, headline: headline(s) };
@@ -213,7 +214,7 @@ export default function Hud() {
             {nodes.length ? <Scene nodes={nodes} score={done} total={gates.length} /> : null}
             <p className="ops-stage-caption">Move the pointer to turn the model. Light follows the path work takes between services.</p>
           </div>
-          <div className="ops-col ops-col-right">{right.map((s, i) => <Card key={s.id} s={s} i={i + 3} />)}</div>
+          <div className="ops-col ops-col-right">{right.map((s, i) => <Card key={s.id} s={s} i={i + 2} />)}</div>
         </div>
       </div>
 
