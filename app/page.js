@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
-import { DEMO_URL } from "@/lib/site";
+
 import {
   Hero,
   FlowScene,
@@ -116,8 +116,8 @@ export default function Home() {
               <Link href="/contact" className={buttonVariants({ size: "lg" })}>
                 Become a founding district
               </Link>
-              <a href={`${DEMO_URL}/#/start`} className={buttonVariants({ variant: "secondary", size: "lg" })}>
-                Start a free pilot
+              <a href="/contact" className={buttonVariants({ variant: "secondary", size: "lg" })}>
+                Ask about a pilot
               </a>
               <Link href="/stacks" className={buttonVariants({ variant: "ghost", size: "lg" })}>
                 Try the live demo
