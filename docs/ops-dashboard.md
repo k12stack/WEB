@@ -3,7 +3,7 @@
 An owner-only console at `https://www.k12stack.org/ops` that shows plan usage for the services
 K12 Stack runs on, and the market-readiness gates.
 
-**Viewing is public for now** (`OPS_PUBLIC = true` in `lib/ops/auth.js`, owner's choice, to show the console). Anyone with the link sees the numbers and the readiness gates. Entering readings still needs the owner's Google account, `k12stack@gmail.com`. Set `OPS_PUBLIC` to `false` to make the whole console owner-only again. The site footer links to it as "Owner dashboard".
+**Viewing is public for now** (`OPS_PUBLIC = true` in `lib/ops/auth.js`, owner's choice, to show the console). Anyone with the link sees the numbers and the readiness gates. Entering readings still needs the owner's Google account, `k12stack@gmail.com`. Set `OPS_PUBLIC` to `false` to make the whole console owner-only again. The site footer links to it as "K12 Stack status".
 
 While it is public, visitors see a copy of the owner's readings held in the site's data cache (`lib/ops/publicReadings.js`). If that copy is evicted, hand-entered cards read "Standing by" for visitors until the owner next opens the console.
 
