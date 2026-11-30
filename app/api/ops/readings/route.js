@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { COOKIE, readOwnerData, saveOwnerData } from "@/lib/ops/auth";
 import { cleanValues, mergeManual } from "@/lib/ops/manual";
+import { setPublicReadings } from "@/lib/ops/publicReadings";
 
 export const dynamic = "force-dynamic";
 
@@ -21,5 +22,6 @@ export async function POST(req) {
   }
   if (!changed) return NextResponse.json({ error: "Those weren't numbers the console can use." }, { status: 400 });
   if (!(await saveOwnerData(token, data))) return NextResponse.json({ error: "Couldn't save. Try again." }, { status: 502 });
+  await setPublicReadings(data);
   return NextResponse.json({ ok: true });
 }

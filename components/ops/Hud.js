@@ -160,7 +160,10 @@ export default function Hud() {
       const res = await fetch("/api/ops/data" + (fresh ? "?fresh=1" : ""), { cache: "no-store" });
       if (res.status === 401) { window.location.href = "/ops/login"; return; }
       if (!res.ok) throw new Error("The console could not load usage (" + res.status + ").");
-      setData(await res.json()); setError(null);
+      const body = await res.json();
+      setData(body); setError(null);
+      // A signed-out read right after the owner's stores the copy of the readings that visitors see.
+      if (body.owner) setTimeout(() => fetch("/api/ops/data", { credentials: "omit", cache: "no-store" }).catch(() => {}), 800);
     } catch (e) { setError(String(e.message || e)); }
   }, []);
 
@@ -187,9 +190,18 @@ export default function Hud() {
         <span className="ops-sub">{data ? "Updated " + new Date(data.at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : "Loading usage…"}</span>
         <span className="ops-spacer" />
         <span className="ops-clock" aria-hidden="true">{clock}</span>
-        <button type="button" className="ops-btn" onClick={() => setEditing(true)}>Update readings</button>
-        <button type="button" className="ops-btn" onClick={() => load(true)}>Refresh</button>
-        <form method="post" action="/api/ops/logout"><button type="submit" className="ops-btn">Sign out</button></form>
+        {data?.owner ? (
+          <>
+            <button type="button" className="ops-btn" onClick={() => setEditing(true)}>Update readings</button>
+            <button type="button" className="ops-btn" onClick={() => load(true)}>Refresh</button>
+            <form method="post" action="/api/ops/logout"><button type="submit" className="ops-btn">Sign out</button></form>
+          </>
+        ) : (
+          <>
+            <a className="ops-btn" href="/">K12 Stack home</a>
+            <a className="ops-owner" href="/ops/login">Owner sign-in</a>
+          </>
+        )}
       </header>
 
       <div>

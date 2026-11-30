@@ -111,6 +111,9 @@
 .ops-login-card input { font: inherit; font-size: 18px; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--hud-line); background: rgba(3, 9, 18, 0.7); color: var(--hud-ink); }
 .ops-error { color: var(--hud-bad) !important; font-weight: 600; }
 
+.ops-owner { color: var(--hud-dim); font-size: 14px; text-decoration: none; }
+.ops-owner:hover { color: var(--hud-ink); text-decoration: underline; }
+
 /* Readings drawer */
 .ops-drawer { margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(460px, 100vw); max-width: none; border: 0; border-left: 1px solid var(--hud-line);
   padding: 22px 24px 28px; color: var(--hud-ink); overflow: auto; font-size: 17px;
