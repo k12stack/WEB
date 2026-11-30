@@ -1,0 +1,17 @@
+# Lint and build on every pull request and push (audit T-05). A failing build shows on the pull request before it merges.
+name: ci
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
