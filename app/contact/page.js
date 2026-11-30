@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { SITE, DEMO_URL } from "@/lib/site";
+import { SITE } from "@/lib/site";
 
 const TOPICS = [
   "General",
@@ -31,13 +31,13 @@ export default function Contact() {
         </h1>
         <p className="mt-5 text-lg text-steel-300 max-w-md">
           Questions, contributions, district pilots, or sponsorship — reach out.
-          K12 Stack is built in the open and better with collaborators.
+          K12 Stack is better with collaborators.
         </p>
 
         <div className="mt-10 space-y-4">
-          <a href={`${DEMO_URL}/#/start`} className="panel panel-hover p-5 flex items-center gap-4 block">
+          <a href={`mailto:${SITE.email}?subject=Pilot`} className="panel panel-hover p-5 flex items-center gap-4 block">
             <span className="w-10 h-10 rounded-lg bg-accent/10 border border-accent/30 grid place-items-center text-accent">→</span>
-            <span><div className="text-xs text-steel-400 font-mono uppercase tracking-wider">Free cloud pilot</div><div className="text-steel-100">Start your district now</div></span>
+            <span><div className="text-xs text-steel-400 font-mono uppercase tracking-wider">Pilot</div><div className="text-steel-100">Ask about a pilot for your district</div></span>
           </a>
           <a href={`mailto:${SITE.email}`} className="panel panel-hover p-5 flex items-center gap-4 block">
             <span className="w-10 h-10 rounded-lg bg-accent/10 border border-accent/30 grid place-items-center text-accent">@</span>

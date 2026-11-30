@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { CHIEFS, OPERATIONS } from "@/lib/stacks";
-import { DEMO_URL } from "@/lib/site";
+
 
 export const metadata = {
   title: "About — Technology Districts Own",
@@ -32,7 +32,7 @@ const ROADMAP = [
     items: [
       "Core Stack: people, org chart, approval paths, settings, bulk import and the audit log",
       "Finance and Business Office, Work Order, Facility Rental and Project Management stacks",
-      "Free cloud pilot: sign in with Google, create your district, pick your stacks",
+      "Pilot districts: ask us. A separate pilot environment for real district data is being set up",
       "A private demo sandbox for every visitor",
     ],
   },
@@ -264,7 +264,7 @@ export default function About() {
         </Reveal>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/stacks" className="btn btn-primary">See the Stackverse</Link>
-          <a href={`${DEMO_URL}/#/start`} className="btn btn-ghost">Start a free pilot</a>
+          <a href="/contact" className="btn btn-ghost">Ask about a pilot</a>
           <Link href="/tools" className="btn btn-ghost">Use the free tools</Link>
         </div>
       </section>
