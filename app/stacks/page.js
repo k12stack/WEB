@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import AppWindow, { SCREENS, SCREEN_FOR_STACK } from "@/components/home/AppWindow";
 import { CORE, GROUPS, stacksIn, liveStacks, shortName, listOf, demoLink } from "@/lib/stacks";
 import { DEMO_URL } from "@/lib/site";
 
@@ -46,6 +47,9 @@ function StackCard({ s, featured = false }) {
         <span className={`pill ${live ? "pill-live" : "pill-progress"}`}>{live ? "Live demo" : "Coming soon"}</span>
       </div>
       <h3 className={`mt-4 font-display font-semibold ${featured ? "text-3xl" : "text-xl"}`}>{s.name}</h3>
+      {SCREENS[SCREEN_FOR_STACK[s.id]] && (
+        <AppWindow screen={SCREEN_FOR_STACK[s.id]} className="mt-4" sizes={featured ? "(min-width: 1120px) 1040px, 100vw" : "(min-width: 768px) 520px, 100vw"} />
+      )}
       <div className="mt-1 text-sm text-accent">{s.tag}</div>
       <p className="mt-3 text-steel-300 text-[0.95rem]">{s.blurb}</p>
       <Chips items={s.modules} />
