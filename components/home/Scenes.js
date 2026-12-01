@@ -19,7 +19,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 /* ------------------------------------------------------------------ */
 const HERO_LAYERS = [
   { screen: "core", label: "Core", rest: -46, open: -12, scale: 0.9 },
-  { screen: "finance", label: "Finance and Business Office", rest: -23, open: -6, scale: 0.95 },
+  { screen: "finance", label: "Business and Finance", rest: -23, open: -6, scale: 0.95 },
   { screen: "capital", label: "Capital Projects", rest: 0, open: 0, scale: 1 },
 ];
 const layerTransform = (l, q) => `translateY(${lerp(l.rest, l.open, q)}%) scale(${l.scale})`;
@@ -521,7 +521,7 @@ export function Showcases() {
       <section className="overflow-hidden bg-surface-subtle py-20 md:py-28">
         <div className="wrap grid items-center gap-12 lg:grid-cols-[0.75fr_1.25fr]">
           <Reveal>
-            <div className="text-[15px] font-semibold text-brand">Finance and business office</div>
+            <div className="text-[15px] font-semibold text-brand">Business and finance</div>
             <h2 className="mt-2 text-4xl font-bold leading-tight tracking-[-0.02em] text-fg md:text-5xl">
               Purchasing that checks itself against the law.
             </h2>

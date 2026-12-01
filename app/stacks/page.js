@@ -6,7 +6,7 @@ import { DEMO_URL } from "@/lib/site";
 export const metadata = {
   title: "The Stackverse — Live Demo",
   description:
-    "Pick a stack and work in it. Core and four Operations stacks (finance and business office with purchasing, work orders, facility rentals and capital projects) run in a live demo district on the real rules. No sign-up, synthetic data.",
+    "Pick a stack and work in it. Core and four Operations stacks (business and finance with purchasing, work orders, facility rentals and capital projects) run in a live demo district on the real rules. No sign-up, synthetic data.",
 };
 
 function ExtIcon() {
