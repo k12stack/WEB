@@ -8,7 +8,6 @@ import { buttonVariants } from "@/components/ui/button";
 import { useInView, useReducedMotion, useScrollProgress } from "@/components/home/useScrollMotion";
 // These scenes are still (design-system README, Motion): each draws the layout
 // it already had for reduced motion, and nothing moves on load or on scroll.
-// every scene shows its final state and nothing moves.
 
 const lerp = (a, b, t) => a + (b - a) * t;
 
