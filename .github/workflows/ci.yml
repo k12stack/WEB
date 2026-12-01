@@ -15,3 +15,9 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run build
+      # The site's stack list must match the demo (work order task 4). A warning on pull requests, a failure on main.
+      - name: Stack list matches the demo
+        run: |
+          if node scripts/sync-manifest.mjs --check; then exit 0; fi
+          if [ "${{ github.ref }}" = "refs/heads/main" ]; then exit 1; fi
+          echo "::warning::lib/manifest.snapshot.json differs from the demo. Run node scripts/sync-manifest.mjs, or merge the sync pull request."

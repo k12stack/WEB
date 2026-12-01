@@ -1,12 +1,13 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import { CORE, OPERATIONS, EXPERIENCE, demoLink } from "@/lib/stacks";
+import { CORE, GROUPS, stacksIn, liveStacks, shortName, listOf, demoLink } from "@/lib/stacks";
 import { DEMO_URL } from "@/lib/site";
 
 export const metadata = {
   title: "The Stackverse — Live Demo",
-  description:
-    "Pick a stack and work in it. Core and four Operations stacks (business and finance with purchasing, work orders, facility rentals and capital projects) run in a live demo district on the real rules. No sign-up, synthetic data.",
+  description: `Pick a stack and work in it. Core and ${liveStacks().length} stacks (${listOf(
+    liveStacks().map((s) => shortName(s).toLowerCase())
+  )}) run in a live demo district on the real rules. No sign-up, synthetic data.`,
 };
 
 function ExtIcon() {
@@ -42,10 +43,7 @@ function StackCard({ s, featured = false }) {
   const body = (
     <>
       <div className="flex items-center justify-between">
-        <span className="font-mono text-xs text-steel-400">{s.no}</span>
-        <span className="flex items-center gap-2">
-          <span className={`pill ${live ? "pill-live" : "pill-progress"}`}>{live ? "Live demo" : "Coming soon"}</span>
-        </span>
+        <span className={`pill ${live ? "pill-live" : "pill-progress"}`}>{live ? "Live demo" : "Coming soon"}</span>
       </div>
       <h3 className={`mt-4 font-display font-semibold ${featured ? "text-3xl" : "text-xl"}`}>{s.name}</h3>
       <div className="mt-1 text-sm text-accent">{s.tag}</div>
@@ -53,7 +51,7 @@ function StackCard({ s, featured = false }) {
       <Chips items={s.modules} />
       {s.roles && (
         <div className="mt-5">
-          <div className="font-mono text-[0.68rem] tracking-[0.2em] uppercase text-steel-400">Sign in as</div>
+          <div className="text-sm font-semibold text-steel-400">Sign in as</div>
           <Chips items={s.roles} tone="accent" />
         </div>
       )}
@@ -81,8 +79,6 @@ function StackCard({ s, featured = false }) {
 }
 
 export default function Stacks() {
-  const live = OPERATIONS.filter((s) => s.live);
-  const coming = OPERATIONS.filter((s) => !s.live);
   return (
     <div className="wrap py-16 md:py-24">
       {/* Hero */}
@@ -102,65 +98,45 @@ export default function Stacks() {
         </p>
       </Reveal>
 
-      {/* Layer 1 */}
+      {/* Core */}
       <section className="mt-20">
-        <LayerHead n="1" title="Core Stack" note="The foundation every other stack plugs into." />
+        <SectionHead title={CORE.name} note="The foundation every other stack plugs into." />
         <Reveal>
           <StackCard s={CORE} featured />
         </Reveal>
       </section>
 
-      {/* Layer 2 */}
-      <section className="mt-20">
-        <LayerHead
-          n="2"
-          title="Operations Stack"
-          note="The day-to-day engine. Each stack has its own screens and records, and your district assigns each one to the department that runs it. They work together through Core's people, records and events."
-        />
-        <div className="grid md:grid-cols-2 gap-5">
-          {live.map((s, i) => (
-            <Reveal
-              key={s.id}
-              delay={(i % 2) * 80}
-              className={live.length % 2 === 1 && i === live.length - 1 ? "md:col-span-2" : ""}
-            >
-              <StackCard s={s} />
-            </Reveal>
-          ))}
-        </div>
-        <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {coming.map((s, i) => (
-            <Reveal key={s.id} delay={i * 60}>
-              <div className="rounded-xl border border-[var(--hairline)] p-5 h-full">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-steel-400">{s.no}</span>
-                  <span className="pill pill-progress">Coming soon</span>
-                </div>
-                <div className="mt-3 font-display font-semibold text-steel-100">{s.name}</div>
-                <p className="mt-1 text-sm text-steel-400">{s.blurb}</p>
+      {/* The stacks, by the kind of work they do. Live first, then what's coming. Your district decides who runs each. */}
+      {GROUPS.map((g) => {
+        const live = stacksIn(g.id).filter((s) => s.live);
+        const coming = stacksIn(g.id).filter((s) => !s.live);
+        if (!live.length && !coming.length) return null;
+        return (
+          <section key={g.id} className="mt-20">
+            <SectionHead title={g.name} />
+            {live.length > 0 && (
+              <div className="grid md:grid-cols-2 gap-5">
+                {live.map((s, i) => (
+                  <Reveal key={s.id} className={live.length % 2 === 1 && i === live.length - 1 ? "md:col-span-2" : ""}>
+                    <StackCard s={s} />
+                  </Reveal>
+                ))}
               </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* Layer 3 */}
-      <section className="mt-20">
-        <LayerHead n="3" title="Teaching & Student Stacks" note="Coming after Operations." />
-        <div className="grid sm:grid-cols-2 gap-4">
-          {EXPERIENCE.map((s, i) => (
-            <Reveal key={s.id} delay={i * 70}>
-              <div className="rounded-xl border border-[var(--hairline)] p-6 h-full">
-                <div className="flex items-center justify-between">
-                  <div className="font-display text-lg font-semibold text-steel-100">{s.name}</div>
-                  <span className="pill pill-soon">Planned</span>
-                </div>
-                <p className="mt-2 text-steel-400">{s.blurb}</p>
+            )}
+            {coming.length > 0 && (
+              <div className={`${live.length ? "mt-5 " : ""}grid sm:grid-cols-2 lg:grid-cols-3 gap-4`}>
+                {coming.map((s) => (
+                  <div key={s.id} className="rounded-xl border border-[var(--hairline)] p-5 h-full">
+                    <span className="pill pill-progress">Coming soon</span>
+                    <div className="mt-3 font-display font-semibold text-steel-100">{s.name}</div>
+                    <p className="mt-1 text-sm text-steel-400">{s.blurb}</p>
+                  </div>
+                ))}
               </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+            )}
+          </section>
+        );
+      })}
 
       {/* How the demo works */}
       <Reveal>
@@ -189,15 +165,11 @@ export default function Stacks() {
   );
 }
 
-function LayerHead({ n, title, note }) {
+function SectionHead({ title, note }) {
   return (
-    <Reveal>
-      <div className="mb-8 flex flex-col gap-2">
-        <span className="eyebrow">Layer {n}</span>
-        <h2 className="font-display text-2xl md:text-3xl font-bold">{title}</h2>
-        <p className="text-steel-400">{note}</p>
-      </div>
-    </Reveal>
+    <div className="mb-8 flex flex-col gap-2">
+      <h2 className="font-display text-2xl md:text-3xl font-bold">{title}</h2>
+      {note && <p className="text-steel-400">{note}</p>}
+    </div>
   );
 }
-

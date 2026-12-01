@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, Loader2, OctagonX } from "lucide-react";
 import AppWindow from "@/components/home/AppWindow";
+import { comingStacks, liveStacks, shortName } from "@/lib/stacks";
 import { buttonVariants } from "@/components/ui/button";
 import { useInView, useReducedMotion, useScrollProgress } from "@/components/home/useScrollMotion";
 // These scenes are still (design-system README, Motion): each draws the layout
@@ -632,17 +633,14 @@ export function MissionReveal() {
 /* ------------------------------------------------------------------ */
 /* What's next: unfinished layers waiting to stack on.                 */
 /* ------------------------------------------------------------------ */
-const NEXT = [
-  {
-    name: "District AI assistant",
-    d: "A chat assistant inside every stack, running on a model the district can host itself and trained for school operations. The goal: free, or close to it, for public school districts.",
-    note: "Until it's ready, districts will be able to connect an assistant they already use, such as Microsoft Copilot, ChatGPT, Claude, Gemini or Grok.",
-  },
-  { name: "Transportation", d: "Routing, fleet and rider-cost intelligence for student transportation." },
-  { name: "Energy Management", d: "Utility usage, demand monitoring and flagged savings opportunities." },
-  { name: "Board and Governance", d: "Agendas, votes, the policy library, public information requests and records retention." },
-  { name: "Communications", d: "Templated, multi-channel district communications and notifications." },
-];
+// What's coming comes from the demo's stack list (lib/manifest.snapshot.json), so it can't fall behind.
+const ASSISTANT_NOTE =
+  "Until it's ready, districts will be able to connect an assistant they already use, such as Microsoft Copilot, ChatGPT, Claude, Gemini or Grok.";
+const NEXT = comingStacks().map((s) => ({
+  name: shortName(s),
+  d: s.blurb,
+  note: s.id === "assistant" ? ASSISTANT_NOTE : null,
+}));
 
 export function NextLayers() {
   const list = useRef(null);
@@ -653,9 +651,9 @@ export function NextLayers() {
         <Reveal>
           <h2 className="text-4xl font-bold leading-tight tracking-[-0.02em] text-fg md:text-5xl">Just keep stacking.</h2>
           <p className="mt-4 text-lg text-fg-secondary">
-            Six stacks run today on Core. These are next, and each will plug into the same people,
-            rules and records the moment it's ready, including an AI assistant built for school
-            districts.
+            {liveStacks().length} stacks run today on Core. These are next, and each will plug into the
+            same people, rules and records the moment it&apos;s ready, including an AI assistant built for
+            school districts.
           </p>
         </Reveal>
         <ul ref={list} className="relative" style={{ perspective: "1400px" }}>

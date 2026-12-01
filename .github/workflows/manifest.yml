@@ -1,0 +1,34 @@
+# Keeps the website's stack list in step with the demo (work order 2026-12-01, task 4).
+# Daily, or by hand: copies demo.k12stack.org/stacks/manifest.json into lib/manifest.snapshot.json and, if it
+# changed, opens a pull request. Merging it updates every stack name, status and count on the site.
+name: Sync stack list with the demo
+on:
+  schedule:
+    - cron: "17 11 * * *"   # 05:17 Central
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/sync-manifest.mjs
+      - name: Open a pull request if the list changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet lib/manifest.snapshot.json && { echo "No change."; exit 0; }
+          branch=sync/stack-list
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git commit -am "Sync stack list with the demo"
+          git push -f origin "$branch"
+          gh pr view "$branch" >/dev/null 2>&1 || gh pr create --head "$branch" --base main \
+            --title "Sync stack list with the demo" \
+            --body "The demo's stack list (demo.k12stack.org/stacks/manifest.json) changed. Merging this updates the website to match."
