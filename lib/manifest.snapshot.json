@@ -96,7 +96,34 @@
     "demoRoles": [
       "System Architect"
     ],
-    "tryThis": "Open Approval paths to see who signs off on what, by dollar amount."
+    "tryThis": "Open Approval paths to see who signs off on what, by dollar amount.",
+    "pages": [
+      "app/pages/core.js",
+      "app/pages/access.js"
+    ],
+    "mounts": [
+      {
+        "view": "Access",
+        "from": "app/pages/access.js",
+        "export": "accessPage"
+      },
+      {
+        "view": "Integrations",
+        "from": "app/pages/campus.js",
+        "export": "integrationsPage"
+      },
+      {
+        "view": "Connections",
+        "from": "app/pages/connections.js",
+        "export": "connectionsCore"
+      }
+    ],
+    "settingsCategories": [
+      "District",
+      "Portals",
+      "Security",
+      "Structure"
+    ]
   },
   "aliases": {
     "purchasing": "business_office"
@@ -127,6 +154,7 @@
           "Inspections",
           "Campus health",
           "Parts",
+          "Settings",
           "Import"
         ]
       },
@@ -135,6 +163,9 @@
         "assets",
         "inspection_points",
         "records"
+      ],
+      "settingsCategories": [
+        "Facilities"
       ],
       "folders": [
         "stacks/facilities"
@@ -145,6 +176,7 @@
       "pages": [
         "app/pages/workorders.js"
       ],
+      "mounts": [],
       "seeds": [
         "demo.sql"
       ],
@@ -182,6 +214,7 @@
           "Organizations",
           "Venues",
           "Blackouts",
+          "Settings",
           "Import"
         ],
         "renter": [
@@ -195,6 +228,9 @@
         "blackouts",
         "reservations"
       ],
+      "settingsCategories": [
+        "Facility Rentals"
+      ],
       "folders": [
         "stacks/rentals"
       ],
@@ -204,6 +240,7 @@
       "pages": [
         "app/pages/rentals.js"
       ],
+      "mounts": [],
       "seeds": [
         "demo.sql"
       ],
@@ -242,6 +279,7 @@
           "RFIs and submittals",
           "Board report",
           "Funding",
+          "Settings",
           "Import"
         ]
       },
@@ -249,6 +287,10 @@
       "importKinds": [
         "capital_projects",
         "project_budgets"
+      ],
+      "settingsCategories": [
+        "Capital",
+        "Capital Projects"
       ],
       "folders": [
         "stacks/capital"
@@ -260,6 +302,7 @@
         "app/pages/projects.js",
         "app/pages/construction.js"
       ],
+      "mounts": [],
       "seeds": [
         "demo.sql"
       ],
@@ -286,11 +329,13 @@
       },
       "menuNeeds": {},
       "importKinds": [],
+      "settingsCategories": [],
       "folders": [],
       "dbModules": [
         "energy"
       ],
       "pages": [],
+      "mounts": [],
       "seeds": [],
       "demoRoles": [],
       "tryThis": ""
@@ -311,11 +356,13 @@
       },
       "menuNeeds": {},
       "importKinds": [],
+      "settingsCategories": [],
       "folders": [],
       "dbModules": [
         "transportation"
       ],
       "pages": [],
+      "mounts": [],
       "seeds": [],
       "demoRoles": [],
       "tryThis": ""
@@ -344,6 +391,7 @@
         "default": [
           "Overview",
           "Budget",
+          "Next year's budget",
           "Chart of accounts",
           "Requisitions",
           "Purchase orders",
@@ -352,23 +400,35 @@
           "Inventory",
           "Accounts payable",
           "Payment runs",
+          "Payments by year",
           "Journal",
           "General ledger",
+          "Financial statements",
+          "Year end",
           "Receipts",
           "Bank accounts",
           "Bank reconciliation",
+          "Settings",
           "Import"
         ]
       },
       "menuNeeds": {},
       "importKinds": [
         "account_codes",
+        "journal_templates",
+        "vendor_compliance",
+        "vendor_bank_details",
+        "coding_rules",
+        "budget_organizations",
         "bank_accounts",
         "budgets",
         "vendors",
         "contracts",
         "inventory",
         "records"
+      ],
+      "settingsCategories": [
+        "Finance"
       ],
       "folders": [
         "stacks/procurement",
@@ -379,8 +439,12 @@
         "finance"
       ],
       "pages": [
-        "app/pages/money.js"
+        "app/pages/money.js",
+        "app/pages/money-purchasing.js",
+        "app/pages/money-payables.js",
+        "app/pages/money-ledger.js"
       ],
+      "mounts": [],
       "seeds": [
         "demo.sql"
       ],
@@ -435,6 +499,7 @@
           "Relations",
           "Onboarding",
           "My HR",
+          "Settings",
           "Import"
         ],
         "employee": [
@@ -457,6 +522,9 @@
         "training_requirements",
         "training_records"
       ],
+      "settingsCategories": [
+        "Human Resources"
+      ],
       "folders": [
         "stacks/people"
       ],
@@ -466,6 +534,13 @@
       "pages": [
         "app/pages/hr.js",
         "app/pages/hiring.js"
+      ],
+      "mounts": [
+        {
+          "view": "Substitutes",
+          "from": "app/pages/campus.js",
+          "export": "hrSubstitutesPage"
+        }
       ],
       "seeds": [
         "demo.sql",
@@ -518,6 +593,7 @@
         "Access": "campus.team.manage"
       },
       "importKinds": [],
+      "settingsCategories": [],
       "folders": [
         "stacks/employee"
       ],
@@ -527,6 +603,7 @@
       "pages": [
         "app/pages/campus.js"
       ],
+      "mounts": [],
       "seeds": [
         "demo_campus.sql"
       ],
@@ -586,6 +663,7 @@
           "Connections",
           "TEKS",
           "Courses",
+          "Settings",
           "Import"
         ]
       },
@@ -616,6 +694,9 @@
         "enrollments",
         "library_items"
       ],
+      "settingsCategories": [
+        "Teaching and Learning"
+      ],
       "folders": [
         "stacks/learning"
       ],
@@ -626,6 +707,7 @@
         "app/pages/learning.js",
         "app/pages/connections.js"
       ],
+      "mounts": [],
       "seeds": [
         "demo_learning.sql"
       ],
@@ -657,6 +739,7 @@
         "default": [
           "Students",
           "Families",
+          "Settings",
           "Import"
         ]
       },
@@ -668,6 +751,9 @@
         "students",
         "student_families"
       ],
+      "settingsCategories": [
+        "Parent portal"
+      ],
       "folders": [
         "stacks/student"
       ],
@@ -677,6 +763,7 @@
       "pages": [
         "app/pages/student-records.js"
       ],
+      "mounts": [],
       "seeds": [
         "demo_students.sql"
       ],
@@ -718,7 +805,8 @@
           "Network",
           "Cybersecurity",
           "Team",
-          "Automations"
+          "Automations",
+          "Settings"
         ]
       },
       "menuNeeds": {
@@ -726,6 +814,9 @@
         "Cybersecurity": "technology.cyber.view"
       },
       "importKinds": [],
+      "settingsCategories": [
+        "Technology"
+      ],
       "folders": [
         "stacks/technology"
       ],
@@ -736,8 +827,10 @@
         "app/pages/it.js",
         "app/pages/it-inventory.js",
         "app/pages/it-network.js",
+        "app/pages/it-network-map.js",
         "app/pages/it-cyber.js"
       ],
+      "mounts": [],
       "seeds": [
         "demo_it.sql",
         "demo_it_network.sql",
@@ -769,11 +862,13 @@
       },
       "menuNeeds": {},
       "importKinds": [],
+      "settingsCategories": [],
       "folders": [],
       "dbModules": [
         "governance"
       ],
       "pages": [],
+      "mounts": [],
       "seeds": [],
       "demoRoles": [],
       "tryThis": ""
@@ -794,11 +889,13 @@
       },
       "menuNeeds": {},
       "importKinds": [],
+      "settingsCategories": [],
       "folders": [],
       "dbModules": [
         "communications"
       ],
       "pages": [],
+      "mounts": [],
       "seeds": [],
       "demoRoles": [],
       "tryThis": ""
@@ -819,9 +916,11 @@
       },
       "menuNeeds": {},
       "importKinds": [],
+      "settingsCategories": [],
       "folders": [],
       "dbModules": [],
       "pages": [],
+      "mounts": [],
       "seeds": [],
       "demoRoles": [],
       "tryThis": ""
