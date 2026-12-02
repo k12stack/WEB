@@ -7,8 +7,10 @@ import AppWindow from "@/components/home/AppWindow";
 import { comingStacks, liveStacks, shortName } from "@/lib/stacks";
 import { buttonVariants } from "@/components/ui/button";
 import { useInView, useReducedMotion, useScrollProgress } from "@/components/home/useScrollMotion";
-// These scenes are still (design-system README, Motion): each draws the layout
-// it already had for reduced motion, and nothing moves on load or on scroll.
+
+// Motion here is CSS transitions and keyframes (globals.css: .k-rise, .k-reveal,
+// .k-pop) driven by scroll position and visibility. With reduced motion on,
+// every scene shows its final state and nothing moves.
 
 const lerp = (a, b, t) => a + (b - a) * t;
 
