@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, Loader2, OctagonX } from "lucide-react";
-import AppWindow from "@/components/home/AppWindow";
-import { comingStacks, liveStacks, shortName } from "@/lib/stacks";
+import AppWindow, { SCREEN_FOR_STACK } from "@/components/home/AppWindow";
+import { comingStacks, liveStacks, shortName, demoLink } from "@/lib/stacks";
 import { buttonVariants } from "@/components/ui/button";
 import { useInView, useReducedMotion, useScrollProgress } from "@/components/home/useScrollMotion";
 
@@ -588,6 +588,51 @@ export function Showcases() {
         </div>
       </section>
     </>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Every other live stack. The four above get a full scene; the rest   */
+/* come from the demo's stack list, so the page describes every stack  */
+/* it counts, and a stack that goes live appears here on its own.      */
+/* ------------------------------------------------------------------ */
+// The stacks the scenes above already show (by id in lib/manifest.snapshot.json)
+const SHOWCASED = ["work_orders", "business_office", "projects", "hr"];
+
+export function MoreStacks() {
+  const rest = liveStacks().filter((s) => !SHOWCASED.includes(s.id));
+  if (!rest.length) return null;
+  return (
+    <section className="border-t border-line bg-surface-subtle py-20 md:py-28">
+      <div className="wrap">
+        <Reveal className="max-w-3xl">
+          <div className="text-[15px] font-semibold text-brand">Also running today</div>
+          <h2 className="mt-2 text-4xl font-bold leading-tight tracking-[-0.02em] text-fg md:text-5xl">
+            {liveStacks().length} stacks, one set of records.
+          </h2>
+          <p className="mt-4 text-lg text-fg-secondary">
+            Those are four of them. Here are the other {rest.length}, each open in the demo right now.
+          </p>
+        </Reveal>
+        <ul className="mt-12 grid gap-6 md:grid-cols-2">
+          {rest.map((s, i) => (
+            <li key={s.id}>
+              <Reveal className="flex h-full flex-col rounded-md border border-line bg-surface p-5" delay={(i % 2) * 80}>
+                {SCREEN_FOR_STACK[s.id] && (
+                  <AppWindow screen={SCREEN_FOR_STACK[s.id]} sizes="(min-width: 768px) 540px, 170vw" className="mb-5" />
+                )}
+                <div className="text-[15px] font-semibold text-brand">{s.tag}</div>
+                <h3 className="mt-1 text-2xl font-bold tracking-[-0.01em] text-fg">{shortName(s)}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-fg-secondary">{s.blurb}</p>
+                <a href={demoLink(s.id)} className="mt-4 inline-flex items-center gap-1 text-[15px] font-semibold text-brand hover:underline">
+                  Open it in the demo <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
 

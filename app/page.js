@@ -6,6 +6,7 @@ import {
   FlowScene,
   RulesReplay,
   Showcases,
+  MoreStacks,
   MissionReveal,
   NextLayers,
 } from "@/components/home/Scenes";
@@ -80,6 +81,7 @@ export default function Home() {
       <FlowScene />
       <RulesReplay />
       <Showcases />
+      <MoreStacks />
       <MissionReveal />
 
       {/* What we believe */}
