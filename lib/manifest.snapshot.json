@@ -84,6 +84,8 @@
         "Job titles",
         "Approval paths",
         "Settings",
+        "Sign-in",
+        "Reporting",
         "Stacks",
         "Access",
         "Integrations",
@@ -99,7 +101,9 @@
     "tryThis": "Open Approval paths to see who signs off on what, by dollar amount.",
     "pages": [
       "app/pages/core.js",
-      "app/pages/access.js"
+      "app/pages/access.js",
+      "app/pages/core-reporting.js",
+      "app/pages/core-sync.js"
     ],
     "mounts": [
       {
@@ -386,6 +390,7 @@
         "Inventory",
         "Accounts payable",
         "Payment runs",
+        "Payroll",
         "General ledger"
       ],
       "menus": {
@@ -402,6 +407,9 @@
           "Inventory",
           "Accounts payable",
           "Payment runs",
+          "Payroll",
+          "Pay runs",
+          "Payroll setup",
           "Cards and travel",
           "Payments by year",
           "Journal",
@@ -443,18 +451,26 @@
         "open_invoices",
         "opening_balances",
         "history_summaries",
-        "old_trial_balance"
+        "old_trial_balance",
+        "pay_groups",
+        "deduction_codes",
+        "person_deductions",
+        "payroll_ytd",
+        "payroll_register"
       ],
       "settingsCategories": [
-        "Finance"
+        "Finance",
+        "Payroll"
       ],
       "folders": [
         "stacks/procurement",
-        "stacks/finance"
+        "stacks/finance",
+        "stacks/payroll"
       ],
       "dbModules": [
         "procurement",
-        "finance"
+        "finance",
+        "payroll"
       ],
       "pages": [
         "app/pages/money.js",
@@ -463,11 +479,13 @@
         "app/pages/money-ledger.js",
         "app/pages/money-more.js",
         "app/pages/money-assets.js",
-        "app/pages/money-switch.js"
+        "app/pages/money-switch.js",
+        "app/pages/money-payroll.js"
       ],
       "mounts": [],
       "seeds": [
-        "demo.sql"
+        "demo.sql",
+        "demo_payroll.sql"
       ],
       "demoRoles": [
         "AP Manager",
@@ -749,8 +767,8 @@
     {
       "id": "student_records",
       "name": "Student Records Stack",
-      "tag": "Students, families and custody",
-      "blurb": "The records a student keeps across every class and every year: the student, the adults recorded against them, identity verification, who may collect them, court orders read by counsel before anything changes, confidential addresses, family members a caregiver invites and what each may see, and a disclosure log of every read. Separate from the classroom on purpose, because transportation, nutrition, safety and child find all need a student without reaching into the LMS. This is where the SIS grows.",
+      "tag": "The student information system",
+      "blurb": "The student information system: enrollment and online registration, attendance, scheduling, report cards and transcripts, discipline and special programs, on top of the student, the adults recorded against them, custody and court orders. Restricted fields are masked until someone with the role asks with a reason, the most sensitive records are encrypted, and nothing leaves without a purpose, a destination and, for anything large or sensitive, a second person.",
       "group": "academics",
       "status": "live",
       "sort": 27,
@@ -758,26 +776,59 @@
       "inCatalog": true,
       "modules": [
         "Students",
-        "Families"
+        "Families",
+        "Enrollment",
+        "Attendance",
+        "Scheduling",
+        "Report cards",
+        "Discipline",
+        "Special programs",
+        "Data protection"
       ],
       "menus": {
         "default": [
           "Students",
           "Families",
+          "Enrollment",
+          "Attendance",
+          "Scheduling",
+          "Report cards",
+          "Discipline",
+          "Special programs",
+          "Data protection",
           "Settings",
           "Import"
         ]
       },
       "menuNeeds": {
         "Students": "campus.students.view",
-        "Families": "campus.family.manage"
+        "Families": "campus.family.manage",
+        "Data protection": "campus.students.view",
+        "Enrollment": "campus.students.view",
+        "Attendance": "sis.attendance.take",
+        "Scheduling": "sis.schedule.manage",
+        "Report cards": "sis.grades.post",
+        "Discipline": "sis.discipline.report",
+        "Special programs": "sis.programs.refer"
       },
       "importKinds": [
         "students",
-        "student_families"
+        "student_families",
+        "school_calendar",
+        "enrollment_codes",
+        "registration_requirements",
+        "attendance_codes",
+        "discipline_codes",
+        "graduation_requirements"
       ],
       "settingsCategories": [
-        "Parent portal"
+        "Parent portal",
+        "Student data protection",
+        "Enrollment",
+        "Attendance",
+        "Scheduling",
+        "Grades and transcripts",
+        "Discipline"
       ],
       "folders": [
         "stacks/student"
@@ -786,17 +837,21 @@
         "student"
       ],
       "pages": [
-        "app/pages/student-records.js"
+        "app/pages/student-records.js",
+        "app/pages/sis.js"
       ],
       "mounts": [],
       "seeds": [
-        "demo_students.sql"
+        "demo_students.sql",
+        "demo_sis.sql"
       ],
       "demoRoles": [
         "Campus office",
-        "General Counsel"
+        "General Counsel",
+        "Principal",
+        "Director of Student Services"
       ],
-      "tryThis": "As General Counsel, open a court order: nothing about the family changes until counsel has read it."
+      "tryThis": "As Principal, open Discipline and read an incident: the narrative is decrypted for you and the opening is logged against every student in it. Then open Data protection as Director of Student Services to see that log."
     },
     {
       "id": "technology",
@@ -901,29 +956,56 @@
     {
       "id": "communications",
       "name": "Communications Stack",
-      "tag": "Notifications",
-      "blurb": "Templated, multi-channel district communications and notifications.",
+      "tag": "Messages and alerts",
+      "blurb": "Messages to staff and families with approval over a size the district sets, delivery reports, family messages in each family's language once a person approves the translation, and emergency alerts written ahead and sent by named people. Families are reached through Student Records with parent rights applied.",
       "group": "governance",
-      "status": "coming_soon",
+      "status": "live",
       "sort": 50,
       "defaultChief": "cco",
       "inCatalog": true,
-      "modules": [],
+      "modules": [
+        "Compose",
+        "Messages",
+        "Alerts",
+        "Audiences"
+      ],
       "menus": {
-        "default": []
+        "default": [
+          "Overview",
+          "Compose",
+          "Messages",
+          "Alerts",
+          "Audiences",
+          "Settings",
+          "Import"
+        ]
       },
       "menuNeeds": {},
-      "importKinds": [],
-      "settingsCategories": [],
-      "folders": [],
+      "importKinds": [
+        "comm_audiences",
+        "alert_templates"
+      ],
+      "settingsCategories": [
+        "Communications"
+      ],
+      "folders": [
+        "stacks/communications"
+      ],
       "dbModules": [
         "communications"
       ],
-      "pages": [],
+      "pages": [
+        "app/pages/comms.js"
+      ],
       "mounts": [],
-      "seeds": [],
-      "demoRoles": [],
-      "tryThis": ""
+      "seeds": [
+        "demo_comms.sql"
+      ],
+      "demoRoles": [
+        "Director of Communications",
+        "Communications Specialist"
+      ],
+      "tryThis": "As the Specialist, send the Riverbend picture day message. It waits for the Director, because you drafted it."
     },
     {
       "id": "assistant",
