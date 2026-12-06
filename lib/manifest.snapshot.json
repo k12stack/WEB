@@ -320,29 +320,63 @@
     {
       "id": "energy",
       "name": "Energy Management Stack",
-      "tag": "Utilities",
-      "blurb": "Utility usage, demand monitoring and savings opportunity flagging.",
+      "tag": "Utilities and energy",
+      "blurb": "Utility accounts, meters, bills and building equipment in one place, with a command center that ranks what needs attention: overnight and weekend use, bills that are missing or wrong, equipment left running or fighting itself. Each item has its evidence and an estimated cost. Bills go to Business and Finance as requisitions when a person sends them. It monitors and recommends; it cannot control building equipment.",
       "group": "operations",
-      "status": "coming_soon",
+      "status": "live",
       "sort": 4,
       "defaultChief": "coo",
       "inCatalog": true,
-      "modules": [],
+      "modules": [
+        "Command center",
+        "Equipment",
+        "Accounts and meters",
+        "Bills",
+        "Budget and forecast"
+      ],
       "menus": {
-        "default": []
+        "default": [
+          "Command center",
+          "Equipment",
+          "Accounts and meters",
+          "Bills",
+          "Budget and forecast",
+          "Settings",
+          "Import"
+        ]
       },
       "menuNeeds": {},
-      "importKinds": [],
-      "settingsCategories": [],
-      "folders": [],
+      "importKinds": [
+        "utility_providers",
+        "energy_sites",
+        "utility_accounts",
+        "utility_meters",
+        "utility_bills",
+        "energy_equipment",
+        "energy_budgets",
+        "weather_days"
+      ],
+      "settingsCategories": [
+        "Energy"
+      ],
+      "folders": [
+        "stacks/energy"
+      ],
       "dbModules": [
         "energy"
       ],
-      "pages": [],
+      "pages": [
+        "app/pages/energy.js"
+      ],
       "mounts": [],
-      "seeds": [],
-      "demoRoles": [],
-      "tryThis": ""
+      "seeds": [
+        "demo_energy.sql"
+      ],
+      "demoRoles": [
+        "Energy Manager",
+        "Energy Specialist"
+      ],
+      "tryThis": "As the Energy Manager, open the first item on the command center and press Evidence. The chart shows the nights that changed. Everything in the demo is sample data and says so."
     },
     {
       "id": "transportation",
@@ -930,28 +964,60 @@
       "id": "governance",
       "name": "Board and Governance Stack",
       "tag": "Board and policy",
-      "blurb": "Board agendas, meetings and votes, policy library, public information requests and records retention.",
+      "blurb": "The district's Board business in one place: a command center that says what needs attention before the next meeting, a governance calendar of obligations, and an agenda builder that proposes items from purchasing, finance and construction, checks each for what is missing, and counts the posting deadline. A person publishes every agenda. Legal requirements carry their source and the date they were read.",
       "group": "governance",
-      "status": "coming_soon",
+      "status": "live",
       "sort": 40,
       "defaultChief": "cos",
       "inCatalog": true,
-      "modules": [],
+      "modules": [
+        "Command center",
+        "Agendas",
+        "Meetings",
+        "Directives",
+        "Policies",
+        "Calendar"
+      ],
       "menus": {
-        "default": []
+        "default": [
+          "Command center",
+          "Agendas",
+          "Meetings",
+          "Directives",
+          "Policies",
+          "Calendar",
+          "Settings",
+          "Import"
+        ]
       },
       "menuNeeds": {},
-      "importKinds": [],
-      "settingsCategories": [],
-      "folders": [],
+      "importKinds": [
+        "board_meetings",
+        "governance_obligations",
+        "board_members",
+        "board_policies"
+      ],
+      "settingsCategories": [
+        "Governance"
+      ],
+      "folders": [
+        "stacks/governance"
+      ],
       "dbModules": [
         "governance"
       ],
-      "pages": [],
+      "pages": [
+        "app/pages/governance.js"
+      ],
       "mounts": [],
-      "seeds": [],
-      "demoRoles": [],
-      "tryThis": ""
+      "seeds": [
+        "demo_governance.sql"
+      ],
+      "demoRoles": [
+        "Board Secretary",
+        "Board Services Specialist"
+      ],
+      "tryThis": "As the Board Secretary, open the command center. The next meeting shows how many items are ready and what each of the others is missing. Open Agendas and try to publish: it tells you what stands in the way, with the law behind each rule."
     },
     {
       "id": "communications",
