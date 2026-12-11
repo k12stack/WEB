@@ -74,6 +74,7 @@
       "Approval paths",
       "Settings",
       "Import",
+      "Signatures",
       "Audit"
     ],
     "menus": {
@@ -91,6 +92,7 @@
         "Integrations",
         "Connections",
         "Portals",
+        "Signatures",
         "Import",
         "Audit"
       ]
@@ -103,7 +105,8 @@
       "app/pages/core.js",
       "app/pages/access.js",
       "app/pages/core-reporting.js",
-      "app/pages/core-sync.js"
+      "app/pages/core-sync.js",
+      "app/pages/signatures.js"
     ],
     "mounts": [
       {
@@ -123,9 +126,11 @@
       }
     ],
     "settingsCategories": [
+      "AI",
       "District",
       "Portals",
       "Security",
+      "Signatures",
       "Structure"
     ]
   },
@@ -158,6 +163,7 @@
           "Inspections",
           "Campus health",
           "Parts",
+          "Signatures",
           "Settings",
           "Import"
         ]
@@ -219,6 +225,7 @@
           "Organizations",
           "Venues",
           "Blackouts",
+          "Signatures",
           "Settings",
           "Import"
         ],
@@ -283,6 +290,7 @@
           "RFIs and submittals",
           "Board report",
           "Funding",
+          "Signatures",
           "Settings",
           "Import"
         ]
@@ -341,6 +349,7 @@
           "Accounts and meters",
           "Bills",
           "Budget and forecast",
+          "Signatures",
           "Settings",
           "Import"
         ]
@@ -463,6 +472,7 @@
           "Bank accounts",
           "Bank reconciliation",
           "Switching over",
+          "Signatures",
           "Settings",
           "Import"
         ]
@@ -532,6 +542,36 @@
       "tryThis": "As the AP Clerk, try to approve an invoice. Separation of duties stops you."
     },
     {
+      "id": "planning_funding",
+      "name": "Planning and Funding Stack",
+      "tag": "Improvement plans and grants compliance",
+      "blurb": "District and campus improvement planning and federal program compliance in one stack. Every goal runs through to its strategy, the person assigned, the funding source, the budget, the evidence and the measured outcome.",
+      "group": "business",
+      "status": "coming_soon",
+      "sort": 11,
+      "defaultChief": "cfo",
+      "inCatalog": true,
+      "modules": [],
+      "menus": {
+        "default": []
+      },
+      "menuNeeds": {},
+      "importKinds": [],
+      "settingsCategories": [],
+      "folders": [
+        "stacks/planning"
+      ],
+      "dbModules": [
+        "planning",
+        "federal_programs"
+      ],
+      "pages": [],
+      "mounts": [],
+      "seeds": [],
+      "demoRoles": [],
+      "tryThis": ""
+    },
+    {
       "id": "hr",
       "name": "Human Resource Stack",
       "tag": "People and positions",
@@ -573,13 +613,15 @@
           "Relations",
           "Onboarding",
           "My HR",
+          "Signatures",
           "Settings",
           "Import"
         ],
         "employee": [
           "My HR",
           "Jobs",
-          "My hiring"
+          "My hiring",
+          "Signatures"
         ]
       },
       "menuNeeds": {
@@ -656,7 +698,8 @@
           "Absences",
           "Subs",
           "Staff",
-          "Access"
+          "Access",
+          "Signatures"
         ],
         "sub": [
           "Sub jobs",
@@ -743,6 +786,7 @@
           "Connections",
           "TEKS",
           "Courses",
+          "Signatures",
           "Settings",
           "Import"
         ]
@@ -830,6 +874,7 @@
           "Discipline",
           "Special programs",
           "Data protection",
+          "Signatures",
           "Settings",
           "Import"
         ]
@@ -888,6 +933,144 @@
       "tryThis": "As Principal, open Discipline and read an incident: the narrative is decrypted for you and the opening is logged against every student in it. Then open Data protection as Director of Student Services to see that log."
     },
     {
+      "id": "elevate",
+      "name": "Elevate Stack",
+      "tag": "Instructional effectiveness",
+      "blurb": "The record of teaching practice and growth: T-TESS and T-PESS appraisal with the Texas rules counted, coaching, feedback, student growth, growth plans, calibration and the Teacher Incentive Allotment, beside the district's priorities and standards. Rubrics are versioned and sealed. A rating is a person's judgment with its reason; nothing is scored by a machine. Not legal advice.",
+      "group": "academics",
+      "status": "live",
+      "sort": 28,
+      "defaultChief": "cao",
+      "inCatalog": true,
+      "modules": [
+        "My appraisal",
+        "Command center",
+        "Visits",
+        "Calendar",
+        "Growth plan",
+        "Resources",
+        "Student growth",
+        "Calibration",
+        "Instruction",
+        "Frameworks",
+        "Assignments",
+        "Incentive allotment",
+        "Reports",
+        "Rules"
+      ],
+      "menus": {
+        "default": [
+          "Overview",
+          "My appraisal",
+          "Command center",
+          "Visits",
+          "Calendar",
+          "Growth plan",
+          "Resources",
+          "Student growth",
+          "Calibration",
+          "Instruction",
+          "Frameworks",
+          "Assignments",
+          "Incentive allotment",
+          "Reports",
+          "Rules",
+          "Signatures",
+          "Settings",
+          "Import"
+        ]
+      },
+      "menuRoles": "elevate_roles",
+      "menuNeeds": {
+        "My appraisal": "role:employee",
+        "Command center": [
+          "role:appraiser",
+          "role:lead"
+        ],
+        "Visits": [
+          "role:appraiser",
+          "role:lead",
+          "role:coach",
+          "role:employee"
+        ],
+        "Calendar": [
+          "role:appraiser",
+          "role:lead",
+          "role:office"
+        ],
+        "Growth plan": [
+          "role:employee",
+          "role:coach",
+          "role:appraiser",
+          "role:lead"
+        ],
+        "Student growth": [
+          "role:office",
+          "role:appraiser",
+          "role:lead"
+        ],
+        "Calibration": [
+          "role:office",
+          "role:appraiser",
+          "role:lead"
+        ],
+        "Instruction": [
+          "role:instruction",
+          "role:lead",
+          "role:office"
+        ],
+        "Frameworks": [
+          "role:office",
+          "role:instruction"
+        ],
+        "Assignments": "role:office",
+        "Incentive allotment": [
+          "role:office",
+          "role:instruction"
+        ],
+        "Reports": [
+          "role:office",
+          "role:instruction"
+        ],
+        "Settings": "role:office",
+        "Import": "role:office"
+      },
+      "importKinds": [
+        "elevate_resources",
+        "elevate_descriptors",
+        "elevate_cycles",
+        "elevate_assignments",
+        "elevate_measures",
+        "elevate_orientations"
+      ],
+      "settingsCategories": [
+        "Elevate"
+      ],
+      "folders": [
+        "stacks/elevate"
+      ],
+      "dbModules": [
+        "elevate"
+      ],
+      "pages": [
+        "app/pages/elevate.js",
+        "app/pages/elevate-growth.js",
+        "app/pages/elevate-year.js"
+      ],
+      "mounts": [],
+      "seeds": [
+        "demo_elevate.sql"
+      ],
+      "demoRoles": [
+        "Director of Educator Effectiveness",
+        "Principal",
+        "Teacher",
+        "Chief Academic Officer",
+        "Instructional Coach"
+      ],
+      "tryThis": "As the Principal, open the command center and an appraisal to see the dates the rules set. As the Teacher, open My appraisal, then Growth plan. As the Director of Educator Effectiveness, open Calendar."
+    },
+    {
       "id": "technology",
       "name": "Information Technology Stack",
       "tag": "Help desk and devices",
@@ -920,6 +1103,7 @@
           "Cybersecurity",
           "Team",
           "Automations",
+          "Signatures",
           "Settings"
         ]
       },
@@ -1006,6 +1190,7 @@
           "Law changes",
           "Policy audit",
           "Calendar",
+          "Signatures",
           "Settings",
           "Import"
         ]
@@ -1071,6 +1256,7 @@
           "Department work",
           "Legal",
           "Connectors",
+          "Signatures",
           "Settings"
         ]
       },
@@ -1125,6 +1311,7 @@
           "Messages",
           "Alerts",
           "Audiences",
+          "Signatures",
           "Settings",
           "Import"
         ]
