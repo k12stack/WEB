@@ -565,7 +565,12 @@
           "Funding",
           "Progress",
           "Reviews",
+          "Committees",
           "What the law asks",
+          "Compliance",
+          "Grants",
+          "Evidence",
+          "Requirement library",
           "Priorities",
           "Settings",
           "Import"
@@ -587,7 +592,8 @@
         "federal_programs"
       ],
       "pages": [
-        "app/pages/planning.js"
+        "app/pages/planning.js",
+        "app/pages/grants.js"
       ],
       "mounts": [],
       "seeds": [
