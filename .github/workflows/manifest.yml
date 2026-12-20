@@ -29,6 +29,8 @@ jobs:
           git checkout -B "$branch"
           git commit -am "Sync stack list with the demo"
           git push -f origin "$branch"
-          gh pr view "$branch" >/dev/null 2>&1 || gh pr create --head "$branch" --base main \
+          # Only an open pull request counts: once the last one was merged, the next change needs a new one.
+          open=$(gh pr list --head "$branch" --base main --state open --json number --jq length)
+          [ "$open" != "0" ] || gh pr create --head "$branch" --base main \
             --title "Sync stack list with the demo" \
             --body "The demo's stack list (demo.k12stack.org/stacks/manifest.json) changed. Merging this updates the website to match."
