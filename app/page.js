@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
+import { SITE } from "@/lib/site";
 
 import {
   Hero,
@@ -28,6 +29,31 @@ const PROBLEMS = [
     t: "Data locked in someone else's system",
     d: "Your records sit in a vendor's format on a vendor's server. Leaving means a costly migration, so districts stay.",
   },
+];
+
+const FREE = [
+  {
+    t: "Your copy, your rules",
+    d: "Run it on your own servers or your own cloud account. Set approvals, limits and inspections to match board policy.",
+  },
+  {
+    t: "Your data stays yours",
+    d: "One district's records never mix with another's, and nothing sits in a vendor's format.",
+  },
+  {
+    t: "Your AI, your key",
+    d: "Connect your own AI provider. Personal information is filtered out before anything leaves the system, and AI only drafts: people approve.",
+  },
+  {
+    t: "What costs money",
+    d: "Your own hosting and your own AI usage. If we ever offer hosting or support, we'll publish the price before it applies.",
+  },
+];
+
+const OPEN = [
+  { t: "Tell us what's broken", d: "Open an issue in plain English. No coding required." },
+  { t: "Suggest a better way", d: "Start a discussion about the workflow you wish you had." },
+  { t: "Share your story", d: "How your team runs work orders, rentals or bonds today, and what it costs you." },
 ];
 
 const BELIEFS = [
@@ -78,6 +104,61 @@ export default function Home() {
         </div>
       </section>
 
+
+      {/* It's free */}
+      <section id="free" className="py-20 md:py-28 border-t border-line">
+        <div className="wrap">
+          <div className="mb-12 grid items-end gap-6 md:grid-cols-2">
+            <h2 className="text-4xl font-bold leading-tight tracking-[-0.02em] text-fg md:text-5xl">
+              Free. Not a trial. Not a tier.
+            </h2>
+            <p className="text-lg text-fg-secondary">
+              K12 Stack costs nothing to download, run or change. There is no per-seat license, no renewal
+              clock and no feature locked behind a plan.
+            </p>
+          </div>
+          <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            {FREE.map((p) => (
+              <div key={p.t} className="border-t border-line pt-6">
+                <h3 className="text-xl font-semibold text-fg">{p.t}</h3>
+                <p className="mt-2 text-fg-secondary">{p.d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Built in the open */}
+      <section id="open" className="py-20 md:py-28 border-t border-line">
+        <div className="wrap grid gap-12 lg:grid-cols-[1fr_1fr] items-start">
+          <div>
+            <h2 className="text-4xl font-bold leading-tight tracking-[-0.02em] text-fg md:text-5xl">
+              Built in the open. Improved by districts.
+            </h2>
+            <p className="mt-5 text-lg text-fg-secondary">
+              Every line of K12 Stack is on GitHub under the {SITE.license} license. Read it, run it, change it.
+              When a district fixes something, every district gets the fix.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={SITE.githubRepoUrl} target="_blank" rel="noopener" className={buttonVariants({ size: "lg" })}>
+                Open the repository
+              </a>
+              <Link href="/community" className={buttonVariants({ variant: "secondary", size: "lg" })}>
+                Join the community
+              </Link>
+            </div>
+          </div>
+          <ul className="space-y-6">
+            {OPEN.map((p) => (
+              <li key={p.t} className="border-t border-line pt-6">
+                <h3 className="text-xl font-semibold text-fg">{p.t}</h3>
+                <p className="mt-2 text-fg-secondary">{p.d}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <FlowScene />
       <RulesReplay />
       <Showcases />
@@ -103,24 +184,51 @@ export default function Home() {
 
       <NextLayers />
 
+      {/* What owning your software looks like */}
+      <section className="py-20 md:py-28">
+        <div className="wrap max-w-3xl">
+          <h2 className="text-4xl font-bold leading-tight tracking-[-0.02em] text-fg md:text-5xl">
+            What owning your software looks like.
+          </h2>
+          <div className="mt-6 space-y-4 text-lg text-fg-secondary">
+            <p>
+              Picture a maintenance director whose work-order system is a contract renewal, not a tool. Every
+              change is a change request. Every report is a vendor ticket. The data sits in someone else&rsquo;s
+              format.
+            </p>
+            <p>
+              Now picture the same director with K12 Stack. The district runs its own copy. The rules for
+              approvals and inspections match board policy because the district set them. A new report is a
+              setting, not a purchase order. And when the district next door builds a better cleanliness
+              inspection, it shows up for everyone.
+            </p>
+            <p>
+              That&rsquo;s the seed. A district plants it, shapes it to how it works, and grows it with the
+              districts around it. The money that used to go to renewals goes back to classrooms.
+            </p>
+          </div>
+          <p className="mt-6 text-sm text-fg-secondary">An illustration, not a real district.</p>
+        </div>
+      </section>
+
       {/* Call to action */}
       <section className="pb-28">
         <div className="wrap">
           <div className="rounded-md border border-line bg-surface-subtle p-10 text-center md:p-16">
             <h2 className="mx-auto max-w-3xl text-3xl font-bold leading-tight tracking-[-0.02em] text-fg md:text-5xl">
-              Built by operators. Owned by districts.
+              Want to plant it first?
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-fg-secondary">
-              We are looking for founding districts to pilot the stacks, shape what comes next and
-              share what they build.
+              We&rsquo;re looking for a small number of districts to pilot K12 Stack once it&rsquo;s ready
+              for real data. Tell us which stacks matter to you.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link href="/contact" className={buttonVariants({ size: "lg" })}>
-                Become a founding district
+                Pilot K12 Stack
               </Link>
-              <a href="/contact" className={buttonVariants({ variant: "secondary", size: "lg" })}>
-                Ask about a pilot
-              </a>
+              <Link href="/community" className={buttonVariants({ variant: "secondary", size: "lg" })}>
+                Join the community
+              </Link>
               <Link href="/stacks" className={buttonVariants({ variant: "ghost", size: "lg" })}>
                 Try the live demo
               </Link>

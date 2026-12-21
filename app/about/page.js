@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import { SITE } from "@/lib/site";
 import { GROUPS, stacksIn, liveStacks, comingStacks, shortName, listOf } from "@/lib/stacks";
 
 
@@ -10,7 +11,7 @@ export const metadata = {
 };
 
 const PRINCIPLES = [
-  { t: "Districts own it", d: "No license you rent forever. K12 Stack will be released as open source. The repository is private while we finish review. Your data and your systems stay yours." },
+  { t: "Districts own it", d: "No license you rent forever. K12 Stack is free and open source under the AGPL-3.0 license, and every line is on GitHub. Your data and your systems stay yours." },
   { t: "Built for operations", d: "Business and finance, facilities, rentals, construction, people, classrooms and student records, technology, governance and communications. The unglamorous work that keeps schools open every single day." },
   { t: "Integrated, not bolted on", d: "Each stack speaks to the others through shared records and events. One cohesive platform instead of a dozen disconnected vendors and manual workarounds." },
   { t: "Free where it counts", d: "Public dollars are scarce. The tools that help you stretch them shouldn't cost a fortune to access." },
@@ -219,7 +220,7 @@ export default function About() {
         </div>
         <Reveal>
           <p className="mt-6 text-sm text-steel-400 max-w-3xl">
-            Order, not dates. Founding districts shape what comes next, so if your district needs a
+            Order, not dates. Pilot districts shape what comes next, so if your district needs a
             stack sooner, tell us.
           </p>
         </Reveal>
@@ -227,10 +228,12 @@ export default function About() {
           <div className="mt-10 panel p-6 max-w-3xl">
             <div className="eyebrow mb-2">Who runs K12 Stack</div>
             <p className="text-steel-200">
-              K12 Stack is operated by Thomas D. Lawing.
+              K12 Stack is built in the open by people who have run school operations, and improved by the
+              districts that use it. The code, the plans and the conversation are on{" "}
+              <a href={SITE.githubRepoUrl} target="_blank" rel="noopener" className="underline">GitHub</a>.
             </p>
             <p className="mt-3 text-sm text-steel-400">
-              hello@k12stack.org · Security: security@k12stack.org · 803 Buena Vista Dr., Rockport, Texas 78382
+              {SITE.email} · Security: security@k12stack.org · <Link href="/community" className="underline">Community</Link>
             </p>
           </div>
         </Reveal>

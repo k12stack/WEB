@@ -1,4 +1,5 @@
 import LegalPage from "@/components/LegalPage";
+import { SITE } from "@/lib/site";
 
 export const metadata = {
   title: "Privacy Policy",
@@ -144,7 +145,9 @@ const SECTIONS = [
     title: "Contact",
     body: [
       "K12 Stack is operated by its owner, Thomas D. Lawing, who is responsible for this policy.",
-      "Postal address: 803 Buena Vista Dr., Rockport, Texas 78382. Email hello@k12stack.org with any question about privacy.",
+      SITE.mailingAddress
+        ? `Postal address: ${SITE.mailingAddress}. Email hello@k12stack.org with any question about privacy.`
+        : "Email hello@k12stack.org with any question about privacy.",
       "Security: report a vulnerability or a suspected incident to security@k12stack.org.",
     ],
   },

@@ -2,7 +2,7 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import AppWindow, { SCREENS, SCREEN_FOR_STACK } from "@/components/home/AppWindow";
 import { CORE, GROUPS, stacksIn, liveStacks, shortName, listOf, demoLink } from "@/lib/stacks";
-import { DEMO_URL } from "@/lib/site";
+import { DEMO_URL, SITE } from "@/lib/site";
 
 export const metadata = {
   title: "The Stackverse — Live Demo",
@@ -159,6 +159,12 @@ export default function Stacks() {
             <a href={DEMO_URL} target="_blank" rel="noreferrer" className="btn btn-primary justify-center">
               Open the full demo <ExtIcon />
             </a>
+            <a href={SITE.githubRepoUrl} target="_blank" rel="noopener" className="btn btn-ghost justify-center">
+              Read the code on GitHub <ExtIcon />
+            </a>
+            <Link href="/community" className="btn btn-ghost justify-center">
+              Ask for a stack, or contribute one
+            </Link>
             <Link href="/contact" className="btn btn-ghost justify-center">
               Ask for a guided walkthrough
             </Link>
