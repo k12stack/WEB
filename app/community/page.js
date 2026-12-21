@@ -102,6 +102,7 @@ export default function Community() {
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a href={SITE.githubRepoUrl} target="_blank" rel="noopener" className="btn btn-primary">Open the repository</a>
+          <a href={SITE.wikiUrl} target="_blank" rel="noopener" className="btn btn-ghost">Read the guide</a>
           <a href={`${SITE.githubRepoUrl}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noopener" className="btn btn-ghost">Contributing guide</a>
         </div>
       </section>

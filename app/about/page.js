@@ -34,14 +34,13 @@ const ROADMAP = [
     items: [
       "Core Stack: people, org chart, approval paths, settings, bulk import and the audit log",
       `${listOf(liveStacks().map(shortName))} stacks`,
-      "Pilot districts: ask us. A separate pilot environment for real district data is being set up",
       "A private demo sandbox for every visitor",
     ],
   },
   {
     when: "Next",
     tone: "next",
-    items: [...comingStacks().map((s) => s.name), "Sign in with Microsoft", "Invite your team into your district"],
+    items: [...comingStacks().map((s) => s.name), "A small number of pilot districts, once K12 Stack is ready for real data", "Sign in with Microsoft", "Invite your team into your district"],
   },
   {
     when: "After that",
