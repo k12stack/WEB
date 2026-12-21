@@ -16,7 +16,7 @@ export default function Footer() {
           </div>
           <p className="mt-3 text-steel-300 max-w-sm">{SITE.tagline}</p>
           <p className="mt-4 text-sm text-steel-400 max-w-sm">
-            District-owned operations software for K-12 school districts. Built by operators, for operators.
+            Free, open-source operations software that K-12 school districts own. Built by operators, for operators.
           </p>
         </div>
 
@@ -41,6 +41,23 @@ export default function Footer() {
                 {SITE.email}
               </a>
             </li>
+            <li>
+              <a href={SITE.githubRepoUrl} target="_blank" rel="noopener" className="text-steel-300 hover:text-steel-100 transition-colors">
+                GitHub
+              </a>
+            </li>
+            {SITE.social.filter((s) => s.url).map((s) => (
+              <li key={s.label}>
+                <a href={s.url} target="_blank" rel="noopener" className="text-steel-300 hover:text-steel-100 transition-colors">
+                  {s.label}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href={SITE.securityUrl} target="_blank" rel="noopener" className="text-steel-300 hover:text-steel-100 transition-colors">
+                Report a security issue
+              </a>
+            </li>
           </ul>
         </div>
 
@@ -59,7 +76,7 @@ export default function Footer() {
       </div>
       <div className="border-t border-[var(--hairline)]">
         <div className="wrap py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-steel-400">
-          <span>© {new Date().getFullYear()} {SITE.name}. The cloud pilot is free while K12 Stack is in development. We'll publish any price for hosting before it applies.</span>
+          <span>© {new Date().getFullYear()} {SITE.name}. The software is free and open source ({SITE.license}). The cloud pilot is free while K12 Stack is in development; we'll publish any price for hosting before it applies.</span>
           <span className="flex items-center gap-4">
             {LEGAL.map((i) => (
               <Link key={i.href} href={i.href} className="hover:text-steel-100 transition-colors">

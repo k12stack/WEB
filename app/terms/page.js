@@ -1,4 +1,5 @@
 import LegalPage from "@/components/LegalPage";
+import { SITE } from "@/lib/site";
 
 export const metadata = {
   title: "Terms of Service",
@@ -25,7 +26,7 @@ const SECTIONS = [
           "The cloud pilot: sign in with Google or Microsoft, create an organization, and turn on the stacks you want. The pilot is offered free while K12 Stack is being built, and features may change.",
         ],
       },
-      "K12 Stack's source code will be released separately under an open-source license. These terms cover the hosted Services, not your use of the code.",
+      "K12 Stack's source code is free and available at github.com/k12stack/k12-stack under the GNU Affero General Public License v3.0 (AGPL-3.0). That license, not these terms, covers your use of the code. These terms cover the hosted Services.",
     ],
   },
   {
@@ -118,7 +119,9 @@ const SECTIONS = [
     title: "Contact",
     body: [
       "K12 Stack is operated by its owner, Thomas D. Lawing.",
-      "Notices: 803 Buena Vista Dr., Rockport, Texas 78382. Email hello@k12stack.org with any question about these terms.",
+      SITE.mailingAddress
+        ? `Notices: ${SITE.mailingAddress}. Email hello@k12stack.org with any question about these terms.`
+        : "Send notices and any question about these terms to hello@k12stack.org.",
       "Security: report a vulnerability or a suspected incident to security@k12stack.org.",
     ],
   },

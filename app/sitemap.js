@@ -15,6 +15,7 @@ const PAGES = [
   ["/tools/procurement", 0.6, "monthly"],
   ["/tools/public-information", 0.6, "monthly"],
   ["/tools/resources", 0.6, "monthly"],
+  ["/community", 0.6, "monthly"],
   ["/about", 0.5, "monthly"],
   ["/contact", 0.4, "yearly"],
   ["/terms", 0.2, "yearly"],

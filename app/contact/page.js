@@ -5,8 +5,8 @@ import { SITE } from "@/lib/site";
 
 const TOPICS = [
   "General",
-  "Become a founding district",
-  "Help shape a coming stack (HR, IT, governance, communications)",
+  "Pilot K12 Stack in my district",
+  "Help shape a stack",
   "Contributing code",
   "Sponsorship",
   "Feedback on a tool",

@@ -6,6 +6,7 @@ import { ArrowRight, Check, Loader2, OctagonX } from "lucide-react";
 import AppWindow, { SCREEN_FOR_STACK } from "@/components/home/AppWindow";
 import { comingStacks, liveStacks, shortName, demoLink } from "@/lib/stacks";
 import { buttonVariants } from "@/components/ui/button";
+import { SITE } from "@/lib/site";
 import { useInView, useReducedMotion, useScrollProgress } from "@/components/home/useScrollMotion";
 
 // Motion here is CSS transitions and keyframes (globals.css: .k-rise, .k-reveal,
@@ -58,7 +59,7 @@ export function Hero() {
     <section ref={section} className="relative overflow-hidden border-b border-line">
       <div className="wrap pt-12 text-center md:pt-16">
         <p className="k-rise text-[15px] font-semibold text-brand" style={{ "--k-y": "12px" }}>
-          Open operations software for public schools
+          Free, open-source operations software for public schools
         </p>
         <h1 className="mx-auto mt-4 max-w-4xl text-[clamp(2.75rem,6.4vw,4.75rem)] font-bold leading-[1.02] tracking-[-0.03em] text-fg">
           {["Invest in students,", "not systems."].map((line, i) => (
@@ -73,8 +74,9 @@ export function Hero() {
           className="k-rise mx-auto mt-5 max-w-2xl text-lg text-fg-secondary md:text-xl"
           style={{ "--k-y": "12px", animationDelay: "400ms" }}
         >
-          One district-owned system for the work that keeps schools open: purchasing, maintenance,
-          facility rentals, bond construction and HR, all on the same people, rules and records.
+          Free software your district owns for the work that keeps schools open: purchasing, maintenance,
+          facility rentals, bond construction, HR and more, all on the same people, rules and records.
+          Plant it, make it yours, and stop renting software you&rsquo;ll never own.
         </p>
         <div
           className="k-rise mt-8 flex flex-wrap justify-center gap-3"
@@ -84,9 +86,9 @@ export function Hero() {
             See it working
             <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
           </Link>
-          <Link href="/about" className={buttonVariants({ variant: "secondary", size: "lg" })}>
-            Read the mission
-          </Link>
+          <a href={SITE.githubRepoUrl} target="_blank" rel="noopener" className={buttonVariants({ variant: "secondary", size: "lg" })}>
+            See the code on GitHub
+          </a>
         </div>
       </div>
 
@@ -137,7 +139,7 @@ const FLOW = [
     screen: "core",
     stack: "Core",
     title: "Set the district up once.",
-    body: "People, departments and approval rules live in Core. The demo district has 51 approval rules, with spending limits and no self-approval, and every stack uses them.",
+    body: "People, departments and approval rules live in Core. The demo district's approval rules carry spending limits and forbid self-approval, and every stack uses them.",
   },
   {
     screen: "rentals",

@@ -1,7 +1,7 @@
 export const metadata = {
   title: "Contact",
   description:
-    "Ask about a pilot, become a founding district, help shape the coming HR, IT, governance and communications stacks, or contribute code.",
+    "Ask about piloting K12 Stack, sponsorship or anything else. Bug reports, ideas and code go to GitHub, linked from the community page.",
 };
 
 export default function ContactLayout({ children }) {
