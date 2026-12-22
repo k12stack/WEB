@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import { SITE } from "@/lib/site";
+import { SITE, SHOW_DEMO } from "@/lib/site";
 import { GROUPS, stacksIn, liveStacks, comingStacks, shortName, listOf } from "@/lib/stacks";
 
 
@@ -34,8 +34,9 @@ const ROADMAP = [
     items: [
       "Core Stack: people, org chart, approval paths, settings, bulk import and the audit log",
       `${listOf(liveStacks().map(shortName))} stacks`,
-      "Pilot districts: ask us. A separate pilot environment for real district data is being set up",
-      "A private demo sandbox for every visitor",
+      ...(SHOW_DEMO
+        ? ["Pilot districts: ask us. A separate pilot environment for real district data is being set up", "A private demo sandbox for every visitor"]
+        : ["All of the code, free to copy from GitHub"]),
     ],
   },
   {
@@ -220,8 +221,7 @@ export default function About() {
         </div>
         <Reveal>
           <p className="mt-6 text-sm text-steel-400 max-w-3xl">
-            Order, not dates. Pilot districts shape what comes next, so if your district needs a
-            stack sooner, tell us.
+            Order, not dates. Districts shape what comes next, so if yours needs a stack sooner, tell us.
           </p>
         </Reveal>
         <Reveal>
@@ -239,7 +239,11 @@ export default function About() {
         </Reveal>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/stacks" className="btn btn-primary">See the Stackverse</Link>
-          <a href="/contact" className="btn btn-ghost">Ask about a pilot</a>
+          {SHOW_DEMO ? (
+            <a href="/contact" className="btn btn-ghost">Ask about a pilot</a>
+          ) : (
+            <a href={SITE.githubRepoUrl} target="_blank" rel="noopener" className="btn btn-ghost">Get the code on GitHub</a>
+          )}
           <Link href="/tools" className="btn btn-ghost">Use the free tools</Link>
         </div>
       </section>

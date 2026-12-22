@@ -33,6 +33,9 @@ npm run dev        # http://localhost:3000
 |---|---|
 | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | The job board (`lib/jobs.js`). The publishable key is public by design; never put a secret key here. |
 
+## The demo switch
+`SHOW_DEMO` in `lib/site.js` is off for now: the site points to the repository and the social pages, with no links into the demo or the job board. Set it to `true` to bring them back.
+
 ## Edit the content
 
 | What | File |

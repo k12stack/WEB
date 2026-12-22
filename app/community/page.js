@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import { SITE } from "@/lib/site";
+import Support from "@/components/Support";
+import { SHOW_DEMO, SITE } from "@/lib/site";
 
 export const metadata = {
   title: "Community — Tell Us What's Broken",
@@ -11,7 +12,7 @@ export const metadata = {
 const WAYS = [
   {
     t: "Tell us what's broken",
-    d: "Something in the demo or your district's copy doesn't work the way it should. Describe it in plain English. No coding needed.",
+    d: "Something in your copy doesn't work the way it should. Describe it in plain English. No coding needed.",
     cta: "Report a bug",
     href: `${SITE.issuesUrl.replace("/new/choose", "")}/new?template=bug_report.yml`,
   },
@@ -63,8 +64,8 @@ export default function Community() {
 
       <Reveal delay={160}>
         <div className="mt-8 panel p-5 max-w-3xl text-steel-200">
-          Please don&rsquo;t include student, staff or district names or records anywhere. Use the demo
-          district for screenshots. Security problems go to our{" "}
+          Please don&rsquo;t include student, staff or district names or records anywhere. Use made-up
+          records for screenshots. Security problems go to our{" "}
           <a href={SITE.securityUrl} target="_blank" rel="noopener" className="underline">security policy</a>,
           never a public post.
         </div>
@@ -93,6 +94,13 @@ export default function Community() {
         </ol>
       </section>
 
+      {!SHOW_DEMO && (
+        <section id="support" className="mt-16">
+          <h2 className="mb-8 text-3xl font-bold">Help the next district find it</h2>
+          <Support />
+        </section>
+      )}
+
       <section className="mt-16 max-w-3xl">
         <h2 className="text-3xl font-bold">Write code or docs</h2>
         <p className="mt-4 text-steel-300">
@@ -106,7 +114,7 @@ export default function Community() {
         </div>
       </section>
 
-      {social.length > 0 && (
+      {SHOW_DEMO && social.length > 0 && (
         <section className="mt-16 max-w-3xl">
           <h2 className="text-3xl font-bold">Follow along</h2>
           <ul className="mt-4 flex flex-wrap gap-4">

@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { SITE } from "@/lib/site";
+import { SHOW_DEMO, SITE } from "@/lib/site";
 
 const TOPICS = [
   "General",
-  "Pilot K12 Stack in my district",
+  SHOW_DEMO ? "Pilot K12 Stack in my district" : "Running a copy in my district",
   "Help shape a stack",
   "Contributing code",
   "Sponsorship",
@@ -30,14 +30,14 @@ export default function Contact() {
           Let's build the operations layer schools deserve.
         </h1>
         <p className="mt-5 text-lg text-steel-300 max-w-md">
-          Questions, contributions, district pilots, or sponsorship — reach out.
+          Questions, contributions, {SHOW_DEMO ? "district pilots" : "running your own copy"}, or sponsorship — reach out.
           K12 Stack is better with collaborators.
         </p>
 
         <div className="mt-10 space-y-4">
-          <a href={`mailto:${SITE.email}?subject=Pilot`} className="panel panel-hover p-5 flex items-center gap-4 block">
+          <a href={SHOW_DEMO ? `mailto:${SITE.email}?subject=Pilot` : SITE.githubRepoUrl} className="panel panel-hover p-5 flex items-center gap-4 block">
             <span className="w-10 h-10 rounded-lg bg-accent/10 border border-accent/30 grid place-items-center text-accent">→</span>
-            <span><div className="text-xs text-steel-400 font-mono uppercase tracking-wider">Pilot</div><div className="text-steel-100">Ask about a pilot for your district</div></span>
+            <span><div className="text-xs text-steel-400 font-mono uppercase tracking-wider">{SHOW_DEMO ? "Pilot" : "GitHub"}</div><div className="text-steel-100">{SHOW_DEMO ? "Ask about a pilot for your district" : "Get the code and run your own copy"}</div></span>
           </a>
           <a href={`mailto:${SITE.email}`} className="panel panel-hover p-5 flex items-center gap-4 block">
             <span className="w-10 h-10 rounded-lg bg-accent/10 border border-accent/30 grid place-items-center text-accent">@</span>
