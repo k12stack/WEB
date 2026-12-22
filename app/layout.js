@@ -10,6 +10,15 @@ const publicSans = Public_Sans({
   variable: "--font-sans",
 });
 
+// The picture shown when a link to the site is shared. The www address is the one the site answers on,
+// so link-preview readers get the file without following a redirect.
+const SHARE_IMAGE = {
+  url: `https://www.${SITE.domain}/share-image.png`,
+  width: 2400,
+  height: 1254,
+  alt: "Stop renting software you’ll never own. The K12 Stack bond program overview, shown with made-up demo data. k12stack.org",
+};
+
 export const metadata = {
   metadataBase: new URL(`https://${SITE.domain}`),
   title: {
@@ -21,6 +30,11 @@ export const metadata = {
     title: "K12 Stack — Free Operations Tools for K-12 Districts",
     description: SITE.description,
     type: "website",
+    images: [SHARE_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [SHARE_IMAGE],
   },
 };
 
