@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { searchJobs, getDistricts, myApplicationsUrl } from "@/lib/jobs";
-import { SearchForm, JobCard, Pager, Offline } from "@/components/JobBoard";
+import { SearchForm, JobCard, Pager, Offline, SampleNotice, jobsLabel } from "@/components/JobBoard";
 
 export const metadata = {
   title: "School Jobs — Every District on K12 Stack",
@@ -17,6 +17,7 @@ export default async function Jobs({ searchParams = {} }) {
     page: searchParams.page || "",
   };
   const [data, districts] = await Promise.all([searchJobs(params), getDistricts()]);
+  const allSample = districts.length > 0 && districts.every((d) => d.sample);
   const filtered = params.q || params.district || params.category || params.type;
   return (
     <div className="wrap py-16 md:py-24">
@@ -31,6 +32,13 @@ export default async function Jobs({ searchParams = {} }) {
         <Link href="/jobs/districts" className="btn btn-ghost">Browse districts</Link>
       </div>
 
+      {allSample && (
+        <SampleNotice className="mt-8">
+          No district is hiring here yet. The jobs below belong to a made-up district, so you can see how listings, search and
+          applying work. The sample application is filled in with a made-up person; please don’t enter your own details.
+        </SampleNotice>
+      )}
+
       <section className="mt-10" aria-label="Search jobs">
         {data.offline ? <Offline /> : <SearchForm action="/jobs" params={params} facets={data.facets} />}
       </section>
@@ -38,7 +46,7 @@ export default async function Jobs({ searchParams = {} }) {
       <section className="mt-10" aria-live="polite">
         <div className="flex items-baseline justify-between gap-4 mb-4">
           <h2 className="font-display text-2xl font-semibold">
-            {data.total} {data.total === 1 ? "job" : "jobs"}{filtered ? " match" : " open now"}
+            {jobsLabel(data.total, data.jobs)}{filtered ? " match" : allSample ? "" : " open now"}
           </h2>
           {filtered && <Link href="/jobs" className="text-sm text-steel-300 hover:text-accent">Clear search</Link>}
         </div>
@@ -67,7 +75,7 @@ export default async function Jobs({ searchParams = {} }) {
 
       {districts.length > 0 && (
         <p className="mt-10 text-sm text-steel-400">
-          Hiring on K12 Stack: {districts.map((d, i) => (
+          {allSample ? "On the board now" : "Hiring on K12 Stack"}: {districts.map((d, i) => (
             <span key={d.slug}>{i ? ", " : ""}<Link href={`/jobs/${d.slug}`} className="hover:text-accent">{d.name}{d.sample ? " (sample)" : ""}</Link></span>
           ))}. <Link href="/contact" className="text-accent">Post your district’s jobs</Link>.
         </p>
