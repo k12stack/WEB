@@ -4,10 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { NAV, DEMO_URL } from "@/lib/site";
+import { NAV, DEMO_URL, SHOW_DEMO, SITE } from "@/lib/site";
 import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
 import { buttonVariants } from "@/components/ui/button";
+
+const CTA = SHOW_DEMO ? { label: "Try the demo", href: DEMO_URL } : { label: "Get the code", href: SITE.githubRepoUrl };
 
 export default function Nav() {
   const pathname = usePathname();
@@ -52,8 +54,8 @@ export default function Nav() {
             </Link>
           ))}
           <ThemeToggle className="ml-2" />
-          <a href={DEMO_URL} target="_blank" rel="noreferrer" className={buttonVariants({ size: "sm", className: "ml-2" })}>
-            Try the demo
+          <a href={CTA.href} target="_blank" rel="noreferrer" className={buttonVariants({ size: "sm", className: "ml-2" })}>
+            {CTA.label}
           </a>
         </div>
 
@@ -87,8 +89,8 @@ export default function Nav() {
                 {item.label}
               </Link>
             ))}
-            <a href={DEMO_URL} target="_blank" rel="noreferrer" className={buttonVariants({ size: "lg", className: "mt-4 w-full" })}>
-              Try the demo
+            <a href={CTA.href} target="_blank" rel="noreferrer" className={buttonVariants({ size: "lg", className: "mt-4 w-full" })}>
+              {CTA.label}
             </a>
           </div>
         </div>

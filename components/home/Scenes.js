@@ -6,7 +6,9 @@ import { ArrowRight, Check, Loader2, OctagonX } from "lucide-react";
 import AppWindow, { SCREEN_FOR_STACK } from "@/components/home/AppWindow";
 import { comingStacks, liveStacks, shortName, demoLink } from "@/lib/stacks";
 import { buttonVariants } from "@/components/ui/button";
-import { SITE } from "@/lib/site";
+import { SHOW_DEMO, SITE } from "@/lib/site";
+
+const LINKEDIN = SITE.social.find((s) => s.label === "LinkedIn")?.url;
 import { useInView, useReducedMotion, useScrollProgress } from "@/components/home/useScrollMotion";
 
 // Motion here is CSS transitions and keyframes (globals.css: .k-rise, .k-reveal,
@@ -82,13 +84,27 @@ export function Hero() {
           className="k-rise mt-8 flex flex-wrap justify-center gap-3"
           style={{ "--k-y": "12px", animationDelay: "500ms" }}
         >
-          <Link href="/stacks" className={buttonVariants({ size: "lg" })}>
-            See it working
-            <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
-          </Link>
-          <a href={SITE.githubRepoUrl} target="_blank" rel="noopener" className={buttonVariants({ variant: "secondary", size: "lg" })}>
-            See the code on GitHub
-          </a>
+          {SHOW_DEMO ? (
+            <>
+              <Link href="/stacks" className={buttonVariants({ size: "lg" })}>
+                See it working
+                <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
+              </Link>
+              <a href={SITE.githubRepoUrl} target="_blank" rel="noopener" className={buttonVariants({ variant: "secondary", size: "lg" })}>
+                See the code on GitHub
+              </a>
+            </>
+          ) : (
+            <>
+              <a href={SITE.githubRepoUrl} target="_blank" rel="noopener" className={buttonVariants({ size: "lg" })}>
+                Get the code on GitHub
+                <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
+              </a>
+              <a href={LINKEDIN} target="_blank" rel="noopener" className={buttonVariants({ variant: "secondary", size: "lg" })}>
+                Follow on LinkedIn
+              </a>
+            </>
+          )}
         </div>
       </div>
 
@@ -124,7 +140,7 @@ export function Hero() {
               {l.label}
             </li>
           ))}
-          <li>Real screens from the live demo district</li>
+          <li>{SHOW_DEMO ? "Real screens from the live demo district" : "Real screens, with a made-up district"}</li>
         </ul>
       </div>
     </section>
@@ -613,7 +629,7 @@ export function MoreStacks() {
             {liveStacks().length} stacks, one set of records.
           </h2>
           <p className="mt-4 text-lg text-fg-secondary">
-            Those are four of them. Here are the other {rest.length}, each open in the demo right now.
+            Those are four of them. Here are the other {rest.length}{SHOW_DEMO ? ", each open in the demo right now" : ", all in the same repository"}.
           </p>
         </Reveal>
         <ul className="mt-12 grid gap-6 md:grid-cols-2">
@@ -626,9 +642,11 @@ export function MoreStacks() {
                 <div className="text-[15px] font-semibold text-brand">{s.tag}</div>
                 <h3 className="mt-1 text-2xl font-bold tracking-[-0.01em] text-fg">{shortName(s)}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-fg-secondary">{s.blurb}</p>
-                <a href={demoLink(s.id)} className="mt-4 inline-flex items-center gap-1 text-[15px] font-semibold text-brand hover:underline">
-                  Open it in the demo <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
+                {SHOW_DEMO && (
+                  <a href={demoLink(s.id)} className="mt-4 inline-flex items-center gap-1 text-[15px] font-semibold text-brand hover:underline">
+                    Open it in the demo <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                )}
               </Reveal>
             </li>
           ))}

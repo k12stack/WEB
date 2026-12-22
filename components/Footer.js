@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { NAV, SITE } from "@/lib/site";
+import { NAV, SHOW_DEMO, SITE } from "@/lib/site";
 
 const LEGAL = [
   { label: "Terms of Service", href: "/terms" },
@@ -76,7 +76,7 @@ export default function Footer() {
       </div>
       <div className="border-t border-[var(--hairline)]">
         <div className="wrap py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-steel-400">
-          <span>© {new Date().getFullYear()} {SITE.name}. The software is free and open source ({SITE.license}). The cloud pilot is free while K12 Stack is in development; we'll publish any price for hosting before it applies.</span>
+          <span>© {new Date().getFullYear()} {SITE.name}. The software is free and open source ({SITE.license}).{SHOW_DEMO ? " The cloud pilot is free while K12 Stack is in development; we'll publish any price for hosting before it applies." : ""}</span>
           <span className="flex items-center gap-4">
             {LEGAL.map((i) => (
               <Link key={i.href} href={i.href} className="hover:text-steel-100 transition-colors">

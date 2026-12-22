@@ -1,6 +1,6 @@
 // sitemap.xml for k12stack.org: the pages meant for search, and nothing that carries noindex.
 // Left out on purpose: /ops (owner console), sample districts and their jobs, and closed jobs.
-import { SITE_URL } from "@/lib/site";
+import { SHOW_DEMO, SITE_URL } from "@/lib/site";
 import { getDistricts, searchJobs, PAGE_SIZE } from "@/lib/jobs";
 
 export const revalidate = 3600;
@@ -8,8 +8,7 @@ export const revalidate = 3600;
 const PAGES = [
   ["/", 1, "weekly"],
   ["/stacks", 0.9, "weekly"],
-  ["/jobs", 0.8, "daily"],
-  ["/jobs/districts", 0.6, "weekly"],
+  ...(SHOW_DEMO ? [["/jobs", 0.8, "daily"], ["/jobs/districts", 0.6, "weekly"]] : []),
   ["/tools", 0.8, "monthly"],
   ["/tools/software-cost", 0.6, "monthly"],
   ["/tools/procurement", 0.6, "monthly"],

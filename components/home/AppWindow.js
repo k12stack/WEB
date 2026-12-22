@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SHOW_DEMO } from "@/lib/site";
 
 // A real K12 Stack screen in a quiet window frame. The captures are 1280 x 631 in the light theme, from the demo
 // district's data (work order task 4b, 2026-12-01): 1248px of screen padded to 1280, and the frame crops the padding
@@ -31,7 +32,7 @@ export default function AppWindow({ screen, className = "", priority = false, si
         <span className="h-2 w-2 rounded-full bg-line-strong/50" />
         <span className="h-2 w-2 rounded-full bg-line-strong/50" />
         <span className="h-2 w-2 rounded-full bg-line-strong/50" />
-        <span className="ml-3 text-[11px] font-medium text-fg-muted">demo.k12stack.org</span>
+        <span className="ml-3 text-[11px] font-medium text-fg-muted">{SHOW_DEMO ? "demo.k12stack.org" : "K12 Stack"}</span>
       </div>
       {/* Phones see the left 760px (sidebar and main content) at a readable size;
           wider screens see the whole capture. */}
