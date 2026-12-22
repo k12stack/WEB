@@ -73,6 +73,19 @@ export function qs(base, params, change = {}) {
   return str ? `${base}?${str}` : base;
 }
 
+// Shown wherever a listing comes from the made-up demo district, so nobody takes one for a real opening.
+export function SampleNotice({ children, className = "" }) {
+  return (
+    <div role="note" className={`panel p-5 max-w-3xl ${className}`} style={{ borderLeft: "5px solid rgb(var(--brand))" }}>
+      <p className="font-semibold text-steel-100">These are sample postings, not real jobs.</p>
+      <p className="mt-1 text-steel-300">{children}</p>
+    </div>
+  );
+}
+
+// "3 sample jobs" while only the demo district posts, "12 jobs" once real ones are on the board
+export const jobsLabel = (total, jobs) => `${total} ${jobs.length && jobs.every((j) => j.sample) ? "sample " : ""}${total === 1 ? "job" : "jobs"}`;
+
 export function JobCard({ job }) {
   const facts = [job.campus, job.employment_type, job.pay].filter(Boolean);
   return (
@@ -89,6 +102,7 @@ export function JobCard({ job }) {
           <p className="mt-1 text-steel-300">{facts.join(" · ")}</p>
           {job.summary && <p className="mt-2 text-sm text-steel-400 line-clamp-2">{job.summary}</p>}
           <div className="mt-3 flex flex-wrap gap-2 text-xs">
+            {job.sample && <span className="pill pill-live">Sample posting</span>}
             <span className="pill">{job.category}</span>
             {job.internal_too && <span className="pill">Employees may apply too</span>}
             <span className="pill">{job.closes ? `Apply by ${shortDate(job.closes)}` : "Open until filled"}</span>

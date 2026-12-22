@@ -2,12 +2,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getJob, applyUrl, jobPostingLd, shortDate } from "@/lib/jobs";
 import { SITE } from "@/lib/site";
+import { SampleNotice } from "@/components/JobBoard";
 
 export async function generateMetadata({ params }) {
   const job = await getJob(params.district, params.job);
   if (!job) return { title: "Job not found" };
   return {
-    title: `${job.title} at ${job.district}`,
+    title: `${job.sample ? "Sample posting: " : ""}${job.title} at ${job.district}`,
     description: (job.summary || `${job.title} at ${job.district}.`).slice(0, 160),
     alternates: { canonical: `/jobs/${params.district}/${job.job_no}` },
     ...(job.sample || !job.open ? { robots: { index: false } } : {}),
@@ -37,9 +38,14 @@ export default async function Job({ params }) {
           </div>
           <h1 className="font-display text-4xl md:text-6xl font-bold max-w-4xl">{job.title}</h1>
           <p className="mt-4 text-xl text-steel-200">{[job.campus, job.employment_type, job.pay].filter(Boolean).join(" · ")}</p>
-          {job.sample && <p className="mt-5 panel p-4 text-steel-300 max-w-2xl">Sample district. Applying opens your own private copy of it in the K12 Stack demo; nothing is sent to a real school.</p>}
+          {job.sample && (
+            <SampleNotice className="mt-6">
+              This job isn’t real and nobody is hiring for it. It shows how a district’s listing works. The sample application opens
+              in your own private copy of the demo, already filled in with a made-up person, and nothing goes to a real school.
+            </SampleNotice>
+          )}
           <div className="mt-8 flex flex-wrap gap-3">
-            {job.open ? <a href={applyUrl(params.district, job.job_no)} className="btn btn-primary">Apply now</a> : <span className="pill">No longer taking applications</span>}
+            {job.open ? <a href={applyUrl(params.district, job.job_no)} className="btn btn-primary">{job.sample ? "Try the sample application" : "Apply now"}</a> : <span className="pill">No longer taking applications</span>}
             <Link href={`/jobs/${params.district}`} className="btn btn-ghost">More jobs at {job.district}</Link>
           </div>
         </div>
@@ -51,11 +57,11 @@ export default async function Job({ params }) {
           {job.qualifications && (<><h2 className="mt-10 font-display text-2xl font-semibold">Qualifications</h2>{para(job.qualifications)}</>)}
           <h2 className="mt-10 font-display text-2xl font-semibold">How to apply</h2>
           <p className="mt-3 text-steel-200 leading-relaxed">
-            Apply with your K12 Stack profile. You’ll attach {(job.attachments || ["Resume"]).join(", ").toLowerCase()}, list your references, answer
+            {job.sample ? "This is what a real application asks for. " : ""}Apply with your K12 Stack profile. You’ll attach {(job.attachments || ["Resume"]).join(", ").toLowerCase()}, list your references, answer
             {job.questions?.length ? ` ${job.questions.length} question${job.questions.length === 1 ? "" : "s"} from the district and` : ""} the Texas
             pre-employment affidavit that every school applicant completes (Texas Education Code §22A.055). The affidavit goes to Human Resources only.
           </p>
-          {job.open && <a href={applyUrl(params.district, job.job_no)} className="btn btn-primary mt-6">Apply now</a>}
+          {job.open && <a href={applyUrl(params.district, job.job_no)} className="btn btn-primary mt-6">{job.sample ? "Try the sample application" : "Apply now"}</a>}
         </article>
         <aside className="space-y-5">
           <dl className="panel p-6 grid grid-cols-[auto_1fr] gap-x-5 gap-y-3">
