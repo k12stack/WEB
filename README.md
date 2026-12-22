@@ -2,7 +2,7 @@
 
 The public site at k12stack.org: what K12 Stack is, the Stackverse, the job board, free tools and Texas references, and the legal pages. The product itself (the live demo and cloud pilot) is a separate repository, `k12stack/k12-stack`, served at demo.k12stack.org.
 
-Follow K12 Stack on [LinkedIn](https://www.linkedin.com/company/k12stack).
+Follow K12 Stack on [LinkedIn](https://www.linkedin.com/company/k12stack) and [Facebook](https://www.facebook.com/k12stack).
 
 K12 Stack is free and open source under the AGPL-3.0 license. Bug reports, ideas and contributions for the site go to [`k12stack/k12-stack`](https://github.com/k12stack/k12-stack/issues/new/choose) with the `area: website` label, so there is one front door; see its `CONTRIBUTING.md` and `SECURITY.md`.
 
