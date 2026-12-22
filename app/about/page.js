@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import { SITE } from "@/lib/site";
+import { SITE, SHOW_DEMO } from "@/lib/site";
 import { GROUPS, stacksIn, liveStacks, comingStacks, shortName, listOf } from "@/lib/stacks";
 
 
@@ -22,8 +22,8 @@ const ROLES = ["Clerk", "Specialist", "Manager", "Assistant Director", "Director
 const LINKS = [
   ["Facility Rental", "approves a booking", "Work Order", "opens the setup work and schedules HVAC"],
   ["Business and Finance", "releases a purchase order", "Project Management", "commits it to the project budget"],
-  ["Business and Finance", "hits a contract limit", "Board and Governance", "adds a board item"],
-  ["Human Resource", "records a departure", "Information Technology", "removes the person's access"],
+  ["Business and Finance", "gets a purchase request at or above the Board threshold", "Board and Governance", "proposes a board item"],
+  ["Human Resource", "records a departure", "Business and Finance", "ends the person's payroll on their last day"],
 ];
 
 // Stack names and statuses come from the demo's stack list, so this can't fall behind it.
@@ -34,13 +34,13 @@ const ROADMAP = [
     items: [
       "Core Stack: people, org chart, approval paths, settings, bulk import and the audit log",
       `${listOf(liveStacks().map(shortName))} stacks`,
-      "A private demo sandbox for every visitor",
+      SHOW_DEMO ? "A private demo sandbox for every visitor" : "All of the code, free to copy from GitHub",
     ],
   },
   {
     when: "Next",
     tone: "next",
-    items: [...comingStacks().map((s) => s.name), "A small number of pilot districts, once K12 Stack is ready for real data", "Sign in with Microsoft", "Invite your team into your district"],
+    items: [...comingStacks().map((s) => s.name), ...(SHOW_DEMO ? ["A small number of pilot districts, once K12 Stack is ready for real data"] : []), "Sign in with Microsoft", "Invite your team into your district"],
   },
   {
     when: "After that",
@@ -219,8 +219,7 @@ export default function About() {
         </div>
         <Reveal>
           <p className="mt-6 text-sm text-steel-400 max-w-3xl">
-            Order, not dates. Pilot districts shape what comes next, so if your district needs a
-            stack sooner, tell us.
+            Order, not dates. Districts shape what comes next, so if yours needs a stack sooner, tell us.
           </p>
         </Reveal>
         <Reveal>
@@ -238,7 +237,11 @@ export default function About() {
         </Reveal>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/stacks" className="btn btn-primary">See the Stackverse</Link>
-          <a href="/contact" className="btn btn-ghost">Ask about a pilot</a>
+          {SHOW_DEMO ? (
+            <a href="/contact" className="btn btn-ghost">Ask about a pilot</a>
+          ) : (
+            <a href={SITE.githubRepoUrl} target="_blank" rel="noopener" className="btn btn-ghost">Get the code on GitHub</a>
+          )}
           <Link href="/tools" className="btn btn-ghost">Use the free tools</Link>
         </div>
       </section>

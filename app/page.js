@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
-import { SITE } from "@/lib/site";
+import { SHOW_DEMO, SITE } from "@/lib/site";
+import Support from "@/components/Support";
 
 import {
   Hero,
@@ -211,28 +212,61 @@ export default function Home() {
         </div>
       </section>
 
+      {!SHOW_DEMO && (
+        <section id="support" className="border-t border-line py-20 md:py-28">
+          <div className="wrap">
+            <h2 className="mb-12 max-w-3xl text-4xl font-bold leading-tight tracking-[-0.02em] text-fg md:text-5xl">
+              Help the next district find it.
+            </h2>
+            <Support />
+          </div>
+        </section>
+      )}
+
       {/* Call to action */}
       <section className="pb-28">
         <div className="wrap">
           <div className="rounded-md border border-line bg-surface-subtle p-10 text-center md:p-16">
-            <h2 className="mx-auto max-w-3xl text-3xl font-bold leading-tight tracking-[-0.02em] text-fg md:text-5xl">
-              Want to plant it first?
-            </h2>
-            <p className="mx-auto mt-5 max-w-xl text-fg-secondary">
-              We&rsquo;re looking for a small number of districts to pilot K12 Stack once it&rsquo;s ready
-              for real data. Tell us which stacks matter to you.
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <Link href="/contact" className={buttonVariants({ size: "lg" })}>
-                Pilot K12 Stack
-              </Link>
-              <Link href="/community" className={buttonVariants({ variant: "secondary", size: "lg" })}>
-                Join the community
-              </Link>
-              <Link href="/stacks" className={buttonVariants({ variant: "ghost", size: "lg" })}>
-                Try the live demo
-              </Link>
-            </div>
+            {SHOW_DEMO ? (
+              <>
+                <h2 className="mx-auto max-w-3xl text-3xl font-bold leading-tight tracking-[-0.02em] text-fg md:text-5xl">
+                  Want to plant it first?
+                </h2>
+                <p className="mx-auto mt-5 max-w-xl text-fg-secondary">
+                  We&rsquo;re looking for a small number of districts to pilot K12 Stack once it&rsquo;s ready
+                  for real data. Tell us which stacks matter to you.
+                </p>
+                <div className="mt-8 flex flex-wrap justify-center gap-3">
+                  <Link href="/contact" className={buttonVariants({ size: "lg" })}>
+                    Pilot K12 Stack
+                  </Link>
+                  <Link href="/community" className={buttonVariants({ variant: "secondary", size: "lg" })}>
+                    Join the community
+                  </Link>
+                  <Link href="/stacks" className={buttonVariants({ variant: "ghost", size: "lg" })}>
+                    Try the live demo
+                  </Link>
+                </div>
+              </>
+            ) : (
+              <>
+                <h2 className="mx-auto max-w-3xl text-3xl font-bold leading-tight tracking-[-0.02em] text-fg md:text-5xl">
+                  Want it? Copy the repository.
+                </h2>
+                <p className="mx-auto mt-5 max-w-xl text-fg-secondary">
+                  No sign-up and no sales call. Fork or download the code, run it on your own servers and change
+                  what you need. It&rsquo;s still in development, so test with made-up data, not real records.
+                </p>
+                <div className="mt-8 flex flex-wrap justify-center gap-3">
+                  <a href={SITE.githubRepoUrl} target="_blank" rel="noopener" className={buttonVariants({ size: "lg" })}>
+                    Get the code on GitHub
+                  </a>
+                  <Link href="/community" className={buttonVariants({ variant: "secondary", size: "lg" })}>
+                    Join the community
+                  </Link>
+                </div>
+              </>
+            )}
           </div>
         </div>
       </section>

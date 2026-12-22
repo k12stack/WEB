@@ -2,6 +2,8 @@
 
 The public site at k12stack.org: what K12 Stack is, the Stackverse, the job board, free tools and Texas references, and the legal pages. The product itself (the live demo and cloud pilot) is a separate repository, `k12stack/k12-stack`, served at demo.k12stack.org.
 
+Follow K12 Stack on [LinkedIn](https://www.linkedin.com/company/k12stack), [Facebook](https://www.facebook.com/k12stack) and [Instagram](https://www.instagram.com/k12stack/).
+
 K12 Stack is free and open source under the AGPL-3.0 license. Bug reports, ideas and contributions for the site go to [`k12stack/k12-stack`](https://github.com/k12stack/k12-stack/issues/new/choose) with the `area: website` label, so there is one front door; see its `CONTRIBUTING.md` and `SECURITY.md`.
 
 Built with Next.js 14 (App Router) and Tailwind CSS, deployed on Vercel. Light and dark themes; Public Sans.
@@ -30,6 +32,9 @@ npm run dev        # http://localhost:3000
 | Variable | Used by |
 |---|---|
 | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | The job board (`lib/jobs.js`). The publishable key is public by design; never put a secret key here. |
+
+## The demo switch
+`SHOW_DEMO` in `lib/site.js` is off for now: the site points to the repository and the social pages, with no links into the demo or the job board. Set it to `true` to bring them back.
 
 ## Edit the content
 

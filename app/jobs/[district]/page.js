@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { searchJobs, getDistricts } from "@/lib/jobs";
-import { SearchForm, JobCard, Pager } from "@/components/JobBoard";
+import { SearchForm, JobCard, Pager, SampleNotice, jobsLabel } from "@/components/JobBoard";
 
 async function district(slug) {
   return (await getDistricts()).find((d) => d.slug === slug) || null;
@@ -11,7 +11,7 @@ export async function generateMetadata({ params }) {
   const d = await district(params.district);
   if (!d) return { title: "District not found" };
   return {
-    title: `Jobs at ${d.name}`,
+    title: `${d.sample ? "Sample jobs" : "Jobs"} at ${d.name}`,
     description: `${d.jobs} open jobs at ${d.name}${d.city ? `, ${d.city}, ${d.state || "TX"}` : ""}. Apply with your K12 Stack profile.`,
     ...(d.sample ? { robots: { index: false } } : {}),
   };
@@ -34,14 +34,19 @@ export default async function DistrictJobs({ params, searchParams = {} }) {
           </div>
           {d.tagline && <p className="mt-4 text-xl text-steel-200">{d.tagline}</p>}
           <p className="mt-2 text-steel-400">{[d.city, d.state].filter(Boolean).join(", ")}{d.region ? ` · ${d.region}` : ""}</p>
-          {d.sample && <p className="mt-4 panel p-4 text-steel-300 max-w-2xl">This is a sample district. Applying opens your own private copy of it in the K12 Stack demo, where you can also see your application arrive from the hiring manager’s side.</p>}
+          {d.sample && (
+            <SampleNotice className="mt-5">
+              {d.name} is a made-up district and nobody is hiring. Trying the sample application opens your own private copy of it in
+              the K12 Stack demo, where you can also see the application arrive from the hiring manager’s side.
+            </SampleNotice>
+          )}
           {d.about && <p className="mt-5 text-steel-300 max-w-3xl">{d.about}</p>}
           {d.website && <a href={d.website} target="_blank" rel="noreferrer" className="mt-4 inline-block text-accent">District website</a>}
         </div>
       </section>
       <div className="wrap pb-20">
         <SearchForm action={base} params={query} facets={data.facets} showDistrict={false} />
-        <h2 className="mt-10 mb-4 font-display text-2xl font-semibold">{data.total} open {data.total === 1 ? "job" : "jobs"}</h2>
+        <h2 className="mt-10 mb-4 font-display text-2xl font-semibold">{d.sample ? jobsLabel(data.total, data.jobs) : `${data.total} open ${data.total === 1 ? "job" : "jobs"}`}</h2>
         {data.jobs.length ? (
           <div className="grid gap-4">{data.jobs.map((j) => <JobCard key={j.job_no} job={j} />)}</div>
         ) : (

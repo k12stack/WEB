@@ -86,6 +86,8 @@
         "Approval paths",
         "Settings",
         "Sign-in",
+        "Security",
+        "Backups",
         "Reporting",
         "Stacks",
         "Access",
@@ -106,6 +108,7 @@
       "app/pages/access.js",
       "app/pages/core-reporting.js",
       "app/pages/core-sync.js",
+      "app/pages/core-security.js",
       "app/pages/signatures.js"
     ],
     "mounts": [
@@ -165,7 +168,6 @@
           "Campus health",
           "Cleanliness",
           "Parts",
-          "Signatures",
           "Settings",
           "Import"
         ]
@@ -230,7 +232,6 @@
           "Venues",
           "Blackouts",
           "Game tickets",
-          "Signatures",
           "Settings",
           "Import"
         ],
@@ -260,7 +261,8 @@
       "mounts": [],
       "seeds": [
         "demo.sql",
-        "demo_tickets.sql"
+        "demo_tickets.sql",
+        "demo_facility_rentals_screens.sql"
       ],
       "demoRoles": [
         "Director of Facility Rentals",
@@ -296,7 +298,6 @@
           "RFIs and submittals",
           "Board report",
           "Funding",
-          "Signatures",
           "Settings",
           "Import"
         ]
@@ -355,7 +356,6 @@
           "Accounts and meters",
           "Bills",
           "Budget and forecast",
-          "Signatures",
           "Settings",
           "Import"
         ]
@@ -596,7 +596,6 @@
           "Bank accounts",
           "Bank reconciliation",
           "Switching over",
-          "Signatures",
           "Settings",
           "Import"
         ]
@@ -653,7 +652,8 @@
       "mounts": [],
       "seeds": [
         "demo.sql",
-        "demo_payroll.sql"
+        "demo_payroll.sql",
+        "demo_business_screens.sql"
       ],
       "demoRoles": [
         "AP Manager",
@@ -772,15 +772,13 @@
           "Relations",
           "Onboarding",
           "My HR",
-          "Signatures",
           "Settings",
           "Import"
         ],
         "employee": [
           "My HR",
           "Jobs",
-          "My hiring",
-          "Signatures"
+          "My hiring"
         ]
       },
       "menuNeeds": {
@@ -819,7 +817,8 @@
       ],
       "seeds": [
         "demo.sql",
-        "demo_hiring.sql"
+        "demo_hiring.sql",
+        "demo_time_off.sql"
       ],
       "demoRoles": [
         "Director of Human Resources",
@@ -857,8 +856,7 @@
           "Absences",
           "Subs",
           "Staff",
-          "Access",
-          "Signatures"
+          "Access"
         ],
         "sub": [
           "Sub jobs",
@@ -945,7 +943,6 @@
           "Connections",
           "TEKS",
           "Courses",
-          "Signatures",
           "Settings",
           "Import"
         ]
@@ -1033,7 +1030,6 @@
           "Discipline",
           "Special programs",
           "Data protection",
-          "Signatures",
           "Settings",
           "Import"
         ]
@@ -1081,7 +1077,8 @@
       "mounts": [],
       "seeds": [
         "demo_students.sql",
-        "demo_sis.sql"
+        "demo_sis.sql",
+        "demo_learning_screens.sql"
       ],
       "demoRoles": [
         "Campus office",
@@ -1134,7 +1131,6 @@
           "Incentive allotment",
           "Reports",
           "Rules",
-          "Signatures",
           "Settings",
           "Import"
         ]
@@ -1218,7 +1214,8 @@
       ],
       "mounts": [],
       "seeds": [
-        "demo_elevate.sql"
+        "demo_elevate.sql",
+        "demo_elevate_screens.sql"
       ],
       "demoRoles": [
         "Director of Educator Effectiveness",
@@ -1262,7 +1259,6 @@
           "Cybersecurity",
           "Team",
           "Automations",
-          "Signatures",
           "Settings"
         ]
       },
@@ -1350,7 +1346,6 @@
           "Law changes",
           "Policy audit",
           "Calendar",
-          "Signatures",
           "Settings",
           "Import"
         ]
@@ -1416,7 +1411,6 @@
           "Department work",
           "Legal",
           "Connectors",
-          "Signatures",
           "Settings"
         ]
       },
@@ -1471,7 +1465,6 @@
           "Messages",
           "Alerts",
           "Audiences",
-          "Signatures",
           "Settings",
           "Import"
         ]

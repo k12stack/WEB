@@ -2,13 +2,15 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import AppWindow, { SCREENS, SCREEN_FOR_STACK } from "@/components/home/AppWindow";
 import { CORE, GROUPS, stacksIn, liveStacks, shortName, listOf, demoLink } from "@/lib/stacks";
-import { DEMO_URL, SITE } from "@/lib/site";
+import { DEMO_URL, SHOW_DEMO, SITE } from "@/lib/site";
 
 export const metadata = {
-  title: "The Stackverse — Live Demo",
-  description: `Pick a stack and work in it. Core and ${liveStacks().length} stacks (${listOf(
+  title: SHOW_DEMO ? "The Stackverse — Live Demo" : "The Stackverse",
+  description: SHOW_DEMO ? `Pick a stack and work in it. Core and ${liveStacks().length} stacks (${listOf(
     liveStacks().map((s) => shortName(s).toLowerCase())
-  )}) run in a live demo district on the real rules. No sign-up, synthetic data.`,
+  )}) run in a live demo district on the real rules. No sign-up, synthetic data.` : `Core and ${liveStacks().length} stacks (${listOf(
+    liveStacks().map((s) => shortName(s).toLowerCase())
+  )}), free and open source. Copy the repository and run your own.`,
 };
 
 function ExtIcon() {
@@ -44,7 +46,7 @@ function StackCard({ s, featured = false }) {
   const body = (
     <>
       <div className="flex items-center justify-between">
-        <span className={`pill ${live ? "pill-live" : "pill-progress"}`}>{live ? "Live demo" : "Coming soon"}</span>
+        <span className={`pill ${live ? "pill-live" : "pill-progress"}`}>{live ? (SHOW_DEMO ? "Live demo" : "Built") : "Coming soon"}</span>
       </div>
       <h3 className={`mt-4 font-display font-semibold ${featured ? "text-3xl" : "text-xl"}`}>{s.name}</h3>
       {SCREENS[SCREEN_FOR_STACK[s.id]] && (
@@ -55,24 +57,25 @@ function StackCard({ s, featured = false }) {
       <Chips items={s.modules} />
       {s.roles && (
         <div className="mt-5">
-          <div className="text-sm font-semibold text-steel-400">Sign in as</div>
+          <div className="text-sm font-semibold text-steel-400">{SHOW_DEMO ? "Sign in as" : "Built for"}</div>
           <Chips items={s.roles} tone="accent" />
         </div>
       )}
-      {s.tryThis && (
+      {SHOW_DEMO && s.tryThis && (
         <p className="mt-5 text-sm text-steel-200 border-l-2 border-accent/60 pl-3">
           <span className="text-steel-400">Try this: </span>
           {s.tryThis}
         </p>
       )}
       <div className="flex-1" />
-      {live && (
+      {SHOW_DEMO && live && (
         <div className="mt-6 text-accent text-sm flex items-center gap-1.5 group-hover:gap-3 transition-all">
           Open the stack <ExtIcon />
         </div>
       )}
     </>
   );
+  if (live && !SHOW_DEMO) return <div className="panel silver-edge h-full p-7 flex flex-col">{body}</div>;
   return live ? (
     <a href={demoLink(s.id)} target="_blank" rel="noreferrer" className="panel panel-hover silver-edge h-full p-7 flex flex-col group">
       {body}
@@ -87,7 +90,7 @@ export default function Stacks() {
     <div className="wrap py-16 md:py-24">
       {/* Hero */}
       <Reveal>
-        <div className="eyebrow mb-4">Live demo</div>
+        <div className="eyebrow mb-4">{SHOW_DEMO ? "Live demo" : "The Stackverse"}</div>
       </Reveal>
       <Reveal delay={60}>
         <h1 className="font-display text-4xl md:text-6xl font-bold max-w-3xl">
@@ -96,9 +99,9 @@ export default function Stacks() {
       </Reveal>
       <Reveal delay={120}>
         <p className="mt-5 text-lg text-steel-300 max-w-2xl">
-          Pick a stack and work in it. Every screen runs on the real server rules: approval limits,
-          separation of duties, Texas procurement thresholds and the audit log. No sign-up and no
-          password. The district is synthetic, so nothing here is real data.
+          {SHOW_DEMO
+            ? "Pick a stack and work in it. Every screen runs on the real server rules: approval limits, separation of duties, Texas procurement thresholds and the audit log. No sign-up and no password. The district is synthetic, so nothing here is real data."
+            : "Take the stacks you need and leave the rest. They all run on the same server rules: approval limits, separation of duties, Texas procurement thresholds and the audit log. The code is free on GitHub. The screens show a made-up district, so nothing here is real data."}
         </p>
       </Reveal>
 
@@ -146,28 +149,39 @@ export default function Stacks() {
       <Reveal>
         <div className="mt-20 panel silver-edge p-8 md:p-12 grid md:grid-cols-[1.2fr_1fr] gap-10 items-center">
           <div>
-            <div className="eyebrow mb-3">About the demo</div>
-            <h2 className="font-display text-3xl md:text-4xl font-bold">A whole district, made up.</h2>
-            <p className="mt-4 text-steel-300">
+            <div className="eyebrow mb-3">{SHOW_DEMO ? "About the demo" : "Get your copy"}</div>
+            <h2 className="font-display text-3xl md:text-4xl font-bold">{SHOW_DEMO ? "A whole district, made up." : "Copy it, run it, make it yours."}</h2>
+            {!SHOW_DEMO && (
+              <p className="mt-4 text-steel-300">
+                Every stack on this page is in one repository. Fork it or download it, run it on your own
+                servers and change what you need. The code comes with a made-up district to test with. It&rsquo;s
+                still in development, so don&rsquo;t load real records yet.
+              </p>
+            )}
+            {SHOW_DEMO && <p className="mt-4 text-steel-300">
               Demo ISD has a budget, vendors, contracts, work orders, rentals and a $110 million bond
               program, all synthetic. The data was created by running real workflows through the same
               rules a district would use, so approvals, stopped requisitions and overdue work are
               exactly what the system produced. Switch roles inside any stack to see who can do what.
-            </p>
+            </p>}
           </div>
           <div className="flex flex-col gap-3">
-            <a href={DEMO_URL} target="_blank" rel="noreferrer" className="btn btn-primary justify-center">
-              Open the full demo <ExtIcon />
-            </a>
-            <a href={SITE.githubRepoUrl} target="_blank" rel="noopener" className="btn btn-ghost justify-center">
-              Read the code on GitHub <ExtIcon />
+            {SHOW_DEMO && (
+              <a href={DEMO_URL} target="_blank" rel="noreferrer" className="btn btn-primary justify-center">
+                Open the full demo <ExtIcon />
+              </a>
+            )}
+            <a href={SITE.githubRepoUrl} target="_blank" rel="noopener" className={`btn ${SHOW_DEMO ? "btn-ghost" : "btn-primary"} justify-center`}>
+              {SHOW_DEMO ? "Read the code on GitHub" : "Get the code on GitHub"} <ExtIcon />
             </a>
             <Link href="/community" className="btn btn-ghost justify-center">
               Ask for a stack, or contribute one
             </Link>
-            <Link href="/contact" className="btn btn-ghost justify-center">
-              Ask for a guided walkthrough
-            </Link>
+            {SHOW_DEMO && (
+              <Link href="/contact" className="btn btn-ghost justify-center">
+                Ask for a guided walkthrough
+              </Link>
+            )}
           </div>
         </div>
       </Reveal>

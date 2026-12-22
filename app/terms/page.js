@@ -132,7 +132,7 @@ export default function Terms() {
     <LegalPage
       eyebrow="Legal"
       title="Terms of Service"
-      updated="December 21, 2026"
+      updated="December 22, 2026"
       intro="These terms explain the rules for using K12 Stack's website, live demo and cloud pilot. We've written them in plain language. Please read them, along with our Privacy Policy."
       sections={SECTIONS}
       other={{ href: "/privacy", label: "Privacy Policy" }}
