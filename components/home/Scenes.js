@@ -524,10 +524,16 @@ export function Showcases() {
                 Every building, every deadline, in one view.
               </h2>
             </div>
-            <p className="text-lg text-fg-secondary">
-              Work orders carry response deadlines set by priority, preventive maintenance and
-              inspections come due on their own, and every campus gets a facility condition score.
-            </p>
+            <div className="space-y-4 text-lg text-fg-secondary">
+              <p>
+                Work orders carry response deadlines set by priority, preventive maintenance and
+                inspections come due on their own, and every campus gets a facility condition score.
+              </p>
+              <p>
+                Staff can send a request, see where it stands and reopen it if it isn&apos;t fixed. Each job
+                shows its hours, vendor work and parts, whether they came from a stockroom or a truck.
+              </p>
+            </div>
           </Reveal>
           <Parallax distance={40} className="mt-12">
             <AppWindow screen="workOrders" />
@@ -562,6 +568,14 @@ export function Showcases() {
               with the source beside each legal check and anything unconfirmed marked. The list of checks
               still needs a lawyer's review, and it supports your counsel rather than replacing them.
             </p>
+            <p className="mt-4 text-lg text-fg-secondary">
+              Forecast the years ahead from a budget you already have, and compare up to four plans. The
+              rates and the state aid figure are your district&apos;s own: K12 Stack doesn&apos;t calculate them.
+            </p>
+            <p className="mt-4 text-lg text-fg-secondary">
+              A district can also take sealed bids online. No screen shows staff a bid until two people open
+              them after the deadline. It&apos;s off until you turn it on, so ask your attorney first.
+            </p>
             <div className="mt-8 grid grid-cols-2 gap-6">
               <Figure label="Operating budget"><CountUp value={2.2} prefix="$" suffix="M" decimals={1} /></Figure>
               <Figure label="Invoices needing action"><CountUp value={6} /></Figure>
@@ -584,6 +598,11 @@ export function Showcases() {
             <p className="mt-4 text-lg text-fg-secondary">
               From authorization to closeout, by proposition: budgets by cost code, change orders
               under the 25 percent rule, pay applications with retainage, and a public dashboard.
+            </p>
+            <p className="mt-4 text-lg text-fg-secondary">
+              Daily reports, drawings, punch items and closeout keep the job site in the same place, and a
+              district can let contractors sign in to work on their own contract. A capital plan weighs what
+              every building needs against the money there is.
             </p>
           </Reveal>
           <div className="mx-auto mt-12 grid max-w-3xl grid-cols-3 gap-6 text-center">
@@ -611,6 +630,9 @@ export function Showcases() {
             <p className="mt-4 text-lg text-fg-secondary">
               Positions, pay rates, credentials with expiry alerts, fingerprint clearances, leave and
               time. HR sets the pay; payroll in the business office pays it.
+            </p>
+            <p className="mt-4 text-lg text-fg-secondary">
+              Access ends by itself at the end of someone&apos;s last day.
             </p>
             <p className="mt-4 text-lg text-fg-secondary">
               Second jobs and extra duty are approved before the work and charged to their own budget

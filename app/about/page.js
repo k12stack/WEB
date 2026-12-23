@@ -166,7 +166,8 @@ export default function About() {
               <p className="mt-4 text-sm text-steel-400">
                 Clerks enter records. Specialists correct them. Managers and above approve within a
                 limit. Directors staff the department. Nobody approves their own work, and the System
-                Architect who sets everything up never approves anything.
+                Architect who sets everything up never approves anything. A district keeps at least two
+                System Architects, with the superintendent as a backup.
               </p>
             </div>
           </Reveal>
