@@ -76,6 +76,27 @@ const BELIEFS = [
   },
 ];
 
+// Who gets what on day one. Checked against k12stack/k12-stack: 0380 (dashboards), 0550 to 0553 (students and families),
+// 0500 (starting a district, sign-ups closed) and 0354 (two System Architects).
+const EVERYONE = [
+  {
+    t: "Every employee",
+    d: "A dashboard for each job, with the district's goals and the measures under each one. A person's own numbers are shown only to them, and no one is ranked.",
+  },
+  {
+    t: "Students and families",
+    d: "Students see their classes, assignments, grades, books and calendar. Parents see each child's grades, attendance, fees and lunch money, and can write to teachers. It works the same on the web and in the iPhone app, which is still in testing. Payments are practice only: no real money moves, and no card is asked for.",
+  },
+  {
+    t: "A district getting started",
+    d: "Start with one stack and add more when you're ready. In the demo you can set up a practice district with made-up data, and it's deleted after seven days. Sign-ups for real districts are closed for now.",
+  },
+  {
+    t: "The people who set it up",
+    d: "A district keeps at least two System Architects, with the superintendent as a backup, so one person leaving doesn't lock everyone out. They set things up and approve nothing.",
+  },
+];
+
 export default function Home() {
   return (
     <>
@@ -164,6 +185,24 @@ export default function Home() {
       <RulesReplay />
       <Showcases />
       <MoreStacks />
+
+      {/* A place for each person */}
+      <section className="py-20 md:py-28">
+        <div className="wrap">
+          <h2 className="mb-12 max-w-3xl text-4xl font-bold leading-tight tracking-[-0.02em] text-fg md:text-5xl">
+            A place for everyone in the district.
+          </h2>
+          <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            {EVERYONE.map((e) => (
+              <div key={e.t} className="border-t border-line pt-6">
+                <h3 className="text-xl font-semibold text-fg">{e.t}</h3>
+                <p className="mt-2 text-fg-secondary">{e.d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <MissionReveal />
 
       {/* What we believe */}
