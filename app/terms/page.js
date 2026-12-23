@@ -23,7 +23,7 @@ const SECTIONS = [
         list: [
           "The website and its free tools, templates and references.",
           "The live demo: a synthetic school district that you can explore in your own private copy. Demo copies are deleted after 7 days.",
-          "The cloud pilot: sign in with Google or Microsoft, create an organization, and turn on the stacks you want. The pilot is offered free while K12 Stack is being built, and features may change.",
+          "The cloud pilot: sign in with Google or Microsoft, create an organization, and turn on the stacks you want. New organizations are paused until K12 Stack is ready for real data; people in an existing organization can still sign in. The pilot is offered free while K12 Stack is being built, and features may change.",
         ],
       },
       "K12 Stack's source code is free and available at github.com/k12stack/k12-stack under the GNU Affero General Public License v3.0 (AGPL-3.0). That license, not these terms, covers your use of the code. These terms cover the hosted Services.",
@@ -132,7 +132,7 @@ export default function Terms() {
     <LegalPage
       eyebrow="Legal"
       title="Terms of Service"
-      updated="November 24, 2026"
+      updated="December 22, 2026"
       intro="These terms explain the rules for using K12 Stack's website, live demo and cloud pilot. We've written them in plain language. Please read them, along with our Privacy Policy."
       sections={SECTIONS}
       other={{ href: "/privacy", label: "Privacy Policy" }}

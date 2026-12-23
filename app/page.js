@@ -43,7 +43,7 @@ const FREE = [
   },
   {
     t: "Your AI, your key",
-    d: "Connect your own AI provider. Personal information is filtered out before anything leaves the system, and AI only drafts: people approve.",
+    d: "Connect your own AI provider. Before text goes to an outside AI service, a filter replaces personal details such as names, emails and ID numbers. No filter catches everything. AI only drafts: people approve.",
   },
   {
     t: "What costs money",
