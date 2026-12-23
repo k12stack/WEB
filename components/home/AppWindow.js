@@ -4,7 +4,7 @@ import { SHOW_DEMO } from "@/lib/site";
 // A real K12 Stack screen in a quiet window frame. The captures are 1280 x 631 in the light theme, from the demo
 // district's data (work order task 4b, 2026-12-01): 1248px of screen padded to 1280, and the frame crops the padding
 export const SCREENS = {
-  core: { src: "/screens/core.jpg", alt: "Core overview in the demo district: 58 people, 10 departments, 76 approval rules, 93 settings, 9 stacks on" },
+  core: { src: "/screens/core.jpg", alt: "Core overview in the demo district: 87 people, 20 departments, 252 approval rules, 245 settings, 17 stacks on" },
   finance: { src: "/screens/finance.jpg", alt: "Business and Finance overview: 4 requisitions waiting for approval, 1 stopped by a check, 3 open purchase orders" },
   requisitions: { src: "/screens/requisitions.jpg", alt: "Requisitions list with each request's contract, threshold and budget check result" },
   capital: { src: "/screens/capital-projects.jpg", alt: "Bond program overview: $110.0M authorized by voters, $79.0M sold, $65.9M budgeted to projects" },

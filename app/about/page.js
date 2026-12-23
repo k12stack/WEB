@@ -22,8 +22,8 @@ const ROLES = ["Clerk", "Specialist", "Manager", "Assistant Director", "Director
 const LINKS = [
   ["Facility Rental", "approves a booking", "Work Order", "opens the setup work and schedules HVAC"],
   ["Business and Finance", "releases a purchase order", "Project Management", "commits it to the project budget"],
-  ["Business and Finance", "hits a contract limit", "Board and Governance", "adds a board item"],
-  ["Human Resource", "records a departure", "Information Technology", "removes the person's access"],
+  ["Business and Finance", "gets a purchase request at or above the Board threshold", "Board and Governance", "proposes a board item"],
+  ["Human Resource", "records a departure", "Business and Finance", "ends the person's payroll on their last day"],
 ];
 
 // Stack names and statuses come from the demo's stack list, so this can't fall behind it.
@@ -34,15 +34,13 @@ const ROADMAP = [
     items: [
       "Core Stack: people, org chart, approval paths, settings, bulk import and the audit log",
       `${listOf(liveStacks().map(shortName))} stacks`,
-      ...(SHOW_DEMO
-        ? ["Pilot districts: ask us. A separate pilot environment for real district data is being set up", "A private demo sandbox for every visitor"]
-        : ["All of the code, free to copy from GitHub"]),
+      SHOW_DEMO ? "A private demo sandbox for every visitor" : "All of the code, free to copy from GitHub",
     ],
   },
   {
     when: "Next",
     tone: "next",
-    items: [...comingStacks().map((s) => s.name), "Sign in with Microsoft", "Invite your team into your district"],
+    items: [...comingStacks().map((s) => s.name), ...(SHOW_DEMO ? ["A small number of pilot districts, once K12 Stack is ready for real data"] : []), "Sign in with Microsoft", "Invite your team into your district"],
   },
   {
     when: "After that",
