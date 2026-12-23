@@ -6,7 +6,7 @@ import { ArrowRight, Check, Loader2, OctagonX } from "lucide-react";
 import AppWindow, { SCREEN_FOR_STACK } from "@/components/home/AppWindow";
 import { comingStacks, liveStacks, shortName, demoLink } from "@/lib/stacks";
 import { buttonVariants } from "@/components/ui/button";
-import { SHOW_DEMO, SITE } from "@/lib/site";
+import { DEMO_BUTTON, DEMO_URL, SHOW_DEMO, SITE } from "@/lib/site";
 
 const LINKEDIN = SITE.social.find((s) => s.label === "LinkedIn")?.url;
 import { useInView, useReducedMotion, useScrollProgress } from "@/components/home/useScrollMotion";
@@ -100,6 +100,11 @@ export function Hero() {
                 Get the code on GitHub
                 <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
               </a>
+              {DEMO_BUTTON && (
+                <a href={DEMO_URL} target="_blank" rel="noopener" className={buttonVariants({ variant: "secondary", size: "lg" })}>
+                  Try the demo
+                </a>
+              )}
               <a href={LINKEDIN} target="_blank" rel="noopener" className={buttonVariants({ variant: "secondary", size: "lg" })}>
                 Follow on LinkedIn
               </a>
@@ -548,6 +553,15 @@ export function Showcases() {
               Requisitions, purchase orders, contracts, three-way match, payment runs and the general
               ledger in one place, under Texas procurement law and FASRG.
             </p>
+            <p className="mt-4 text-lg text-fg-secondary">
+              Scan a receipt, packing slip, quote, invoice or contract, and K12 Stack says what it looks
+              like and offers the next step. You check every field before anything is filed.
+            </p>
+            <p className="mt-4 text-lg text-fg-secondary">
+              Check a contract before anyone signs it: blanks, mismatches, purchasing rules and Texas law,
+              with the source beside each legal check and anything unconfirmed marked. The list of checks
+              still needs a lawyer's review, and it supports your counsel rather than replacing them.
+            </p>
             <div className="mt-8 grid grid-cols-2 gap-6">
               <Figure label="Operating budget"><CountUp value={2.2} prefix="$" suffix="M" decimals={1} /></Figure>
               <Figure label="Invoices needing action"><CountUp value={6} /></Figure>
@@ -597,6 +611,11 @@ export function Showcases() {
             <p className="mt-4 text-lg text-fg-secondary">
               Positions, pay rates, credentials with expiry alerts, fingerprint clearances, leave and
               time. HR sets the pay; payroll in the business office pays it.
+            </p>
+            <p className="mt-4 text-lg text-fg-secondary">
+              Second jobs and extra duty are approved before the work and charged to their own budget
+              accounts. Staff can clock in at a shared kiosk that keeps punches when the connection drops,
+              and supervisors approve each week.
             </p>
             <div className="mt-8 grid grid-cols-2 gap-6">
               <Figure label="Credentials expiring"><CountUp value={7} /></Figure>
