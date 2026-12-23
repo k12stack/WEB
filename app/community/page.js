@@ -30,7 +30,7 @@ const WAYS = [
   },
   {
     t: "Join the conversation",
-    d: "Ideas, questions and the weekly \u201cWhat's broken?\u201d thread live in GitHub Discussions.",
+    d: "Answer a question or ask your own in Q&A, or share an idea, in GitHub Discussions.",
     cta: "Open Discussions",
     href: SITE.discussionsUrl,
   },

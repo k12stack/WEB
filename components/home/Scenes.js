@@ -6,7 +6,7 @@ import { ArrowRight, Check, Loader2, OctagonX } from "lucide-react";
 import AppWindow, { SCREEN_FOR_STACK } from "@/components/home/AppWindow";
 import { comingStacks, liveStacks, shortName, demoLink } from "@/lib/stacks";
 import { buttonVariants } from "@/components/ui/button";
-import { DEMO_BUTTON, DEMO_URL, SHOW_DEMO, SITE } from "@/lib/site";
+import { DEMO_BUTTON, DEMO_FIRST_PAGE, SHOW_DEMO, SITE } from "@/lib/site";
 
 const LINKEDIN = SITE.social.find((s) => s.label === "LinkedIn")?.url;
 import { useInView, useReducedMotion, useScrollProgress } from "@/components/home/useScrollMotion";
@@ -101,7 +101,7 @@ export function Hero() {
                 <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
               </a>
               {DEMO_BUTTON && (
-                <a href={DEMO_URL} target="_blank" rel="noopener" className={buttonVariants({ variant: "secondary", size: "lg" })}>
+                <a href={DEMO_FIRST_PAGE} target="_blank" rel="noopener" className={buttonVariants({ variant: "secondary", size: "lg" })}>
                   Try the demo
                 </a>
               )}
