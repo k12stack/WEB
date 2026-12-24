@@ -22,7 +22,7 @@ const SECTIONS = [
       {
         list: [
           "The website and its free tools, templates and references.",
-          "The live demo: a synthetic school district that you can explore in your own private copy. Demo copies are deleted after 7 days.",
+          "The live demo: a synthetic school district that everybody explores together. Other visitors can see what you type or change there until the demo starts over, normally every night. Don't enter a real person's details.",
           "The cloud pilot: sign in with Google or Microsoft, create an organization, and turn on the stacks you want. New organizations are paused until K12 Stack is ready for real data; people in an existing organization can still sign in. The pilot is offered free while K12 Stack is being built, and features may change.",
         ],
       },
@@ -46,7 +46,7 @@ const SECTIONS = [
         list: [
           "Load student education records, health information, Social Security numbers, payment card numbers or other sensitive personal information into the cloud pilot or the demo.",
           "Try to see or change another organization's data, or test, probe or get around the Services' security, except through a coordinated disclosure to hello@k12stack.org.",
-          "Disrupt or overload the Services, including with automated tools that create large numbers of sessions or sandboxes.",
+          "Disrupt or overload the Services, including with automated tools that create large numbers of sessions.",
           "Use the Services to break the law, infringe others' rights, or send spam or malware.",
           "Resell the hosted Services or present them as your own product.",
         ],
@@ -132,7 +132,7 @@ export default function Terms() {
     <LegalPage
       eyebrow="Legal"
       title="Terms of Service"
-      updated="December 22, 2026"
+      updated="December 24, 2026"
       intro="These terms explain the rules for using K12 Stack's website, live demo and cloud pilot. We've written them in plain language. Please read them, along with our Privacy Policy."
       sections={SECTIONS}
       other={{ href: "/privacy", label: "Privacy Policy" }}
