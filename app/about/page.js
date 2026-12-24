@@ -34,7 +34,7 @@ const ROADMAP = [
     items: [
       "Core Stack: people, org chart, approval paths, settings, bulk import and the audit log",
       `${listOf(liveStacks().map(shortName))} stacks`,
-      SHOW_DEMO ? "A private demo sandbox for every visitor" : "All of the code, free to copy from GitHub",
+      SHOW_DEMO ? "One shared demo that starts over every night" : "All of the code, free to copy from GitHub",
     ],
   },
   {

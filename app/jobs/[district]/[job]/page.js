@@ -42,7 +42,7 @@ export default async function Job({ params }) {
           {job.sample && (
             <SampleNotice className="mt-6">
               This job isn’t real and nobody is hiring for it. It shows how a district’s listing works. The sample application opens
-              in your own private copy of the demo, already filled in with a made-up person, and nothing goes to a real school.
+              in the demo, already filled in with a made-up person, and nothing goes to a real school.
             </SampleNotice>
           )}
           <div className="mt-8 flex flex-wrap gap-3">
