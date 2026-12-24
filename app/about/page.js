@@ -1,11 +1,11 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { SITE, SHOW_DEMO } from "@/lib/site";
-import { GROUPS, stacksIn, liveStacks, comingStacks, shortName, listOf } from "@/lib/stacks";
+import { GROUPS, stacksIn, liveStacks, comingStacks, shortName, listOf, numberWord } from "@/lib/stacks";
 
 
 export const metadata = {
-  title: "About — Technology Districts Own",
+  title: "About us: technology districts own",
   description:
     "K12 Stack builds free, open operations software that school districts own, control, and shape. Our mission, the stack model, how a district decides who runs each stack, and where we're going.",
 };
@@ -104,15 +104,15 @@ export default function About() {
             process through integration, automation, and AI-assisted
             decision-making — where each component works as part of a single,
             cohesive system. Need a work-order system? Deploy a stack. Need
-            facility rentals, project management, an LMS? Deploy a stack. Then
+            facility rentals, project management, or a place to run classes? Deploy a stack. Then
             keep stacking.
           </p>
           <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              ["Knowledge Stack", "Free tools and references you can use today."],
-              ["Operations Stack", "The systems that run district operations."],
-              ["Teaching & Student", "Instruction and the learner experience."],
-              ["Core Stack", "A district-owned layer that deploys it all."],
+              ["Core", "The people, rules and records every stack shares."],
+              ["Operations and business", "Maintenance, purchasing, rentals, construction and HR."],
+              ["Teaching and students", "Classes, grading and student records."],
+              ["Free tools", "Calculators, templates and Texas rules, on this site today."],
             ].map(([t, d]) => (
               <div key={t} className="rounded-xl border border-[var(--hairline)] p-4">
                 <div className="font-display font-semibold text-steel-100">{t}</div>
@@ -131,7 +131,7 @@ export default function About() {
         <p className="mt-4 text-lg text-steel-300 max-w-3xl">
           Each stack is named for the work it does, not for a job title. Your district places each one
           under the office that runs that work, and can move it when the organization changes. No two
-          stacks share a screen or a department. Inside every department, people hold one of five roles,
+          stacks share a screen or a department. Inside every department, people hold one of {numberWord(ROLES.length)} roles,
           and the server checks every approval against them.
         </p>
 
@@ -165,9 +165,9 @@ export default function About() {
               </div>
               <p className="mt-4 text-sm text-steel-400">
                 Clerks enter records. Specialists correct them. Managers and above approve within a
-                limit. Directors staff the department. Nobody approves their own work, and the System
-                Architect who sets everything up never approves anything. A district keeps at least two
-                System Architects, with the superintendent as a backup.
+                limit. Directors staff the department. Nobody approves their own work, and the
+                district admins who set everything up never approve anything. A district keeps at least
+                two district admins, with the superintendent as a backup.
               </p>
             </div>
           </Reveal>
