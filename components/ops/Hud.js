@@ -16,6 +16,7 @@ function ago(iso) {
 }
 const stateText = (s) => s.status === "live" ? "Live" : s.status === "entered" ? "Updated " + ago(s.asOf) : s.status === "error" ? "Error" : "Standing by";
 const SHORT = { claude: "AI", supabase: "DB", github: "Git", vercel: "Web", resend: "Mail", domain: "DNS" };
+const WAIT = 15_000; // how long to wait for usage before saying it isn't coming
 const ORDER_LEFT = ["claude", "supabase"]; // the two tallest cards; the rest stack on the right
 const ORDER_RIGHT = ["github", "vercel", "resend", "domain"];
 
@@ -115,11 +116,11 @@ function Readings({ fields, open, onClose, onSaved }) {
     if (!Object.keys(readings).length) { onClose(); return; }
     setBusy(true); setErr(null);
     try {
-      const res = await fetch("/api/ops/readings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ readings }) });
+      const res = await fetch("/api/ops/readings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ readings }), signal: AbortSignal.timeout(20_000) });
       if (res.status === 401) { window.location.href = "/ops/login"; return; }
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "Couldn't save.");
       await onSaved(); onClose();
-    } catch (x) { setErr(String(x.message || x)); } finally { setBusy(false); }
+    } catch (x) { setErr(x.name === "TimeoutError" ? "Saving took too long. Check the numbers, then try again." : String(x.message || x)); } finally { setBusy(false); }
   }
 
   return (
@@ -157,16 +158,21 @@ export default function Hud() {
   const [error, setError] = useState(null);
   const [clock, setClock] = useState("");
 
+  const [busy, setBusy] = useState(true);
   const load = useCallback(async (fresh) => {
+    setBusy(true);
     try {
-      const res = await fetch("/api/ops/data" + (fresh ? "?fresh=1" : ""), { cache: "no-store" });
+      const res = await fetch("/api/ops/data" + (fresh ? "?fresh=1" : ""), { cache: "no-store", signal: AbortSignal.timeout(WAIT) });
       if (res.status === 401) { window.location.href = "/ops/login"; return; }
       if (!res.ok) throw new Error("The console could not load usage (" + res.status + ").");
       const body = await res.json();
       setData(body); setError(null);
       // A signed-out read right after the owner's stores the copy of the readings that visitors see.
       if (body.owner) setTimeout(() => fetch("/api/ops/data", { credentials: "omit", cache: "no-store" }).catch(() => {}), 800);
-    } catch (e) { setError(String(e.message || e)); }
+    } catch (e) {
+      setError(e.name === "TimeoutError" || e.name === "AbortError" ? "Usage is taking too long to load."
+        : e instanceof TypeError ? "The console could not be reached. Check your connection." : String(e.message || e));
+    } finally { setBusy(false); }
   }, []);
 
   useEffect(() => { load(false); const t = setInterval(() => load(false), 60_000); return () => clearInterval(t); }, [load]);
@@ -189,7 +195,7 @@ export default function Hud() {
     <div className="ops-shell">
       <header className="ops-top">
         <h1>K12 Stack operations</h1>
-        <span className="ops-sub">{data ? "Updated " + new Date(data.at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : "Loading usage…"}</span>
+        <span className="ops-sub">{data ? "Updated " + new Date(data.at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : busy ? "Loading usage…" : "Usage unavailable"}</span>
         <span className="ops-spacer" />
         <span className="ops-clock" aria-hidden="true">{clock}</span>
         <ModeToggle />
@@ -209,7 +215,12 @@ export default function Hud() {
 
       <div>
         {data?.sample ? <p className="ops-banner" role="status">Sample data. This is not your live usage.</p> : null}
-        {error ? <p className="ops-banner" role="alert">{error}</p> : null}
+        {error ? (
+          <p className="ops-banner" role="alert">
+            {error} {data ? "The numbers below are from " + new Date(data.at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) + "." : "Nothing is wrong with K12 Stack itself."}{" "}
+            <button type="button" className="ops-btn" onClick={() => load(false)} disabled={busy}>{busy ? "Trying…" : "Try again"}</button>
+          </p>
+        ) : null}
         <div className="ops-main" style={{ marginTop: data?.sample || error ? 16 : 0 }}>
           <div className="ops-col ops-col-left">{left.map((s, i) => <Card key={s.id} s={s} i={i} />)}</div>
           <div className="ops-stage">
@@ -222,7 +233,7 @@ export default function Hud() {
 
       <Readings fields={data?.fields || []} open={editing} onClose={() => setEditing(false)} onSaved={() => load(false)} />
 
-      <section className="ops-card ops-ready" data-tone={done === gates.length && gates.length ? "ok" : "warn"} style={{ "--i": 6 }} aria-labelledby="ops-ready">
+      {gates.length ? <section className="ops-card ops-ready" data-tone={done === gates.length && gates.length ? "ok" : "warn"} style={{ "--i": 6 }} aria-labelledby="ops-ready">
         <div className="ops-ready-score">
           <b>{done} / {gates.length}</b>
           <span id="ops-ready">Market-readiness gates</span>
@@ -235,7 +246,7 @@ export default function Hud() {
             </li>
           ))}
         </ul>
-      </section>
+      </section> : null}
     </div>
   );
 }
