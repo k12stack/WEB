@@ -405,7 +405,7 @@ export function RulesReplay() {
                     ) : !shown ? (
                       <Loader2 size={18} className={`text-fg-muted ${step === i ? "animate-spin" : "opacity-40"}`} />
                     ) : c.ok ? (
-                      <span className="k-pop flex h-6 w-6 items-center justify-center rounded-full bg-success text-white">
+                      <span className="k-pop flex h-6 w-6 items-center justify-center rounded-full bg-success text-canvas">
                         <Check size={14} strokeWidth={3} />
                       </span>
                     ) : (
@@ -451,21 +451,34 @@ function CountUp({ value, prefix = "", suffix = "", decimals = 0 }) {
   const fmt = (n) => `${prefix}${n.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}${suffix}`;
   const [text, setText] = useState(fmt(value));
   useEffect(() => {
-    if (!inView || reduce) return;
+    if (!inView || reduce) {
+      setText(fmt(value));
+      return;
+    }
     let frame;
-    const start = performance.now();
+    let start = null; // the first frame's own time: performance.now() can be later than it, which counted below zero
     const tick = (now) => {
+      start ??= now;
       const t = Math.min(1, (now - start) / 1400);
       setText(fmt(value * (1 - Math.pow(1 - t, 3))));
       if (t < 1) frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    // A tab in the background gets no frames. The real figure is shown on time whatever happens to the count.
+    const settle = setTimeout(() => {
+      cancelAnimationFrame(frame);
+      setText(fmt(value));
+    }, 1800);
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(settle);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inView, reduce, value]);
   return (
     <span ref={ref} className="tabular">
-      {text}
+      <span aria-hidden="true">{text}</span>
+      <span className="sr-only">{fmt(value)}</span>
     </span>
   );
 }
@@ -619,7 +632,7 @@ export function Showcases() {
       {/* HR: split, window on the left */}
       <section className="overflow-hidden border-t border-line py-20 md:py-28">
         <div className="wrap grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
-          <Parallax distance={50} className="order-2 lg:order-1 lg:-ml-20 xl:-ml-28">
+          <Parallax distance={50} className="k-bleed-left order-2 lg:order-1">
             <AppWindow screen="hr" sizes="(min-width: 1024px) 860px, 170vw" />
           </Parallax>
           <Reveal className="order-1 lg:order-2">
@@ -673,24 +686,32 @@ export function MoreStacks() {
             Those are four of them. Here are the other {rest.length}{SHOW_DEMO ? ", each open in the demo right now" : ", all in the same repository"}.
           </p>
         </Reveal>
+        {/* A stack with a picture takes the whole row, words beside its own screen, so no picture sits next to
+            another stack's words. The stacks without one follow, two to a row. */}
         <ul className="mt-12 grid gap-6 md:grid-cols-2">
-          {rest.map((s, i) => (
-            <li key={s.id}>
-              <Reveal className="flex h-full flex-col rounded-md border border-line bg-surface p-5" delay={(i % 2) * 80}>
-                {SCREEN_FOR_STACK[s.id] && (
-                  <AppWindow screen={SCREEN_FOR_STACK[s.id]} sizes="(min-width: 768px) 540px, 170vw" className="mb-5" />
-                )}
-                <div className="text-[15px] font-semibold text-brand">{s.tag}</div>
-                <h3 className="mt-1 text-2xl font-bold tracking-[-0.01em] text-fg">{shortName(s)}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-fg-secondary">{s.blurb}</p>
-                {SHOW_DEMO && (
-                  <a href={demoLink(s.id)} className="mt-4 inline-flex items-center gap-1 text-[15px] font-semibold text-brand hover:underline">
-                    Open it in the demo <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                )}
-              </Reveal>
-            </li>
-          ))}
+          {[...rest.filter((s) => SCREEN_FOR_STACK[s.id]), ...rest.filter((s) => !SCREEN_FOR_STACK[s.id])].map((s, i) => {
+            const screen = SCREEN_FOR_STACK[s.id];
+            return (
+              <li key={s.id} data-stack={s.id} className={screen ? "md:col-span-2" : ""}>
+                <Reveal
+                  className={`h-full rounded-md border border-line bg-surface p-5 ${screen ? "grid items-center gap-6 md:grid-cols-[1fr_1.2fr] md:gap-8 md:p-8" : ""}`}
+                  delay={(i % 2) * 80}
+                >
+                  <div>
+                    <div className="text-[15px] font-semibold text-brand">{s.tag}</div>
+                    <h3 className="mt-1 text-2xl font-bold tracking-[-0.01em] text-fg">{shortName(s)}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-fg-secondary">{s.blurb}</p>
+                    {SHOW_DEMO && (
+                      <a href={demoLink(s.id)} className="mt-4 inline-flex items-center gap-1 text-[15px] font-semibold text-brand hover:underline">
+                        Open it in the demo <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                  {screen && <AppWindow screen={screen} sizes="(min-width: 768px) 580px, 170vw" />}
+                </Reveal>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>
@@ -713,7 +734,7 @@ export function MissionReveal() {
     (p) => {
       const n = WORDS.length;
       words.current.forEach((el, i) => {
-        if (el) el.style.opacity = String(lerp(0.18, 1, Math.min(1, Math.max(0, p * n - i))));
+        if (el) el.style.opacity = String(lerp(0.55, 1, Math.min(1, Math.max(0, p * n - i))));
       });
     },
     [0, 0.85],

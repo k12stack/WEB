@@ -21,3 +21,19 @@ jobs:
           if node scripts/sync-manifest.mjs --check; then exit 0; fi
           if [ "${{ github.ref }}" = "refs/heads/main" ]; then exit 1; fi
           echo "::warning::lib/manifest.snapshot.json differs from the demo. Run node scripts/sync-manifest.mjs, or merge the sync pull request."
+
+  # The built site in Chromium: every page, light and dark, desktop and phone (scripts/site-check.mjs says what is checked).
+  site-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Install Chromium for Playwright
+        run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium
+      - name: Site check
+        run: node scripts/site-check.mjs
