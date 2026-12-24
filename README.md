@@ -32,6 +32,7 @@ npm run dev        # http://localhost:3000
 | Variable | Used by |
 |---|---|
 | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | The job board (`lib/jobs.js`). The publishable key is public by design; never put a secret key here. |
+| `APP_URL` | Where real applicants apply (`lib/jobs.js`). Default `https://app.k12stack.org`. Sample jobs always open on the demo. |
 
 ## The demo switch
 `SHOW_DEMO` in `lib/site.js` is off for now: the site points to the repository and the social pages, with no demo links on the stacks, no pilot prompts and no job board link. Set it to `true` to bring them back. The home page's "Try the demo" button has its own switch, `DEMO_BUTTON`, and is on.
