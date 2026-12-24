@@ -181,6 +181,27 @@ await Promise.all([1040, 1100, 1280, 1366, 1920].map(async (w) => {
   ok(await page.getByText("Usage unavailable").isVisible() && await page.getByRole("button", { name: "Try again" }).isVisible(), "/ops gives up after 15 seconds and offers to try again");
   await ctx.close();
 }
+// ---------------------------------------------------------------- one theme, whichever button is showing
+{
+  const ctx = await open("light", 1440, 900), page = await ctx.newPage();
+  await page.goto(base + "/about");
+  const button = () => page.locator("header button[aria-label^='Switch to']:visible"), says = () => button().getAttribute("aria-label");
+  const is = () => page.evaluate(() => document.documentElement.getAttribute("data-theme"));
+  await button().click();
+  ok(await is() === "dark" && await says() === "Switch to light mode", "the wide theme button turns the page dark and says so");
+  await page.setViewportSize({ width: 390, height: 844 });
+  ok(await says() === "Switch to light mode", "narrowed, the other theme button agrees", await says());
+  await button().click();
+  ok(await is() === "light", "and one press turns it light", await is());
+  await page.setViewportSize({ width: 1440, height: 900 });
+  ok(await says() === "Switch to dark mode", "widened again, the first button agrees", await says());
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.waitForTimeout(100);
+  ok(await page.evaluate(() => getComputedStyle(document.body).overflow) !== "hidden", "a phone menu left open doesn't lock the page when the window is widened");
+  await ctx.close();
+}
 await browser.close();
 stop();
 console.log(process.exitCode ? "The site check found problems." : `The site check passed: ${checks} checks.`);

@@ -4,12 +4,19 @@ import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 
 // Light is the default. The choice is stored in localStorage and applied
-// before paint by the script in app/layout.js.
+// before paint by the script in app/layout.js. The page has two of these, one for
+// a wide window and one for a narrow one, so each follows the page's own theme
+// and neither is left showing the wrong icon after the other is pressed.
 export default function ThemeToggle({ className = "" }) {
   const [theme, setTheme] = useState("light");
 
   useEffect(() => {
-    setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
+    const root = document.documentElement;
+    const read = () => setTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+    read();
+    const watch = new MutationObserver(read);
+    watch.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => watch.disconnect();
   }, []);
 
   // Carry the current theme into the live demo so the hand-off looks seamless.
@@ -37,7 +44,6 @@ export default function ThemeToggle({ className = "" }) {
     try {
       localStorage.setItem("theme", next);
     } catch (e) {}
-    setTheme(next);
   }
 
   const isDark = theme === "dark";
