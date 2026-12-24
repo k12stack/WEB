@@ -96,7 +96,8 @@ await Promise.all(SIZES.flatMap(([size, w, h]) => ["light", "dark"].map(async (t
   page.on("response", (r) => r.status() >= 400 && errors.push(`${r.status()} ${r.url()}`));
   for (const path of PAGES) {
     const at = `${path}, ${size}, ${theme}`; errors.length = 0;
-    await page.goto(base + path, { waitUntil: "load" });
+    await page.goto(base + path, { waitUntil: "domcontentloaded" });
+    await page.evaluate(() => Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 5000))]));
     if (path === "/") {   // straight to the end, as the End key does, without passing anything on the way
       await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
       await page.waitForTimeout(1300);   // the first screen's own entrance, once, on load
