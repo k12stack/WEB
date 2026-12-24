@@ -610,7 +610,8 @@ export function Showcases() {
               Bank and tax files turns released pay into a direct deposit file, a W-2 file, TRS&apos;s monthly files and
               the state&apos;s quarterly wage report, and works out the Form 941 lines. K12 Stack never sends them: the
               district uploads each file itself. No bank or agency has tested them yet. They need full Social
-              Security, tax ID and bank numbers, which are off in every real district until counsel and an outside security review are done.
+              Security, tax ID and bank numbers, which are off in every real district until counsel and an outside
+              security review are done.
             </p>
             <div className="mt-8 grid grid-cols-2 gap-6">
               <Figure label="Operating budget"><CountUp value={2.4} prefix="$" suffix="M" decimals={1} /></Figure>
@@ -686,8 +687,8 @@ export function Showcases() {
             </p>
             <p className="mt-4 text-lg text-fg-secondary">
               Employees choose their own benefits when sign-up opens, when they&apos;re hired, or after a change in their
-              life, like a birth. Human Resources checks what they chose, and payroll deductions follow. It never asks
-              for a family member&apos;s Social Security number.
+              life, like a birth. Human Resources checks what they chose, and payroll deductions follow. K12 Stack
+              never asks for a family member&apos;s Social Security number.
             </p>
             <p className="mt-4 text-lg text-fg-secondary">
               K12 Stack works out each person&apos;s 1095-C figures month by month. Human Resources checks them and
