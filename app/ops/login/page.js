@@ -1,8 +1,12 @@
+import { TROUBLE } from "@/lib/ops/words";
+
 export const dynamic = "force-dynamic";
+export const metadata = { title: "Owner sign-in" };
 
 const MESSAGES = {
   denied: "That Google account can't open this console.",
   failed: "Sign-in didn't finish. Try again.",
+  unavailable: TROUBLE,
 };
 
 export default function OpsLogin({ searchParams }) {

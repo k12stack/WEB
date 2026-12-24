@@ -1,6 +1,6 @@
 import "./ops.css";
 
-export const metadata = { title: "Operations", robots: { index: false, follow: false } };
+export const metadata = { title: { default: "Status and usage", template: "%s — K12 Stack" }, robots: { index: false, follow: false } };
 
 // The operations dashboard deliberately does not follow the public design system: it is an animated console
 // (owner's request, Nov 2026) that covers the site chrome. Dark by default; the sun and moon button switches to
