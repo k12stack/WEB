@@ -51,7 +51,7 @@ export default function ResourcesPage() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search resources…"
-            className="field pl-11"
+            className="field !pl-11"
           />
         </div>
         <select value={cat} onChange={(e) => setCat(e.target.value)} className="field md:!w-56">
