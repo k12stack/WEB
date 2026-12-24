@@ -158,7 +158,7 @@ export default function Privacy() {
     <LegalPage
       eyebrow="Legal"
       title="Privacy Policy"
-      updated="December 23, 2026"
+      updated="December 24, 2026"
       intro="K12 Stack exists so school districts can own and control their systems and their data. This policy explains, in plain language, what we collect when you use the K12 Stack website, the live demo and the cloud pilot, and what we do with it."
       sections={SECTIONS}
       other={{ href: "/terms", label: "Terms of Service" }}
