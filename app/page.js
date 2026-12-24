@@ -77,15 +77,24 @@ const BELIEFS = [
 ];
 
 // Who gets what on day one. Checked against k12stack/k12-stack: 0380 (dashboards), 0550 to 0553 (students and families),
-// 0500 (starting a district, sign-ups closed) and 0354 (two System Architects).
+// 0500 (starting a district, sign-ups closed), 0354 (two System Architects), 0575 (My job and Staffing) and 0590 to 0592
+// (choosing who gets work, the next step, drawing and voice comments).
 const EVERYONE = [
   {
     t: "Every employee",
-    d: "A dashboard for each job, with the district's goals and the measures under each one. A person's own numbers are shown only to them, and no one is ranked.",
+    d: "A dashboard for each job, with the district's goals and the measures under each one. A person's own numbers are shown only to them, and no one is ranked. My job shows your own contract, job description, years of service and place on the pay plan, once Human Resources has added them.",
+  },
+  {
+    t: "Supervisors",
+    d: "Under Staffing, say who you want back next year and ask for a new position. Human Resources reviews both.",
+  },
+  {
+    t: "Teachers",
+    d: "Give work to the whole class or only to the students who need it, and open the next step when they finish the one before or reach a score. Draw on the pages they turn in, or record a comment of up to three minutes.",
   },
   {
     t: "Students and families",
-    d: "Students see their classes, assignments, grades, books and calendar. Parents see each child's grades, attendance, fees and lunch money, and can write to teachers. It works the same on the web and in the iPhone app, which is still in testing. Payments are practice only: no real money moves, and no card is asked for.",
+    d: "Students see their classes, assignments, grades, books and calendar. Parents see each child's grades, attendance, fees and lunch money, and can write to teachers. They can use the web or the iPhone app, which is still in testing. Payments are practice only: no real money moves, and no card is asked for.",
   },
   {
     t: "A district getting started",
