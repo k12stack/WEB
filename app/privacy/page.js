@@ -116,7 +116,7 @@ const SECTIONS = [
     id: "cookies",
     title: "Cookies and local storage",
     body: [
-      "The website uses no cookies of its own. The app stores a sign-in session in your browser's local storage so you stay signed in (or keep your demo sandbox) between visits. In the demo it also keeps the last to-do list you saw, so the page opens quickly next time. Starting over or choosing another person removes that list. Clearing your browser's site data signs you out. We don't use tracking or advertising cookies.",
+      "The website uses no cookies of its own. The app stores a sign-in session in your browser's local storage so you stay signed in (or keep your demo sandbox) between visits. In the demo it also keeps the last to-do list you saw, so the page opens quickly next time. Starting over or choosing another person removes that list. The app also remembers the language you choose. If the connection drops while a student is writing an assignment, the words stay in that browser until the school has them or they're deleted. Signing out, or someone else signing in there, removes them. When a teacher opens a class for picture sign-in, that browser keeps a code that shows the class's pictures. The code stops working when the class closes. Clearing your browser's site data signs you out. We don't use tracking or advertising cookies.",
     ],
   },
   {
