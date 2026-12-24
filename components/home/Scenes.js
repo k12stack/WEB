@@ -586,6 +586,10 @@ export function Showcases() {
               still needs a lawyer's review, and it supports your counsel rather than replacing them.
             </p>
             <p className="mt-4 text-lg text-fg-secondary">
+              In Shop, staff search the prices the district already agreed with its vendors and send one cart. Each
+              vendor gets its own request, which goes through the usual approvals.
+            </p>
+            <p className="mt-4 text-lg text-fg-secondary">
               Forecast the years ahead from a budget you already have, and compare up to four plans. The
               rates and the state aid figure are your district&apos;s own: K12 Stack doesn&apos;t calculate them.
             </p>
@@ -594,15 +598,19 @@ export function Showcases() {
               them after the deadline. It&apos;s off until you turn it on, so ask your attorney first.
             </p>
             <p className="mt-4 text-lg text-fg-secondary">
+              Vendors you invite can sign in to send an invoice, follow their orders and see when each invoice was
+              paid. It&apos;s off until the district writes its own terms and turns it on, so ask your attorney first.
+            </p>
+            <p className="mt-4 text-lg text-fg-secondary">
               Build your own Reports from bills, payments, orders, journal entries, the budget or vendors. Choose
               the columns, filter, add it up, then save it or share it. Each person sees only the rows they could
               already open.
             </p>
             <p className="mt-4 text-lg text-fg-secondary">
-              Bank and tax files turns released pay into a direct deposit file, a W-2 file and TRS&apos;s monthly
-              files, and works out the Form 941 lines. K12 Stack never sends them: the district uploads each file
-              itself. No bank or agency has tested them yet. They need full Social Security, tax ID and bank
-              numbers, which are off in every real district until counsel and an outside security review are done.
+              Bank and tax files turns released pay into a direct deposit file, a W-2 file, TRS&apos;s monthly files and
+              the state&apos;s quarterly wage report, and works out the Form 941 lines. K12 Stack never sends them: the
+              district uploads each file itself. No bank or agency has tested them yet. They need full Social
+              Security, tax ID and bank numbers, which are off in every real district until counsel and an outside security review are done.
             </p>
             <div className="mt-8 grid grid-cols-2 gap-6">
               <Figure label="Operating budget"><CountUp value={2.4} prefix="$" suffix="M" decimals={1} /></Figure>
@@ -671,6 +679,21 @@ export function Showcases() {
               Hire many people at once from the Hiring desk, run contract season, plan pay and see what a raise
               costs, and keep service records and every approved job description. A second person approves each
               pay plan, and checks each year of service before it counts.
+            </p>
+            <p className="mt-4 text-lg text-fg-secondary">
+              Set up to six ways to raise pay for next year side by side, with what each would cost. The cost you send
+              to Finance has no names on it.
+            </p>
+            <p className="mt-4 text-lg text-fg-secondary">
+              Employees choose their own benefits when sign-up opens, when they&apos;re hired, or after a change in their
+              life, like a birth. Human Resources checks what they chose, and payroll deductions follow. It never asks
+              for a family member&apos;s Social Security number.
+            </p>
+            <p className="mt-4 text-lg text-fg-secondary">
+              K12 Stack works out each person&apos;s 1095-C figures month by month. Human Resources checks them and
+              finishes the year, and then employees can print their own. The file for the district&apos;s filing service
+              hasn&apos;t been tested outside K12 Stack. It needs full Social Security numbers, so it&apos;s off in every real
+              district until counsel and an outside security review are done.
             </p>
             <div className="mt-8 grid grid-cols-2 gap-6">
               <Figure label="Credentials expiring"><CountUp value={7} /></Figure>
