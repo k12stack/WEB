@@ -43,7 +43,7 @@ export default async function sitemap() {
     priority,
   }));
 
-  const [districts, jobs] = await Promise.all([getDistricts().catch(() => []), realJobs().catch(() => [])]);
+  const [districts, jobs] = await Promise.all([getDistricts().then((d) => d || []), realJobs().catch(() => [])]);
   for (const d of districts) {
     if (d.sample) continue;
     entries.push({ url: `${SITE_URL}/jobs/${d.slug}`, lastModified: now, changeFrequency: "daily", priority: 0.6 });

@@ -54,7 +54,8 @@ export function useScrollProgress(ref, onProgress, from = [0, 0], to = [1, 0], e
   }, [ref, enabled, from[0], from[1], to[0], to[1]]);
 }
 
-// True once the element has been on screen (by `amount` of its area).
+// True once the element has been reached: `amount` of it is on screen, or the reader is already past it (the End key,
+// a link to a place further down). The root reaches far above the window, so what was jumped over counts as reached.
 export function useInView(ref, amount = 0.3) {
   const [inView, setInView] = useState(false);
   useEffect(() => {
@@ -67,7 +68,7 @@ export function useInView(ref, amount = 0.3) {
           io.disconnect();
         }
       },
-      { threshold: amount }
+      { threshold: amount, rootMargin: "1000000px 0px 0px 0px" }
     );
     io.observe(el);
     return () => io.disconnect();

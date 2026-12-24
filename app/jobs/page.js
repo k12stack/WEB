@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { searchJobs, getDistricts, myApplicationsUrl } from "@/lib/jobs";
-import { SearchForm, JobCard, Pager, Offline, SampleNotice, jobsLabel } from "@/components/JobBoard";
+import { searchJobs, getDistricts, myApplicationsUrl, onlyOnOwnPage } from "@/lib/jobs";
+import { SearchForm, JobCard, Pager, Offline, Unavailable, SampleNotice, jobsLabel } from "@/components/JobBoard";
 
 export const metadata = {
-  title: "School Jobs — Every District on K12 Stack",
+  title: "School Jobs at Every District",
   description:
     "Teaching, support and leadership jobs at every school district on K12 Stack. Search them all, apply with one profile, and follow every application in one place.",
 };
@@ -16,9 +16,11 @@ export default async function Jobs({ searchParams = {} }) {
     type: searchParams.type || "",
     page: searchParams.page || "",
   };
-  const [data, districts] = await Promise.all([searchJobs(params), getDistricts()]);
+  const [data, listed] = await Promise.all([searchJobs(params), getDistricts()]);
+  const districts = listed || [];
   const allSample = districts.length > 0 && districts.every((d) => d.sample);
   const filtered = params.q || params.district || params.category || params.type;
+  const more = filtered || data.unavailable ? [] : onlyOnOwnPage(districts, data.facets);
   return (
     <div className="wrap py-16 md:py-24">
       <div className="eyebrow mb-4">Jobs</div>
@@ -46,11 +48,11 @@ export default async function Jobs({ searchParams = {} }) {
       <section className="mt-10" aria-live="polite">
         <div className="flex items-baseline justify-between gap-4 mb-4">
           <h2 className="font-display text-2xl font-semibold">
-            {jobsLabel(data.total, data.jobs)}{filtered ? " match" : allSample ? "" : " open now"}
+            {data.unavailable ? "Jobs" : <>{jobsLabel(data.total, data.jobs)}{filtered ? " match" : allSample ? "" : " open now"}</>}
           </h2>
           {filtered && <Link href="/jobs" className="text-sm text-steel-300 hover:text-accent">Clear search</Link>}
         </div>
-        {data.jobs.length ? (
+        {data.unavailable ? <Unavailable /> : data.jobs.length ? (
           <div className="grid gap-4">{data.jobs.map((j) => <JobCard key={`${j.district_slug}-${j.job_no}`} job={j} />)}</div>
         ) : (
           <div className="panel p-8 text-steel-300">
@@ -58,6 +60,12 @@ export default async function Jobs({ searchParams = {} }) {
           </div>
         )}
         <Pager base="/jobs" params={params} total={data.total} page={params.page} />
+        {more.map((d) => (
+          <p key={d.slug} className="mt-5 text-steel-300">
+            <Link href={`/jobs/${d.slug}`} className="text-accent">{d.name}</Link> lists {d.more} more {d.sample ? "sample " : ""}{d.more === 1 ? "job" : "jobs"} on
+            its own page only. A district chooses where each job is listed.
+          </p>
+        ))}
       </section>
 
       <section className="mt-20 grid md:grid-cols-3 gap-5">
