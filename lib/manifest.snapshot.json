@@ -627,6 +627,7 @@
         "Contracts",
         "Contract review",
         "Sealed bids",
+        "Positions to fund",
         "Vendors",
         "Inventory",
         "Accounts payable",
@@ -649,6 +650,7 @@
           "Contract review",
           "Procurements",
           "Sealed bids",
+          "Positions to fund",
           "Vendors",
           "Inventory",
           "Accounts payable",
@@ -656,6 +658,7 @@
           "Payroll",
           "Pay runs",
           "Payroll setup",
+          "Bank and tax files",
           "Cards and travel",
           "Payments by year",
           "Journal",
@@ -675,6 +678,7 @@
           "Bank accounts",
           "Bank reconciliation",
           "Old checks",
+          "Reports",
           "Switching over",
           "Settings",
           "Import"
@@ -734,6 +738,7 @@
       "pages": [
         "app/pages/money.js",
         "app/pages/forecast.js",
+        "app/pages/staffing.js",
         "app/pages/money-purchasing.js",
         "app/pages/contract-review.js",
         "app/pages/money-payables.js",
@@ -741,6 +746,8 @@
         "app/pages/money-more.js",
         "app/pages/money-assets.js",
         "app/pages/money-checks.js",
+        "app/pages/money-reports.js",
+        "app/pages/money-files.js",
         "app/pages/money-switch.js",
         "app/pages/money-payroll.js"
       ],
@@ -748,6 +755,7 @@
       "seeds": [
         "demo.sql",
         "demo_payroll.sql",
+        "demo_office_files.sql",
         "demo_business_screens.sql",
         "demo_contracts.sql",
         "demo_assets_checks.sql",
@@ -851,6 +859,11 @@
         "People",
         "Positions",
         "Hiring",
+        "Hiring desk",
+        "Job descriptions",
+        "Contracts",
+        "Pay plans",
+        "Service records",
         "Credentials",
         "Staff courses",
         "Clearances",
@@ -870,6 +883,11 @@
           "People",
           "Positions",
           "Hiring",
+          "Hiring desk",
+          "Job descriptions",
+          "Contracts",
+          "Pay plans",
+          "Service records",
           "Credentials",
           "Staff courses",
           "Clearances",
@@ -915,7 +933,12 @@
         "absences_booked",
         "onboarding_steps",
         "registry_checks",
-        "staff_contacts"
+        "staff_contacts",
+        "service_years",
+        "pay_plan_lines",
+        "job_descriptions",
+        "open_postings",
+        "past_applicants"
       ],
       "settingsCategories": [
         "Human Resources",
@@ -930,7 +953,8 @@
       "pages": [
         "app/pages/hr.js",
         "app/pages/hiring.js",
-        "app/pages/staff-courses.js"
+        "app/pages/staff-courses.js",
+        "app/pages/staffing.js"
       ],
       "mounts": [
         {
@@ -955,7 +979,8 @@
         "demo_time_off.sql",
         "demo_time_pay.sql",
         "demo_leaving.sql",
-        "demo_staff_courses.sql"
+        "demo_staff_courses.sql",
+        "demo_hr_group.sql"
       ],
       "demoRoles": [
         "Director of Human Resources",
@@ -980,10 +1005,12 @@
         "My day",
         "My requests",
         "My HR",
+        "My job",
         "My courses",
         "Absences",
         "My team",
         "Subs",
+        "Staffing",
         "Staff",
         "Access",
         "Sub jobs",
@@ -997,6 +1024,7 @@
           "My day",
           "My requests",
           "My HR",
+          "My job",
           "My courses",
           "Absences",
           "My team",
@@ -1005,6 +1033,7 @@
           "Directory",
           "Forms",
           "Subs",
+          "Staffing",
           "Staff",
           "Access",
           "District policies",
@@ -1051,7 +1080,8 @@
       ],
       "pages": [
         "app/pages/campus.js",
-        "app/pages/gov-staff.js"
+        "app/pages/gov-staff.js",
+        "app/pages/staffing.js"
       ],
       "mounts": [
         {
@@ -1206,7 +1236,8 @@
       "mounts": [],
       "seeds": [
         "demo_learning.sql",
-        "demo_classroom.sql"
+        "demo_classroom.sql",
+        "demo_everyday_grading.sql"
       ],
       "demoRoles": [
         "Teacher",

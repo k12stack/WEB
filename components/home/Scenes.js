@@ -552,11 +552,15 @@ export function Showcases() {
             <AppWindow screen="workOrders" />
           </Parallax>
           <div className="mt-10 grid grid-cols-2 gap-6 md:grid-cols-4">
-            <Figure label="Open work orders"><CountUp value={27} /></Figure>
-            <Figure label="Emergency and high priority"><CountUp value={8} /></Figure>
+            <Figure label="Open work orders"><CountUp value={21} /></Figure>
+            <Figure label="Emergency and high priority"><CountUp value={7} /></Figure>
             <Figure label="Inspections overdue"><CountUp value={4} /></Figure>
             <Figure label="Campuses scored for condition"><CountUp value={5} /></Figure>
           </div>
+          <p className="mt-6 text-sm text-fg-muted">
+            The pictures and numbers on this page come from a made-up district. Its numbers change from day to
+            day, so the demo may show different ones.
+          </p>
         </div>
       </section>
 
@@ -589,9 +593,20 @@ export function Showcases() {
               A district can also take sealed bids online. No screen shows staff a bid until two people open
               them after the deadline. It&apos;s off until you turn it on, so ask your attorney first.
             </p>
+            <p className="mt-4 text-lg text-fg-secondary">
+              Build your own Reports from bills, payments, orders, journal entries, the budget or vendors. Choose
+              the columns, filter, add it up, then save it or share it. Each person sees only the rows they could
+              already open.
+            </p>
+            <p className="mt-4 text-lg text-fg-secondary">
+              Bank and tax files turns released pay into a direct deposit file, a W-2 file and TRS&apos;s monthly
+              files, and works out the Form 941 lines. K12 Stack never sends them: the district uploads each file
+              itself. No bank or agency has tested them yet. They need full Social Security, tax ID and bank
+              numbers, which are off in every real district until counsel and an outside security review are done.
+            </p>
             <div className="mt-8 grid grid-cols-2 gap-6">
-              <Figure label="Operating budget"><CountUp value={2.2} prefix="$" suffix="M" decimals={1} /></Figure>
-              <Figure label="Invoices needing action"><CountUp value={6} /></Figure>
+              <Figure label="Operating budget"><CountUp value={2.4} prefix="$" suffix="M" decimals={1} /></Figure>
+              <Figure label="Invoices needing action"><CountUp value={7} /></Figure>
             </div>
           </Reveal>
           <Parallax distance={50} className="lg:-mr-48 xl:-mr-72">
@@ -651,6 +666,11 @@ export function Showcases() {
               Second jobs and extra duty are approved before the work and charged to their own budget
               accounts. Staff can clock in at a shared kiosk that keeps punches when the connection drops,
               and supervisors approve each week.
+            </p>
+            <p className="mt-4 text-lg text-fg-secondary">
+              Hire many people at once from the Hiring desk, run contract season, plan pay and see what a raise
+              costs, and keep service records and every approved job description. A second person approves each
+              pay plan, and checks each year of service before it counts.
             </p>
             <div className="mt-8 grid grid-cols-2 gap-6">
               <Figure label="Credentials expiring"><CountUp value={7} /></Figure>
