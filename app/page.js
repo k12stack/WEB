@@ -123,7 +123,7 @@ const CLASSROOM = [
   },
   {
     t: "Falling behind",
-    d: "See which students may need a hand, with the reasons in plain words: work missing or late, a falling average, days absent. It never gives a child a score or a prediction.",
+    d: "See which students may need a hand, with the reasons in plain words: work missing or late, a low or falling average, days absent. It makes no risk score and no prediction.",
   },
   {
     t: "Easy for everyone",
@@ -135,7 +135,7 @@ const CLASSROOM = [
   },
   {
     t: "When the connection drops",
-    d: "If a student is writing on a page that's already open, the words stay in that browser and reach the school when the connection is back. Quizzes need a connection.",
+    d: "If a student is writing on a page that's already open, the words stay in that browser. If they pressed Turn it in, the work goes in when there's a connection and that page is open. If they didn't, it isn't turned in. Quizzes and turning in group work need a connection.",
   },
 ];
 
@@ -158,7 +158,7 @@ const CLASSROOM_OFF = [
   },
   {
     t: "Picture sign-in",
-    d: "The youngest classes can open their own work with a picture or a badge, with no email and no password. It stays off until a district's counsel agrees. The demo shows it with made-up children.",
+    d: "The youngest classes can open their own work with a picture or a badge, with no email and no password. It stays off until a district turns it on and writes down who at counsel agreed, and K12 Stack can't check that they did. Children can't send in drawings, photos or recordings in a real district yet. The demo shows it with made-up children.",
   },
   {
     t: "Outside tools",
@@ -273,7 +273,8 @@ export default function Home() {
             Built, and off until a district turns it on
           </h3>
           <p className="mb-10 mt-3 max-w-3xl text-fg-secondary">
-            None of these has been tried in a real district or with another company&rsquo;s service yet.
+            None of these has been tried in a real district or with another company&rsquo;s service yet. All but the messages also need a
+            part of the K12 Stack server that isn&rsquo;t running yet.
           </p>
           <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
             {CLASSROOM_OFF.map((c) => (
