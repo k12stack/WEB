@@ -378,7 +378,7 @@ export function RulesReplay() {
                 }`}
               >
                 <span className="block font-semibold">{r.id}</span>
-                <span className="block text-fg-muted">{r.amount}</span>
+                <span className={`block ${i === sel ? "text-fg-secondary" : "text-fg-muted"}`}>{r.amount}</span>
               </button>
             ))}
           </div>

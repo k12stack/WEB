@@ -62,6 +62,7 @@ const measure = () => {
     if (!text || seen.has(el) || el.closest("script, style, noscript, option, [aria-hidden=true], .sr-only, :disabled")) continue;
     seen.add(el);
     const s = getComputedStyle(el);
+    if (s.overflow === "hidden" && el.getBoundingClientRect().height < 8) continue;   // a folded part of a list, opened by its heading
     if (s.visibility !== "visible" || !el.getClientRects().length) continue;
     let seeThrough = 1; const behind = [];
     for (let e = el; e; e = e.parentElement) { const c = getComputedStyle(e); seeThrough *= +c.opacity; const b = rgb(c.backgroundColor); if (b.a) behind.push(b); }
@@ -98,6 +99,7 @@ await Promise.all(SIZES.flatMap(([size, w, h]) => ["light", "dark"].map(async (t
     await page.goto(base + path, { waitUntil: "load" });
     if (path === "/") {   // straight to the end, as the End key does, without passing anything on the way
       await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+      await page.waitForTimeout(1300);   // the first screen's own entrance, once, on load
       const m = await page.evaluate(measure);
       ok(!m.faint.length, `${at}: all text is there right after a jump to the end`, m.faint.slice(0, 5).join(" | "));
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));

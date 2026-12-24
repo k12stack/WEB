@@ -60,7 +60,7 @@ export default function ResourcesPage() {
         </select>
         <select value={type} onChange={(e) => setType(e.target.value)} className="field md:!w-44">
           <option value="All">All types</option>
-          {RESOURCE_TYPES.map((t) => <option key={t} value={t}>{TYPE_LABEL[t]}</option>)}
+          {RESOURCE_TYPES.filter((t) => RESOURCES.some((r) => r.type === t)).map((t) => <option key={t} value={t}>{TYPE_LABEL[t]}</option>)}
         </select>
       </div>
 
