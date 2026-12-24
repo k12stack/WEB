@@ -96,7 +96,7 @@ const SECTIONS = [
     body: [
       {
         list: [
-          "Demo sandboxes are deleted 7 days after they're created, or right away when you click Start over.",
+          "Demo sandboxes are deleted 7 days after they're created. If you click Start over, nobody can open the old copy again, and it's deleted soon after, usually within half an hour.",
           "Account and organization records are kept while the account or organization is active. When an organization asks us to close it, we delete its records within 30 days, except where we must keep something by law.",
           "Audit log entries are kept as long as the organization's records, so they can't be quietly changed or removed.",
           "Our providers' standard request logs are kept according to their own policies.",
@@ -116,7 +116,7 @@ const SECTIONS = [
     id: "cookies",
     title: "Cookies and local storage",
     body: [
-      "The website uses no cookies of its own. The app stores a sign-in session in your browser's local storage so you stay signed in (or keep your demo sandbox) between visits. Clearing your browser's site data signs you out. We don't use tracking or advertising cookies.",
+      "The website uses no cookies of its own. The app stores a sign-in session in your browser's local storage so you stay signed in (or keep your demo sandbox) between visits. In the demo it also keeps the last to-do list you saw, so the page opens quickly next time. Starting over or choosing another person removes that list. Clearing your browser's site data signs you out. We don't use tracking or advertising cookies.",
     ],
   },
   {
@@ -158,7 +158,7 @@ export default function Privacy() {
     <LegalPage
       eyebrow="Legal"
       title="Privacy Policy"
-      updated="November 24, 2026"
+      updated="December 23, 2026"
       intro="K12 Stack exists so school districts can own and control their systems and their data. This policy explains, in plain language, what we collect when you use the K12 Stack website, the live demo and the cloud pilot, and what we do with it."
       sections={SECTIONS}
       other={{ href: "/terms", label: "Terms of Service" }}

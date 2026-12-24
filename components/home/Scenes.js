@@ -539,8 +539,8 @@ export function Showcases() {
             <AppWindow screen="workOrders" />
           </Parallax>
           <div className="mt-10 grid grid-cols-2 gap-6 md:grid-cols-4">
-            <Figure label="Open work orders"><CountUp value={27} /></Figure>
-            <Figure label="Emergency and high priority"><CountUp value={8} /></Figure>
+            <Figure label="Open work orders"><CountUp value={21} /></Figure>
+            <Figure label="Emergency and high priority"><CountUp value={7} /></Figure>
             <Figure label="Inspections overdue"><CountUp value={4} /></Figure>
             <Figure label="Campuses scored for condition"><CountUp value={5} /></Figure>
           </div>
