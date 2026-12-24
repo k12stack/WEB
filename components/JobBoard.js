@@ -126,6 +126,10 @@ export function Pager({ base, params, total, page }) {
   );
 }
 
+export function Unavailable({ children = "The job board isn’t answering right now. The jobs are still there: please try again in a minute." }) {
+  return <div role="alert" className="panel p-6 text-steel-300">{children}</div>;
+}
+
 export function Offline() {
   return (
     <div className="panel p-6 text-steel-300">

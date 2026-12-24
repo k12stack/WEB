@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { getDistricts } from "@/lib/jobs";
+import { Unavailable } from "@/components/JobBoard";
 
 export const metadata = {
-  title: "Districts Hiring on K12 Stack",
+  title: "Districts Hiring Now",
   description: "School districts that post their jobs on K12 Stack, with their open positions.",
 };
 
 export default async function Districts() {
-  const districts = await getDistricts();
+  const listed = await getDistricts();
+  const districts = listed || [];
   return (
     <div className="wrap py-16 md:py-24">
       <div className="eyebrow mb-4"><Link href="/jobs" className="hover:text-accent">Jobs</Link> · Districts</div>
@@ -19,10 +21,11 @@ export default async function Districts() {
             <div className="text-sm text-steel-400">{[d.city, d.state].filter(Boolean).join(", ")}{d.region ? ` · ${d.region}` : ""}</div>
             <h2 className="mt-1 font-display text-2xl font-semibold">{d.name}{d.sample ? " (sample)" : ""}</h2>
             {d.tagline && <p className="mt-1 text-steel-300">{d.tagline}</p>}
-            <p className="mt-4 text-accent text-sm">{d.jobs} open {d.jobs === 1 ? "job" : "jobs"}</p>
+            <p className="mt-4 text-accent text-sm">{d.jobs} {d.sample ? "sample" : "open"} {d.jobs === 1 ? "job" : "jobs"}</p>
           </Link>
         ))}
-        {!districts.length && <p className="text-steel-300">No districts yet.</p>}
+        {listed && !districts.length && <p className="text-steel-300">No districts yet.</p>}
+        {!listed && <Unavailable />}
       </div>
     </div>
   );

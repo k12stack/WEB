@@ -5,7 +5,8 @@ import { SITE } from "@/lib/site";
 import { SampleNotice } from "@/components/JobBoard";
 
 export async function generateMetadata({ params }) {
-  const job = await getJob(params.district, params.job);
+  const job = await getJob(params.district, params.job).catch(() => undefined);
+  if (job === undefined) return { title: "Job" };
   if (!job) return { title: "Job not found" };
   return {
     title: `${job.sample ? "Sample posting: " : ""}${job.title} at ${job.district}`,

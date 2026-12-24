@@ -32,7 +32,7 @@ export default function ResourcesPage() {
     <div className="wrap py-14 md:py-20">
       <div className="text-sm text-steel-400 font-mono">
         <Link href="/tools" className="hover:text-accent">Knowledge Stack</Link>
-        <span className="mx-2 opacity-50">/</span>
+        <span className="mx-2 opacity-50" aria-hidden="true">/</span>
         <span className="text-steel-200">Resource Library</span>
       </div>
       <h1 className="font-display text-4xl md:text-5xl font-bold mt-3">Resource Library</h1>
@@ -60,7 +60,7 @@ export default function ResourcesPage() {
         </select>
         <select value={type} onChange={(e) => setType(e.target.value)} className="field md:!w-44">
           <option value="All">All types</option>
-          {RESOURCE_TYPES.map((t) => <option key={t} value={t}>{TYPE_LABEL[t]}</option>)}
+          {RESOURCE_TYPES.filter((t) => RESOURCES.some((r) => r.type === t)).map((t) => <option key={t} value={t}>{TYPE_LABEL[t]}</option>)}
         </select>
       </div>
 
@@ -104,8 +104,7 @@ export default function ResourcesPage() {
       )}
 
       <p className="mt-8 text-xs text-steel-400 max-w-2xl">
-        Add or edit entries in <span className="font-mono">lib/resources.js</span>. External
-        links open in a new tab; calculators and tools link to this site.
+        Links open in a new tab. Know one that belongs here? <Link href="/contact" className="underline hover:text-accent">Send it to us</Link>.
       </p>
     </div>
   );
