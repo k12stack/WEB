@@ -71,7 +71,11 @@ body {
 h1, h2, h3, h4 {
   letter-spacing: -0.02em;
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
+
+/* Hints inside boxes. The browser default is a gray too faint to read on white (2.54 to 1). */
+::placeholder { color: rgb(var(--ink-muted)); opacity: 1; }
 
 p { text-wrap: pretty; }
 
@@ -152,14 +156,15 @@ p { text-wrap: pretty; }
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  height: 44px;
-  padding: 0 1.125rem;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.5rem 1.125rem;
   border-radius: 6px;
   border: 1px solid transparent;
   font-size: 0.9375rem;
   font-weight: 600;
-  line-height: 1;
-  white-space: nowrap;
+  line-height: 1.2;
+  text-align: center;   /* a long label, such as a district's name, wraps instead of running off a phone */
   cursor: pointer;
   transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
 }
@@ -175,6 +180,13 @@ p { text-wrap: pretty; }
 }
 .btn-ghost:hover { background: rgb(var(--surface-subtle)); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ---------- Touch targets ----------
+   A small link or button that stands on its own gets a full 44 by 44 to tap on phones and tablets. */
+.tap { display: inline-block; }
+@media (max-width: 1023px) {
+  .tap { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+}
 
 /* ---------- Status badges ---------- */
 .pill {

@@ -100,7 +100,7 @@ export default function PublicInformationPage() {
   return (
     <div className="wrap py-14 md:py-20">
       <div className="text-sm text-steel-400 font-mono">
-        <Link href="/tools" className="hover:text-accent">Knowledge Stack</Link>
+        <Link href="/tools" className="tap hover:text-accent">Knowledge</Link>
         <span className="mx-2 opacity-50" aria-hidden="true">/</span>
         <span className="text-steel-200">Public Information Act</span>
       </div>
