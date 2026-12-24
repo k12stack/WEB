@@ -71,7 +71,7 @@ export default function SoftwareCostPage() {
     <div className="wrap py-14 md:py-20">
       <div className="text-sm text-steel-400 font-mono">
         <Link href="/tools" className="hover:text-accent">Knowledge Stack</Link>
-        <span className="mx-2 opacity-50">/</span>
+        <span className="mx-2 opacity-50" aria-hidden="true">/</span>
         <span className="text-steel-200">Software true cost</span>
       </div>
       <h1 className="font-display text-4xl md:text-5xl font-bold mt-3">Software true-cost calculator</h1>
@@ -81,7 +81,7 @@ export default function SoftwareCostPage() {
         same job. The example rows are placeholders: replace them with your own.
       </p>
 
-      <div className="mt-10 panel p-6 overflow-x-auto">
+      <div className="mt-10 panel relative p-6 overflow-x-auto">
         <table className="w-full text-sm min-w-[44rem]">
           <thead>
             <tr className="text-left text-steel-400">
