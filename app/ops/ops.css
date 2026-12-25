@@ -10,7 +10,7 @@
   --hud-ok: #4ff0c0;
   --hud-warn: #ffc24d;
   --hud-bad: #ff6b6b;
-  --hud-off: #6d8496;
+  --hud-off: #8ba0b1;
   --hud-field: radial-gradient(1200px 700px at 50% 38%, rgba(30, 110, 170, 0.35), transparent 70%), linear-gradient(180deg, var(--hud-bg), var(--hud-bg-2));
   --hud-card: linear-gradient(160deg, rgba(20, 60, 95, 0.55), rgba(6, 22, 38, 0.72));
   --hud-card-shadow: 0 0 0 1px rgba(92,225,255,0.05) inset, 0 18px 40px -18px rgba(0, 0, 0, 0.8);
@@ -37,7 +37,7 @@
 /* Light mode: the same console in daylight. Depth comes from shadow instead of glow, and colour still means status. */
 .ops-root[data-mode="light"] {
   --hud-bg: #eef3f8; --hud-bg-2: #dbe6f0; --hud-ink: #0f2233; --hud-dim: #47607a; --hud-line: rgba(16, 84, 128, 0.24);
-  --hud-cyan: #0a6fa8; --hud-ok: #0f7a55; --hud-warn: #9a5b00; --hud-bad: #c0283a; --hud-off: #6f7f8d;
+  --hud-cyan: #0a6fa8; --hud-ok: #0f7a55; --hud-warn: #9a5b00; --hud-bad: #c0283a; --hud-off: #55656f;
   --hud-field: radial-gradient(1200px 700px at 50% 38%, rgba(255, 255, 255, 0.95), transparent 70%), linear-gradient(180deg, var(--hud-bg), var(--hud-bg-2));
   --hud-card: linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(244, 248, 252, 0.9));
   --hud-card-shadow: 0 0 0 1px rgba(255,255,255,0.7) inset, 0 22px 44px -22px rgba(15, 50, 80, 0.38);
@@ -74,9 +74,9 @@
 .ops-clock { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 .ops-btn { font: inherit; font-weight: 600; color: var(--hud-ink); background: var(--hud-btn); border: 1px solid var(--hud-line);
-  border-radius: 8px; padding: 9px 16px; cursor: pointer; text-decoration: none; display: inline-block; transition: background .2s, box-shadow .2s; }
+  border-radius: 8px; min-height: 44px; padding: 9px 16px; cursor: pointer; text-decoration: none; display: inline-block; transition: background .2s, box-shadow .2s; }
 .ops-btn:hover { background: var(--hud-btn-hover); box-shadow: var(--hud-btn-glow); }
-.ops-btn-icon { display: inline-grid; place-items: center; width: 42px; height: 42px; padding: 0; }
+.ops-btn-icon { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; }
 .ops-btn-icon svg { width: 20px; height: 20px; }
 .ops-btn-primary { background: var(--hud-primary); color: var(--hud-primary-ink); border-color: transparent; width: 100%; padding: 13px 16px; font-size: 18px; }
 .ops-btn-primary:hover { background: var(--hud-primary-hover); }
@@ -152,7 +152,7 @@
 .ops-login-card input { font: inherit; font-size: 18px; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--hud-line); background: var(--hud-input); color: var(--hud-ink); }
 .ops-error { color: var(--hud-bad) !important; font-weight: 600; }
 
-.ops-owner { color: var(--hud-dim); font-size: 14px; text-decoration: none; }
+.ops-owner { display: inline-flex; align-items: center; min-height: 44px; color: var(--hud-dim); font-size: 14px; text-decoration: none; }
 .ops-owner:hover { color: var(--hud-ink); text-decoration: underline; }
 
 /* Readings drawer */

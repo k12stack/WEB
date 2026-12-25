@@ -19,10 +19,10 @@ export default function ThemeToggle({ className = "" }) {
     return () => watch.disconnect();
   }, []);
 
-  // Carry the current theme into the live demo so the hand-off looks seamless.
+  // Carry the current theme into the demo and the app so the hand-off looks seamless.
   useEffect(() => {
     const onClick = (e) => {
-      const a = e.target.closest && e.target.closest('a[href*="demo.k12stack.org"]');
+      const a = e.target.closest && e.target.closest('a[href^="https://demo.k12stack.org"], a[href^="https://app.k12stack.org"]');
       if (!a) return;
       try {
         const url = new URL(a.href);
@@ -52,7 +52,7 @@ export default function ThemeToggle({ className = "" }) {
       type="button"
       onClick={toggle}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className={`inline-flex h-10 w-10 items-center justify-center rounded-sm text-fg-secondary transition-colors hover:bg-surface-subtle hover:text-fg ${className}`}
+      className={`inline-flex h-11 w-11 items-center justify-center rounded-sm text-fg-secondary transition-colors hover:bg-surface-subtle hover:text-fg ${className}`}
     >
       {isDark ? <Sun size={18} strokeWidth={1.75} aria-hidden="true" /> : <Moon size={18} strokeWidth={1.75} aria-hidden="true" />}
     </button>

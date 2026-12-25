@@ -2,7 +2,7 @@ import { SHARE, SITE } from "@/lib/site";
 
 // How anyone can help the project get found: star, follow, share, comment.
 const FOLLOW = SITE.social.filter((s) => s.url);
-const link = "font-semibold underline underline-offset-4";
+const link = "tap font-semibold underline underline-offset-4";
 
 const ASKS = [
   {
@@ -34,7 +34,7 @@ export default function Support() {
         <li key={a.t} className="border-t border-line pt-6">
           <h3 className="text-xl font-semibold text-fg">{a.t}</h3>
           <p className="mt-2 text-fg-secondary">{a.d}</p>
-          <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+          <p className="mt-3 flex flex-wrap gap-x-5 lg:gap-y-2">
             {a.links.map((l) => (
               <a key={l.label} href={l.url} {...(l.url.startsWith("mailto:") ? {} : { target: "_blank", rel: "noopener" })} className={link}>
                 {l.label}

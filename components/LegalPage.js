@@ -13,10 +13,10 @@ export default function LegalPage({ eyebrow, title, updated, intro, sections, ot
 
         <nav aria-label="On this page" className="mt-8 rounded-xl border border-[var(--hairline)] p-5">
           <div className="font-mono text-[0.68rem] tracking-[0.2em] uppercase text-steel-400 mb-3">On this page</div>
-          <ol className="grid sm:grid-cols-2 gap-x-6 gap-y-1.5 text-sm">
+          <ol className="grid sm:grid-cols-2 gap-x-6 lg:gap-y-1.5 text-sm">
             {sections.map((s, i) => (
               <li key={s.id}>
-                <a href={`#${s.id}`} className="text-steel-300 hover:text-accent">
+                <a href={`#${s.id}`} className="tap text-steel-300 hover:text-accent">
                   {i + 1}. {s.title}
                 </a>
               </li>

@@ -1,6 +1,7 @@
 // Guards the owner-only operations console. Nothing else on the site passes through here.
 import { NextResponse } from "next/server";
-import { COOKIE, OPS_PUBLIC, ownerToken } from "@/lib/ops/auth";
+import { COOKIE, OPS_PUBLIC, checkOwner } from "@/lib/ops/auth";
+import { TROUBLE } from "@/lib/ops/words";
 
 export const config = { matcher: ["/ops/:path*", "/ops", "/api/ops/:path*"] };
 
@@ -10,13 +11,16 @@ const VIEW = new Set(["/ops", "/api/ops/data"]);
 
 export async function middleware(req) {
   const { pathname } = req.nextUrl;
+  const open = OPEN.has(pathname) || (OPS_PUBLIC && VIEW.has(pathname) && req.method === "GET");
+  const state = open ? "owner" : await checkOwner(req.cookies.get(COOKIE)?.value);
+  const down = state === "unavailable"; // the sign-in service didn't answer: still shut, but not a refusal
   let res;
-  if (OPEN.has(pathname) || (OPS_PUBLIC && VIEW.has(pathname) && req.method === "GET") || (await ownerToken(req.cookies.get(COOKIE)?.value))) {
+  if (state === "owner") {
     res = NextResponse.next();
   } else if (pathname.startsWith("/api/")) {
-    res = NextResponse.json({ error: "Sign in first." }, { status: 401 });
+    res = NextResponse.json({ error: down ? TROUBLE : "Sign in first." }, { status: down ? 503 : 401 });
   } else {
-    res = NextResponse.redirect(new URL("/ops/login", req.url));
+    res = NextResponse.redirect(new URL(down ? "/ops/login?e=unavailable" : "/ops/login", req.url));
   }
   res.headers.set("X-Robots-Tag", "noindex, nofollow");
   res.headers.set("Cache-Control", "no-store");

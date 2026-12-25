@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import ModeToggle from "./ModeToggle";
 import Scene from "./Scene";
+import { TROUBLE } from "@/lib/ops/words";
 
 const TONE_VAR = { ok: "var(--hud-ok)", warn: "var(--hud-warn)", bad: "var(--hud-bad)", off: "var(--hud-off)" };
 const NAMES = { claude: "Claude", supabase: "Supabase", github: "GitHub", vercel: "Vercel", resend: "Resend" };
@@ -215,13 +216,14 @@ export default function Hud() {
 
       <div>
         {data?.sample ? <p className="ops-banner" role="status">Sample data. This is not your live usage.</p> : null}
+        {!error && data?.ownerUnknown ? <p className="ops-banner" role="status">{TROUBLE}</p> : null}
         {error ? (
           <p className="ops-banner" role="alert">
             {error} {data ? "The numbers below are from " + new Date(data.at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) + "." : "Nothing is wrong with K12 Stack itself."}{" "}
             <button type="button" className="ops-btn" onClick={() => load(false)} disabled={busy}>{busy ? "Trying…" : "Try again"}</button>
           </p>
         ) : null}
-        <div className="ops-main" style={{ marginTop: data?.sample || error ? 16 : 0 }}>
+        <div className="ops-main" style={{ marginTop: data?.sample || error || data?.ownerUnknown ? 16 : 0 }}>
           <div className="ops-col ops-col-left">{left.map((s, i) => <Card key={s.id} s={s} i={i} />)}</div>
           <div className="ops-stage">
             {nodes.length ? <Scene nodes={nodes} score={done} total={gates.length} /> : null}

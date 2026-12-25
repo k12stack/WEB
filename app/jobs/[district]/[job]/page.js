@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getJob, applyUrl, jobPostingLd, shortDate } from "@/lib/jobs";
 import { SITE } from "@/lib/site";
-import { SampleNotice } from "@/components/JobBoard";
+import { SampleNotice, CandidateLink } from "@/components/JobBoard";
+import WorkHere from "@/components/WorkHere";
 
 export async function generateMetadata({ params }) {
   const job = await getJob(params.district, params.job).catch(() => undefined);
@@ -20,6 +21,7 @@ export default async function Job({ params }) {
   const job = await getJob(params.district, params.job);
   if (!job) notFound();
   const url = `https://${SITE.domain}/jobs/${params.district}/${job.job_no}`;
+  const apply = applyUrl(params.district, job.job_no, job.sample), applyWords = job.sample ? "Try the sample application" : "Apply now";
   const facts = [
     ["Campus", job.campus], ["Department", job.department], ["Schedule", job.employment_type + (job.fte && job.fte !== 1 ? ` (${job.fte} FTE)` : "")],
     ["Pay", job.pay], ["School year", job.school_year], ["Starts", shortDate(job.start_date)],
@@ -35,7 +37,7 @@ export default async function Job({ params }) {
       <section className="py-14 md:py-20" style={{ borderTop: `8px solid ${job.color || "#1F4E79"}` }}>
         <div className="wrap">
           <div className="eyebrow mb-4">
-            <Link href="/jobs" className="hover:text-accent">Jobs</Link> · <Link href={`/jobs/${params.district}`} className="hover:text-accent">{job.district}</Link> · {job.job_no}
+            <Link href="/jobs" className="tap hover:text-accent">Jobs</Link> · <Link href={`/jobs/${params.district}`} className="tap hover:text-accent">{job.district}</Link> · {job.job_no}
           </div>
           <h1 className="font-display text-4xl md:text-6xl font-bold max-w-4xl">{job.title}</h1>
           <p className="mt-4 text-xl text-steel-200">{[job.campus, job.employment_type, job.pay].filter(Boolean).join(" · ")}</p>
@@ -45,8 +47,8 @@ export default async function Job({ params }) {
               in the demo, already filled in with a made-up person, and nothing goes to a real school.
             </SampleNotice>
           )}
-          <div className="mt-8 flex flex-wrap gap-3">
-            {job.open ? <a href={applyUrl(params.district, job.job_no)} className="btn btn-primary">{job.sample ? "Try the sample application" : "Apply now"}</a> : <span className="pill">No longer taking applications</span>}
+          <div className="mt-8 flex flex-wrap items-start gap-3">
+            {job.open ? <CandidateLink primary href={apply} sample={job.sample} id="apply-top">{applyWords}</CandidateLink> : <span className="pill">No longer taking applications</span>}
             <Link href={`/jobs/${params.district}`} className="btn btn-ghost">More jobs at {job.district}</Link>
           </div>
         </div>
@@ -62,7 +64,7 @@ export default async function Job({ params }) {
             {job.questions?.length ? ` ${job.questions.length} question${job.questions.length === 1 ? "" : "s"} from the district and` : ""} the Texas
             pre-employment affidavit that every school applicant completes (Texas Education Code §22A.055). The affidavit goes to Human Resources only.
           </p>
-          {job.open && <a href={applyUrl(params.district, job.job_no)} className="btn btn-primary mt-6">{job.sample ? "Try the sample application" : "Apply now"}</a>}
+          {job.open && <div className="mt-6"><CandidateLink primary href={apply} sample={job.sample} id="apply-end">{applyWords}</CandidateLink></div>}
         </article>
         <aside className="space-y-5">
           <dl className="panel p-6 grid grid-cols-[auto_1fr] gap-x-5 gap-y-3">
@@ -74,10 +76,11 @@ export default async function Job({ params }) {
             <div className="panel p-6">
               <h2 className="font-display text-xl font-semibold">About {job.district}</h2>
               <p className="mt-2 text-sm text-steel-300">{job.about}</p>
-              {job.website && <a href={job.website} target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm text-accent">District website</a>}
+              {job.website && <a href={job.website} target="_blank" rel="noreferrer" className="tap mt-3 text-sm text-accent">District website</a>}
             </div>
           )}
         </aside>
+        <WorkHere className="lg:col-span-2" />
       </div>
     </div>
   );

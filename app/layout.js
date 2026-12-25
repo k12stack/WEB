@@ -26,9 +26,8 @@ export const metadata = {
     template: "%s — K12 Stack",
   },
   description: SITE.description,
+  // No title or description here: Next copies each page's own into its link preview, so the two always match.
   openGraph: {
-    title: "K12 Stack — Free Operations Tools for K-12 Districts",
-    description: SITE.description,
     type: "website",
     images: [SHARE_IMAGE],
   },

@@ -9,7 +9,7 @@ While it is public, visitors see a copy of the owner's readings held in the site
 
 ## How sign-in works
 
-`/ops` sends you to Google through the K12 Stack Supabase project. Supabase reports who signed in, and the site lets in only an account whose Google-verified email is the owner's. Anonymous demo visitors, other Google accounts, and email-code sign-ins are refused. A session lasts up to one hour, then you sign in again.
+`/ops` sends you to Google through the K12 Stack Supabase project. Supabase reports who signed in, and the site lets in only an account whose Google-verified email is the owner's. Anonymous demo visitors, other Google accounts, and email-code sign-ins are refused. A session lasts up to one hour, then you sign in again. When the sign-in service itself doesn't answer, the console stays shut and says so: "We're having trouble loading this right now. Your access hasn't changed." That is a third answer, apart from being refused and from a sign-in that wasn't finished.
 
 **One-time setup in Supabase** (Authentication › URL Configuration › Redirect URLs): add `https://www.k12stack.org/ops/callback`. Without it Supabase sends you to the demo after Google instead of back to the console.
 
