@@ -15,6 +15,7 @@ const SECTIONS = [
         list: [
           "We don't sell your information, show ads or use tracking cookies.",
           "The website and the live demo don't ask who you are. Demo data is made up.",
+          "Everybody shares one live demo. Other visitors can see what you type there until it starts over that night, so please don't enter a real person's details.",
           "If you create an account, we keep your name and email from Google or Microsoft so you can sign in, plus what you enter for your organization.",
           "The cloud pilot is not for student records. Districts that need them run K12 Stack on their own servers.",
           "Email hello@k12stack.org to see, correct, export or delete your information.",
@@ -35,7 +36,7 @@ const SECTIONS = [
     title: "What we collect",
     body: [
       "Website. The website has no sign-in, no forms that store data, and no analytics or advertising scripts. Like any website, our host receives standard request information (IP address, browser type, the page requested and the time) to serve pages and protect against abuse. The contact form opens your own email program; we receive only what you choose to send.",
-      "Live demo. When you open the demo, your browser gets an anonymous session so you can work in your own private copy of the demo district. We don't ask for your name or email. Everything in the demo is synthetic. What you type into your copy (a work order title, say) is stored only in that copy.",
+      "Live demo. When you open the demo, your browser gets an anonymous session so you can work in the demo district. We don't ask for your name or email. The demo starts with made-up records only. Everybody shares it: other visitors can see what you type or change there (a work order title, say) until the demo starts over, normally at about 3 AM Central time every night. Please don't enter a real person's name, contact details or records, your own included. The demo refuses many of them, but it can't catch everything. A practice district you set up in the demo is seen only by you.",
       "Accounts. If you sign in with Google or Microsoft, we receive your name, email address, profile picture link and an account identifier from that provider. We never see your Google or Microsoft password.",
       "Organizations. If you create an organization, we store what you and your team enter: the organization's name, its departments and job titles, staff names and work emails, approval rules, settings, and the records you create in the stacks you turn on (for example work orders, vendors, budgets, bookings and projects). Approvals and other actions are recorded in your organization's audit log, with who took them and when.",
       "Messages. If you email us, we keep the message and your address so we can reply.",
@@ -50,7 +51,7 @@ const SECTIONS = [
           "To run the Services: sign you in, keep your organization's records, and show them to the people you allow.",
           "To keep the Services secure: prevent abuse, investigate problems and keep audit records.",
           "To answer your questions and tell you about changes that affect your account.",
-          "To improve K12 Stack, using what you tell us and anonymous, aggregate measures (for example, how many sandboxes are open). We don't read your organization's records to do this.",
+          "To improve K12 Stack, using what you tell us and anonymous, aggregate measures (for example, how many people are trying the demo). We don't read your organization's records to do this.",
         ],
       },
       "We don't sell or rent personal information, use it for advertising, or build profiles of you.",
@@ -96,7 +97,7 @@ const SECTIONS = [
     body: [
       {
         list: [
-          "Demo sandboxes are deleted 7 days after they're created. If you click Start over, nobody can open the old copy again, and it's deleted soon after, usually within half an hour.",
+          "The live demo starts over every night, normally at about 3 AM Central time. From then on visitors can't open what was typed that day, and it's deleted soon after. A practice district is deleted the same way.",
           "Account and organization records are kept while the account or organization is active. When an organization asks us to close it, we delete its records within 30 days, except where we must keep something by law.",
           "Audit log entries are kept as long as the organization's records, so they can't be quietly changed or removed.",
           "Our providers' standard request logs are kept according to their own policies.",
@@ -116,7 +117,7 @@ const SECTIONS = [
     id: "cookies",
     title: "Cookies and local storage",
     body: [
-      "The website uses no cookies of its own. The app stores a sign-in session in your browser's local storage so you stay signed in (or keep your demo sandbox) between visits. In the demo it also keeps the last to-do list you saw, so the page opens quickly next time. Starting over or choosing another person removes that list. The app also remembers the language you choose. If the connection drops while a student is writing an assignment, the words stay in that browser until the school has them or they're deleted. Signing out, or someone else signing in there, removes them. When a teacher opens a class for picture sign-in, that browser keeps a code that shows the class's pictures. The code stops working when the class closes. Clearing your browser's site data signs you out. We don't use tracking or advertising cookies.",
+      "The website uses no cookies of its own. The app stores a sign-in session in your browser's local storage so you stay signed in (or stay the same person in the demo) between visits. In the demo it also keeps the last to-do list you saw, so the page opens quickly next time. Choosing another person removes that list. The app also remembers the language you choose. If the connection drops while a student is writing an assignment, the words stay in that browser until the school has them or they're deleted. Signing out, or someone else signing in there, removes them. When a teacher opens a class for picture sign-in, that browser keeps a code that shows the class's pictures. The code stops working when the class closes. Clearing your browser's site data signs you out. We don't use tracking or advertising cookies.",
     ],
   },
   {

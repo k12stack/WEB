@@ -98,7 +98,7 @@ const EVERYONE = [
   },
   {
     t: "A district getting started",
-    d: "Start with one stack and add more when you're ready. In the demo you can set up a practice district with made-up data, and it's deleted after seven days. Sign-ups for real districts are closed for now.",
+    d: "Start with one stack and add more when you're ready. In the demo you can set up a practice district with made-up data, and it's deleted overnight. Sign-ups for real districts are closed for now.",
   },
   {
     t: "The people who set it up",

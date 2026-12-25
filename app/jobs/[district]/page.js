@@ -39,8 +39,8 @@ export default async function DistrictJobs({ params, searchParams = {} }) {
           <p className="mt-2 text-steel-400">{[d.city, d.state].filter(Boolean).join(", ")}{d.region ? ` · ${d.region}` : ""}</p>
           {d.sample && (
             <SampleNotice className="mt-5">
-              {d.name} is a made-up district and nobody is hiring. Trying the sample application opens your own private copy of it in
-              the K12 Stack demo, where you can also see the application arrive from the hiring manager’s side.
+              {d.name} is a made-up district and nobody is hiring. Trying the sample application opens it in the K12 Stack
+              demo, where you can also see the application arrive from the hiring manager’s side.
             </SampleNotice>
           )}
           {d.about && <p className="mt-5 text-steel-300 max-w-3xl">{d.about}</p>}
