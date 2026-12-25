@@ -22,10 +22,14 @@ export default function Nav() {
     if (!open) return;
     const onKey = (e) => e.key === "Escape" && setOpen(false);
     document.addEventListener("keydown", onKey);
+    // The menu belongs to a narrow window. Widened with it open, the page would stay locked with no menu in sight.
+    const onWide = () => menuRef.current?.getClientRects().length || setOpen(false);
+    window.addEventListener("resize", onWide);
     document.body.style.overflow = "hidden";
     menuRef.current?.querySelector("a")?.focus();
     return () => {
       document.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onWide);
       document.body.style.overflow = "";
     };
   }, [open]);
