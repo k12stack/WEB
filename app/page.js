@@ -106,6 +106,79 @@ const EVERYONE = [
   },
 ];
 
+// The classroom, in two parts: what runs in the demo today, and what is built and switched off. Checked against k12stack/k12-stack
+// at c9e9e499: 0680 to 0686 (the first part), 0683, 0687, 0688, 0690, 0692 and 0694 (the second).
+const CLASSROOM = [
+  {
+    t: "District tests",
+    d: "Write a test once and give it to every class. Results come back by campus, class, TEKS and question, and groups with fewer than five marked papers stay hidden.",
+  },
+  {
+    t: "Master courses",
+    d: "Keep one course that classes follow. When it changes, they get the change, and anything a teacher made their own stays theirs.",
+  },
+  {
+    t: "Group work",
+    d: "Put students in groups, get one piece of work back and grade it once. A student can still get a different score.",
+  },
+  {
+    t: "Falling behind",
+    d: "See which students may need a hand, with the reasons in plain words: work missing or late, a low or falling average, days absent. It makes no risk score and no prediction.",
+  },
+  {
+    t: "Easy for everyone",
+    d: "Before a teacher saves, K12 Stack points out what would help, like words for a picture. Students and families can have class pages read aloud by a voice already on their device.",
+  },
+  {
+    t: "In Spanish",
+    d: "Students and families can switch their pages to Spanish on the website, and teachers can switch Teaching and Learning. What people write stays as they wrote it. A native speaker hasn't checked the Spanish yet.",
+  },
+  {
+    t: "When the connection drops",
+    d: "If a student is writing on a page that's already open, the words stay in that browser. If they pressed Turn it in, the work goes in when there's a connection and that page is open. If they didn't, it isn't turned in. Quizzes and turning in group work need a connection.",
+  },
+];
+
+// What is switched off, and what no district can use yet: five server functions of the classroom release aren't installed
+const CLASSROOM_LATER = [
+  {
+    h: "Built, and off until a district turns it on",
+    p: "Neither of these has been tried in a real district yet.",
+    list: [
+      {
+        t: "Messages across two languages",
+        d: "A teacher and a parent can read each other's messages in English or Spanish, in browsers that can translate on the computer itself. The words aren't sent out, and what was written stays above.",
+      },
+      {
+        t: "Picture sign-in",
+        d: "The youngest classes can open today's work with a picture or a badge, with no email and no password. It stays off until a district turns it on and writes down who at counsel agreed, and K12 Stack can't check that they did. Children can't send in drawings, photos or recordings in a real district yet, because that part of the server isn't installed. The demo shows it with made-up children.",
+      },
+    ],
+  },
+  {
+    h: "Built, and not ready to use yet",
+    p: "No district can use these four yet, whatever its settings say. The parts of K12 Stack's server that run them aren't installed, and none has been tried with another company's service.",
+    list: [
+      {
+        t: "First drafts for teachers",
+        d: "A teacher asks AI for quiz questions, a rubric or feedback, then reads it, changes it and saves it. It uses the district's own key or model, and gives no score. K12 Stack doesn't send a student's work, though anything a teacher types or pastes in is sent.",
+      },
+      {
+        t: "A copy for each student",
+        d: "Once a district connects its own Google or Microsoft account, each student gets a copy of a file. It's kept in the teacher's drive and closes to changes when it's turned in.",
+      },
+      {
+        t: "Keep your student system",
+        d: "Class lists load by themselves each night, and averages go back over OneRoster, so teachers don't type grades twice. No student names are sent. Putting averages in a file doesn't need the missing part.",
+      },
+      {
+        t: "Outside tools",
+        d: "Classes open the learning tools a district approves. A tool gets a made-up code in place of a student's name unless the district allows more. It's built to the LTI 1.3 standard.",
+      },
+    ],
+  },
+];
+
 export default function Home() {
   return (
     <>
@@ -195,8 +268,39 @@ export default function Home() {
       <Showcases />
       <MoreStacks />
 
+      {/* The classroom */}
+      <section id="classroom" className="py-20 md:py-28">
+        <div className="wrap">
+          <h2 className="mb-12 max-w-3xl text-4xl font-bold leading-tight tracking-[-0.02em] text-fg md:text-5xl">
+            The classroom, all in one place.
+          </h2>
+          <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            {CLASSROOM.map((c) => (
+              <div key={c.t} className="border-t border-line pt-6">
+                <h3 className="text-xl font-semibold text-fg">{c.t}</h3>
+                <p className="mt-2 text-fg-secondary">{c.d}</p>
+              </div>
+            ))}
+          </div>
+          {CLASSROOM_LATER.map((g) => (
+            <div key={g.h}>
+              <h3 className="mt-16 max-w-3xl text-2xl font-bold tracking-[-0.01em] text-fg md:text-3xl">{g.h}</h3>
+              <p className="mb-10 mt-3 max-w-3xl text-fg-secondary">{g.p}</p>
+              <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+                {g.list.map((c) => (
+                  <div key={c.t} className="border-t border-line pt-6">
+                    <h4 className="text-xl font-semibold text-fg">{c.t}</h4>
+                    <p className="mt-2 text-fg-secondary">{c.d}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* A place for each person */}
-      <section className="py-20 md:py-28">
+      <section className="border-t border-line py-20 md:py-28">
         <div className="wrap">
           <h2 className="mb-12 max-w-3xl text-4xl font-bold leading-tight tracking-[-0.02em] text-fg md:text-5xl">
             A place for everyone in the district.
