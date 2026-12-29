@@ -608,8 +608,8 @@ export function Showcases() {
               numbers, which are off in every real district until counsel and an outside security review are done.
             </p>
             <div className="mt-8 grid grid-cols-2 gap-6">
-              <Figure label="Requisitions waiting for approval"><CountUp value={FIGURES.finance.waiting} /></Figure>
-              <Figure label="Open purchase orders"><CountUp value={FIGURES.finance.purchaseOrders} /></Figure>
+              <Figure label="Needs the finance chief today"><CountUp value={FIGURES.finance.today} /></Figure>
+              <Figure label="Invoice exceptions to resolve"><CountUp value={FIGURES.finance.exceptions} /></Figure>
             </div>
           </Reveal>
           <Parallax distance={50} className="lg:-mr-48 xl:-mr-72">
