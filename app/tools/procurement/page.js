@@ -2,15 +2,18 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { postBy } from "@/lib/notice";
 
 // Procurement method and timeline planner for Texas school districts.
-// Methods: Tex. Educ. Code 44.031; construction: Tex. Gov't Code ch. 2269;
+// Methods: Tex. Educ. Code 44.031(a), at $100,000 or more since September 1,
+// 2025 (S.B. 1173, 89th Leg., R.S.); construction: Tex. Gov't Code ch. 2269;
 // architects and engineers: Tex. Gov't Code ch. 2254 (Professional Services
 // Procurement Act). Notice: 44.031(g), once a week for at least two weeks
-// before the deadline for responses. Agenda posting: Open Meetings Act,
-// 72 hours before the meeting.
+// before the deadline for responses. Agenda posting: Tex. Gov't Code 551.043(a),
+// three business days before the date of the meeting (lib/notice.js).
 
 const DAY = 86400000;
+const STATE_LIMIT = 100000;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const usd = (n) => (isFinite(n) ? n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }) : "—");
@@ -81,14 +84,20 @@ export default function ProcurementPage() {
   const [open, setOpen] = useState(21);
   const [evalDays, setEvalDays] = useState(14);
   const [packet, setPacket] = useState(10);
+  const [closed, setClosed] = useState([]);
+  const [closing, setClosing] = useState("");
+  const addClosed = () => {
+    setClosed((days) => (days.includes(closing) ? days : [...days, closing].sort()));
+    setClosing("");
+  };
 
   const r = useMemo(() => {
-    const formal = kind === "professional" || kind === "coop" || value >= 50000;
+    const formal = kind === "professional" || kind === "coop" || value >= STATE_LIMIT;
     const advertise = formal && (kind === "goods" || kind === "construction");
     const b = parse(board);
     if (b === null) return { formal, advertise, steps: [] };
-    const posting = b - 3 * DAY;
-    const packetDue = weekdayOnOrBefore(b - packet * DAY);
+    const posting = postBy(b, closed.map(parse));
+    const packetDue = weekdayOnOrBefore(Math.min(b - packet * DAY, posting));
     const opening = weekdayOnOrBefore(packetDue - evalDays * DAY);
     const release = weekdayOnOrBefore(opening - Math.max(open, 14) * DAY);
     const ad2 = weekdayOnOrBefore(opening - 7 * DAY);
@@ -103,12 +112,12 @@ export default function ProcurementPage() {
       steps.push([opening + DAY, kind === "professional" ? "Rank qualifications, then negotiate fee with the top firm" : "Evaluate, check references and confirm budget"]);
     }
     steps.push([packetDue, "Recommendation and agenda item to the board office"]);
-    steps.push([posting, "Board agenda posted (at least 72 hours before the meeting)"]);
+    steps.push([posting, "Last day to post the board agenda (three business days before the meeting)"]);
     steps.push([b, "Board meeting: award or approve"]);
     steps.sort((x, y) => x[0] - y[0]);
     const tight = release < Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate());
     return { formal, advertise, steps, tight };
-  }, [kind, value, board, open, evalDays, packet]);
+  }, [kind, value, board, open, evalDays, packet, closed]);
 
   return (
     <div className="wrap py-14 md:py-20">
@@ -138,6 +147,24 @@ export default function ProcurementPage() {
             <span className="text-sm text-steel-300">Board meeting date</span>
             <input type="date" className="field mt-1.5" value={board} onChange={(e) => setBoard(e.target.value)} />
           </label>
+          <div>
+            <label htmlFor="closed-day" className="block text-sm text-steel-300">Weekdays the district is closed before the meeting (optional)</label>
+            <div className="mt-1.5 flex gap-2">
+              <input id="closed-day" type="date" className="field" value={closing} onChange={(e) => setClosing(e.target.value)} />
+              <button type="button" className="btn btn-ghost" disabled={parse(closing) === null} onClick={addClosed}>Add</button>
+            </div>
+            {closed.length > 0 && (
+              <ul className="mt-2 flex flex-wrap gap-2">
+                {closed.map((day) => (
+                  <li key={day}>
+                    <button type="button" className="btn btn-ghost" onClick={() => setClosed((days) => days.filter((d) => d !== day))} aria-label={"Remove " + fmt(parse(day))}>
+                      {fmt(parse(day))} ×
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
           <div className="grid sm:grid-cols-3 gap-4">
             <Num label="Days open" value={open} onChange={setOpen} suffix="days" />
             <Num label="Evaluation" value={evalDays} onChange={setEvalDays} suffix="days" />
@@ -162,7 +189,7 @@ export default function ProcurementPage() {
               </>
             ) : (
               <p className="mt-2 text-steel-100">
-                Under {usd(50000)} in the aggregate over 12 months, the formal methods in TEC 44.031 do not
+                Under {usd(STATE_LIMIT)} in the aggregate over 12 months, the formal methods in TEC 44.031(a) do not
                 apply. Follow your local policy (quotes, purchase card or approved vendor) and keep the
                 aggregate in mind: splitting a purchase to stay under the threshold is prohibited.
               </p>
@@ -187,8 +214,11 @@ export default function ProcurementPage() {
           </div>
           <p className="text-xs text-steel-400">
             Newspaper notice is required for bids, proposals and requests for qualifications under TEC
-            44.031(g), in the county where the central office is located. Board approval thresholds come
-            from your local policy (CH Local). This planner is a starting point, not legal advice.
+            44.031(g), in the county where the central office is located. The {usd(STATE_LIMIT)} limit is TEC
+            44.031(a) as changed by S.B. 1173, effective September 1, 2025; your local policy (CH Local) may
+            be stricter, and board approval thresholds come from it. The agenda date follows Government Code
+            551.043: three business days, counted Monday to Friday less the closed days you enter. Ask your
+            counsel whether a district holiday counts as a business day. This planner is a starting point, not legal advice.
           </p>
           <button type="button" onClick={() => window.print()} className="btn btn-ghost">Print this page</button>
         </div>
