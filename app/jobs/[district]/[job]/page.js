@@ -60,7 +60,7 @@ export default async function Job({ params }) {
           {job.qualifications && (<><h2 className="mt-10 font-display text-2xl font-semibold">Qualifications</h2>{para(job.qualifications)}</>)}
           <h2 className="mt-10 font-display text-2xl font-semibold">How to apply</h2>
           <p className="mt-3 text-steel-200 leading-relaxed">
-            {job.sample ? "This is what a real application asks for. " : ""}Apply with your K12 Stack profile. You’ll attach {(job.attachments || ["Resume"]).join(", ").toLowerCase()}, list your references, answer
+            {job.sample ? "This is what a real application asks for. " : ""}Apply with your K12 Stack profile. You’ll attach your {(job.attachments || ["Resume"]).join(", ").toLowerCase()}, list your references, answer
             {job.questions?.length ? ` ${job.questions.length} question${job.questions.length === 1 ? "" : "s"} from the district and` : ""} the Texas
             pre-employment affidavit that every school applicant completes (Texas Education Code §22A.055). The affidavit goes to Human Resources only.
           </p>
