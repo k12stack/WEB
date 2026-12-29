@@ -124,7 +124,7 @@ const SECTIONS = [
     id: "security",
     title: "Security",
     body: [
-      "All traffic uses HTTPS. Our database provider encrypts data at rest. Access is limited by organization and role, every write goes through server rules, and each organization's audit log is chained so changes can't be hidden. No system is perfectly secure; if we learn of a breach that affects your information, we'll tell you without unreasonable delay.",
+      "All traffic uses HTTPS. Our database provider encrypts data at rest. Access is limited by organization and role, every write goes through server rules, and each organization's audit log is chained so changes can't be hidden. A district's backups are locked with keys only the district holds before they leave our servers, and they go only to places the district chose and a second person there approved, such as the district's own computer, storage or Google Drive or OneDrive. No system is perfectly secure; if we learn of a breach that affects your information, we'll tell you without unreasonable delay.",
     ],
   },
   {
@@ -159,7 +159,7 @@ export default function Privacy() {
     <LegalPage
       eyebrow="Legal"
       title="Privacy Policy"
-      updated="December 24, 2026"
+      updated="December 29, 2026"
       intro="K12 Stack exists so school districts can own and control their systems and their data. This policy explains, in plain language, what we collect when you use the K12 Stack website, the live demo and the cloud pilot, and what we do with it."
       sections={SECTIONS}
       other={{ href: "/terms", label: "Terms of Service" }}

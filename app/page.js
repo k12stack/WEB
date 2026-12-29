@@ -104,6 +104,10 @@ const EVERYONE = [
     t: "The people who set it up",
     d: "A district keeps at least two System Architects, with the superintendent as a backup, so one person leaving doesn't lock everyone out. They set things up and approve nothing.",
   },
+  {
+    t: "Whoever keeps the district's backups",
+    d: "Each district chooses where its backups go: a district computer that saves them to a USB drive or network folder, storage the district owns, its Google Drive or OneDrive, or a download by hand. Every copy is locked with the district's own key before it leaves, so only the district can open it, and a second person approves each place.",
+  },
 ];
 
 export default function Home() {
