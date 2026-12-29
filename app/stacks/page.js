@@ -81,7 +81,7 @@ function StackCard({ s, featured = false }) {
       {body}
     </a>
   ) : (
-    <div className="panel h-full p-7 flex flex-col opacity-70">{body}</div>
+    <div className="panel h-full p-7 flex flex-col">{body}</div>
   );
 }
 

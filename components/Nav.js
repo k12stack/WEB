@@ -39,31 +39,31 @@ export default function Nav() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-canvas">
       <nav aria-label="Main" className="wrap flex h-16 items-center justify-between">
-        <Link href="/" className="flex items-center text-fg" aria-label="K12 Stack home">
+        <Link href="/" className="flex h-11 min-w-11 items-center text-fg" aria-label="K12 Stack home">
           <Logo className="h-9 w-auto" />
         </Link>
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-1 lg:flex">
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
-              className={`relative rounded-sm px-3 py-2 text-[15px] font-medium transition-colors ${
+              className={`relative inline-flex h-11 items-center rounded-sm px-3 text-[15px] font-medium transition-colors ${
                 isActive(item.href) ? "text-fg" : "text-fg-secondary hover:text-fg"
               }`}
             >
               {item.label}
-              {isActive(item.href) && <span className="absolute inset-x-3 -bottom-[13px] h-0.5 rounded-full bg-brand" aria-hidden />}
+              {isActive(item.href) && <span className="absolute inset-x-3 -bottom-[11px] h-0.5 rounded-full bg-brand" aria-hidden />}
             </Link>
           ))}
           <ThemeToggle className="ml-2" />
-          <a href={CTA.href} target="_blank" rel="noreferrer" className={buttonVariants({ size: "sm", className: "ml-2" })}>
+          <a href={CTA.href} target="_blank" rel="noreferrer" className={buttonVariants({ className: "ml-2" })}>
             {CTA.label}
           </a>
         </div>
 
-        <div className="flex items-center gap-1 md:hidden">
+        <div className="flex items-center gap-1 lg:hidden">
           <ThemeToggle />
           <button
             type="button"
@@ -71,7 +71,7 @@ export default function Nav() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-sm text-fg hover:bg-surface-subtle"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-fg hover:bg-surface-subtle"
           >
             {open ? <X size={20} strokeWidth={1.75} aria-hidden /> : <Menu size={20} strokeWidth={1.75} aria-hidden />}
           </button>
@@ -79,7 +79,7 @@ export default function Nav() {
       </nav>
 
       {open && (
-        <div id="mobile-menu" ref={menuRef} className="border-t border-line bg-canvas shadow-menu md:hidden">
+        <div id="mobile-menu" ref={menuRef} className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-canvas shadow-menu lg:hidden">
           <div className="wrap flex flex-col py-3">
             {NAV.map((item) => (
               <Link

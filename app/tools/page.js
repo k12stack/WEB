@@ -57,7 +57,7 @@ export default function Knowledge() {
       <Reveal delay={160}>
         <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-2">
           {SECTIONS.map(([id, label]) => (
-            <a key={id} href={`#${id}`} className="px-3.5 py-2 rounded-lg border border-[var(--hairline)] text-sm text-steel-300 hover:text-steel-100 hover:border-accent transition-colors">
+            <a key={id} href={`#${id}`} className="inline-flex min-h-[44px] items-center px-3.5 py-2 rounded-lg border border-[var(--hairline)] text-sm text-steel-300 hover:text-steel-100 hover:border-accent transition-colors">
               {label}
             </a>
           ))}
@@ -139,7 +139,7 @@ export default function Knowledge() {
                 </div>
                 <h3 className="mt-3 font-display text-xl font-semibold">{r.rule}</h3>
                 <p className="mt-2 text-sm text-steel-300 flex-1">{r.summary}</p>
-                <a href={r.url} target="_blank" rel="noreferrer" className="mt-4 text-sm text-steel-200 hover:text-accent inline-flex items-center gap-1.5">
+                <a href={r.url} target="_blank" rel="noreferrer" className="mt-4 text-sm text-steel-200 hover:text-accent inline-flex min-h-[44px] items-center gap-1.5 self-start">
                   {r.cite}
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M7 17L17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 </a>

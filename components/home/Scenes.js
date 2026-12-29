@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, Loader2, OctagonX } from "lucide-react";
 import AppWindow, { SCREEN_FOR_STACK } from "@/components/home/AppWindow";
-import { comingStacks, liveStacks, shortName, demoLink } from "@/lib/stacks";
+import { comingStacks, liveStacks, shortName, demoLink, numberWord } from "@/lib/stacks";
+import { FIGURES } from "@/lib/screens";
 import { buttonVariants } from "@/components/ui/button";
 import { DEMO_BUTTON, DEMO_FIRST_PAGE, SHOW_DEMO, SITE } from "@/lib/site";
 
@@ -362,7 +363,7 @@ export function RulesReplay() {
             The rules run themselves.
           </h2>
           <p className="mt-4 text-lg text-fg-secondary">
-            Every requisition runs three checks, in order, before a person ever sees it. When one
+            Every requisition runs {numberWord(CHECK_NAMES.length)} checks, in order, before a person ever sees it. When one
             fails, the system says exactly why and what has to happen next.
           </p>
           <p className="mt-6 text-sm font-semibold text-fg-muted">Replay a real request from the demo district</p>
@@ -373,7 +374,7 @@ export function RulesReplay() {
                 role="tab"
                 aria-selected={i === sel}
                 onClick={() => setSel(i)}
-                className={`rounded-sm border px-3 py-2 text-left text-sm transition-colors ${
+                className={`min-h-[44px] rounded-sm border px-3 py-2 text-left text-sm transition-colors ${
                   i === sel ? "border-brand bg-brand-subtle text-fg" : "border-line bg-surface text-fg-secondary hover:border-line-strong"
                 }`}
               >
@@ -444,6 +445,8 @@ export function RulesReplay() {
 /* ------------------------------------------------------------------ */
 /* Stack showcases: real screens with parallax and figures that count. */
 /* ------------------------------------------------------------------ */
+// The real figure is in the page from the start, so it is right with no script, with reduced motion on and before anyone
+// scrolls to it. The count then runs from halfway up, never from zero: a glance part way through can't read "0".
 function CountUp({ value, prefix = "", suffix = "", decimals = 0 }) {
   const ref = useRef(null);
   const inView = useInView(ref, 0.6);
@@ -460,7 +463,7 @@ function CountUp({ value, prefix = "", suffix = "", decimals = 0 }) {
     const tick = (now) => {
       start ??= now;
       const t = Math.min(1, (now - start) / 1400);
-      setText(fmt(value * (1 - Math.pow(1 - t, 3))));
+      setText(fmt(value * (1 - 0.5 * Math.pow(1 - t, 3))));
       if (t < 1) frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
@@ -552,10 +555,10 @@ export function Showcases() {
             <AppWindow screen="workOrders" />
           </Parallax>
           <div className="mt-10 grid grid-cols-2 gap-6 md:grid-cols-4">
-            <Figure label="Open work orders"><CountUp value={21} /></Figure>
-            <Figure label="Emergency and high priority"><CountUp value={7} /></Figure>
-            <Figure label="Inspections overdue"><CountUp value={4} /></Figure>
-            <Figure label="Campuses scored for condition"><CountUp value={5} /></Figure>
+            <Figure label="Open work orders"><CountUp value={FIGURES.workOrders.open} /></Figure>
+            <Figure label="Emergency and high priority"><CountUp value={FIGURES.workOrders.urgent} /></Figure>
+            <Figure label="Inspections overdue"><CountUp value={FIGURES.workOrders.inspectionsOverdue} /></Figure>
+            <Figure label="Campuses scored for condition"><CountUp value={FIGURES.workOrders.campuses} /></Figure>
           </div>
           <p className="mt-6 text-sm text-fg-muted">
             The pictures and numbers on this page come from a made-up district. Its numbers change from day to
@@ -605,8 +608,8 @@ export function Showcases() {
               numbers, which are off in every real district until counsel and an outside security review are done.
             </p>
             <div className="mt-8 grid grid-cols-2 gap-6">
-              <Figure label="Operating budget"><CountUp value={2.4} prefix="$" suffix="M" decimals={1} /></Figure>
-              <Figure label="Invoices needing action"><CountUp value={7} /></Figure>
+              <Figure label="Requisitions waiting for approval"><CountUp value={FIGURES.finance.waiting} /></Figure>
+              <Figure label="Open purchase orders"><CountUp value={FIGURES.finance.purchaseOrders} /></Figure>
             </div>
           </Reveal>
           <Parallax distance={50} className="lg:-mr-48 xl:-mr-72">
@@ -634,9 +637,9 @@ export function Showcases() {
             </p>
           </Reveal>
           <div className="mx-auto mt-12 grid max-w-3xl grid-cols-3 gap-6 text-center">
-            <Figure label="Authorized by voters"><CountUp value={110} prefix="$" suffix=".0M" /></Figure>
-            <Figure label="Bonds sold"><CountUp value={79} prefix="$" suffix=".0M" /></Figure>
-            <Figure label="Spent so far"><CountUp value={12.6} prefix="$" suffix="M" decimals={1} /></Figure>
+            <Figure label="Authorized by voters"><CountUp value={FIGURES.capital.authorized} prefix="$" suffix="M" decimals={1} /></Figure>
+            <Figure label="Bonds sold"><CountUp value={FIGURES.capital.sold} prefix="$" suffix="M" decimals={1} /></Figure>
+            <Figure label="Spent so far"><CountUp value={FIGURES.capital.spent} prefix="$" suffix="M" decimals={1} /></Figure>
           </div>
           <Parallax distance={50} className="mx-auto mt-12 max-w-[1000px]">
             <AppWindow screen="capital" />
@@ -673,8 +676,8 @@ export function Showcases() {
               pay plan, and checks each year of service before it counts.
             </p>
             <div className="mt-8 grid grid-cols-2 gap-6">
-              <Figure label="Credentials expiring"><CountUp value={7} /></Figure>
-              <Figure label="Missing a required certificate"><CountUp value={2} /></Figure>
+              <Figure label="Credentials expiring"><CountUp value={FIGURES.hr.expiring} /></Figure>
+              <Figure label="Missing a required certificate"><CountUp value={FIGURES.hr.missing} /></Figure>
             </div>
           </Reveal>
         </div>
@@ -703,7 +706,7 @@ export function MoreStacks() {
             {liveStacks().length} stacks, one set of records.
           </h2>
           <p className="mt-4 text-lg text-fg-secondary">
-            Those are four of them. Here are the other {rest.length}{SHOW_DEMO ? ", each open in the demo right now" : ", all in the same repository"}.
+            Those are {numberWord(liveStacks().length - rest.length)} of them. Here are the other {rest.length}{SHOW_DEMO ? ", each open in the demo right now" : ", all in the same repository"}.
           </p>
         </Reveal>
         {/* A stack with a picture takes the whole row, words beside its own screen, so no picture sits next to

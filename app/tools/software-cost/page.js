@@ -70,7 +70,7 @@ export default function SoftwareCostPage() {
   return (
     <div className="wrap py-14 md:py-20">
       <div className="text-sm text-steel-400 font-mono">
-        <Link href="/tools" className="hover:text-accent">Knowledge Stack</Link>
+        <Link href="/tools" className="tap hover:text-accent">Knowledge</Link>
         <span className="mx-2 opacity-50" aria-hidden="true">/</span>
         <span className="text-steel-200">Software true cost</span>
       </div>
@@ -96,23 +96,23 @@ export default function SoftwareCostPage() {
             {rows.map((x) => (
               <tr key={x.id} className="border-t border-[var(--hairline)]">
                 <td className="py-2 pr-3">
-                  <input className="field" value={x.name} placeholder="System name" onChange={(e) => update(x.id, "name", e.target.value)} />
+                  <input className="field" aria-label="System" value={x.name} placeholder="System name" onChange={(e) => update(x.id, "name", e.target.value)} />
                 </td>
                 <td className="py-2 pr-3">
-                  <select className="field" value={x.area} onChange={(e) => update(x.id, "area", e.target.value)}>
+                  <select className="field" aria-label="Area" value={x.area} onChange={(e) => update(x.id, "area", e.target.value)}>
                     {AREAS.map((a) => (
                       <option key={a}>{a}</option>
                     ))}
                   </select>
                 </td>
                 <td className="py-2 pr-3 w-40">
-                  <input type="number" step={1000} className="field" value={x.cost} onChange={(e) => update(x.id, "cost", parseFloat(e.target.value) || 0)} />
+                  <input type="number" step={1000} className="field" aria-label="Annual cost in dollars" value={x.cost} onChange={(e) => update(x.id, "cost", parseFloat(e.target.value) || 0)} />
                 </td>
                 <td className="py-2 pr-3 w-28">
-                  <input type="number" step={0.5} className="field" value={x.esc} onChange={(e) => update(x.id, "esc", parseFloat(e.target.value) || 0)} />
+                  <input type="number" step={0.5} className="field" aria-label="Yearly price increase, percent" value={x.esc} onChange={(e) => update(x.id, "esc", parseFloat(e.target.value) || 0)} />
                 </td>
                 <td className="py-2 text-right">
-                  <button type="button" onClick={() => remove(x.id)} className="text-steel-400 hover:text-accent" aria-label="Remove row">Remove</button>
+                  <button type="button" onClick={() => remove(x.id)} className="tap text-steel-400 hover:text-accent" aria-label={`Remove ${x.name || "this system"}`}>Remove</button>
                 </td>
               </tr>
             ))}

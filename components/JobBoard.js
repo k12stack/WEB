@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CATEGORIES, TYPES, PAGE_SIZE, shortDate } from "@/lib/jobs";
+import { CATEGORIES, TYPES, PAGE_SIZE, shortDate, hostNote } from "@/lib/jobs";
 
 // The search form is a plain GET form: it works without JavaScript, every search has its own
 // link, and the results are rendered on the server for search engines.
@@ -7,7 +7,7 @@ export function SearchForm({ action = "/jobs", params = {}, facets = {}, showDis
   const cats = facets.categories || {};
   const types = facets.types || {};
   const districts = facets.districts || [];
-  const field = "w-full rounded-lg border border-[var(--hairline-strong)] bg-transparent px-3.5 py-3 text-base text-steel-100 focus:outline-none focus:border-accent";
+  const field = "w-full min-h-[50px] rounded-lg border border-[var(--hairline-strong)] bg-transparent px-3.5 py-3 text-base text-steel-100 focus:outline-none focus:border-accent";
   return (
     <form action={action} method="get" role="search" className="panel p-5 md:p-6 grid gap-4 md:grid-cols-[2fr_1fr_1fr_auto] items-end">
       <label className="block">
@@ -44,7 +44,7 @@ export function SearchForm({ action = "/jobs", params = {}, facets = {}, showDis
           </select>
         </label>
       )}
-      <button type="submit" className="btn btn-primary justify-center h-[50px]">Search</button>
+      <button type="submit" className="btn btn-primary justify-center min-h-[50px]">Search</button>
       {showDistrict && (
         <div className="md:col-span-4 flex flex-wrap gap-2" aria-label="Schedule">
           <Chip href={qs(action, params, { type: "" })} on={!params.type}>Any schedule</Chip>
@@ -59,7 +59,7 @@ export function SearchForm({ action = "/jobs", params = {}, facets = {}, showDis
 
 function Chip({ href, on, children }) {
   return (
-    <Link href={href} className={`px-3.5 py-2 rounded-lg border text-sm transition-colors ${on ? "border-accent text-steel-100" : "border-[var(--hairline)] text-steel-300 hover:text-steel-100 hover:border-accent"}`} aria-current={on ? "true" : undefined}>
+    <Link href={href} className={`inline-flex min-h-[44px] items-center px-3.5 py-2 rounded-lg border text-sm transition-colors ${on ? "border-accent text-steel-100" : "border-[var(--hairline)] text-steel-300 hover:text-steel-100 hover:border-accent"}`} aria-current={on ? "true" : undefined}>
       {children}
     </Link>
   );
@@ -83,8 +83,15 @@ export function SampleNotice({ children, className = "" }) {
   );
 }
 
-// "3 sample jobs" while only the demo district posts, "12 jobs" once real ones are on the board
-export const jobsLabel = (total, jobs) => `${total} ${jobs.length && jobs.every((j) => j.sample) ? "sample " : ""}${total === 1 ? "job" : "jobs"}`;
+// A link that leaves for the app (real jobs) or the demo (sample jobs), with the address it opens written under it.
+export function CandidateLink({ href, sample, id, primary = false, children }) {
+  return (
+    <span className="inline-flex max-w-full flex-col items-start gap-1.5">
+      <a href={href} aria-describedby={id} className={`btn ${primary ? "btn-primary" : "btn-ghost"}`}>{children}</a>
+      <span id={id} className="text-sm text-steel-400">{hostNote(sample)}</span>
+    </span>
+  );
+}
 
 export function JobCard({ job }) {
   const facts = [job.campus, job.employment_type, job.pay].filter(Boolean);
@@ -131,9 +138,5 @@ export function Unavailable({ children = "The job board isn’t answering right 
 }
 
 export function Offline() {
-  return (
-    <div className="panel p-6 text-steel-300">
-      The job board isn’t connected yet. Set <code>SUPABASE_URL</code> and <code>SUPABASE_PUBLISHABLE_KEY</code> for this site in Vercel.
-    </div>
-  );
+  return <div role="alert" className="panel p-6 text-steel-300">The job board is not set up on this site yet. Tell your technology office.</div>;
 }
