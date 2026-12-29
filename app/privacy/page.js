@@ -124,7 +124,7 @@ const SECTIONS = [
     id: "security",
     title: "Security",
     body: [
-      "All traffic uses HTTPS. Our database provider encrypts data at rest. Access is limited by organization and role, every write goes through server rules, and each organization's audit log is chained so changes can't be hidden. A district's backups are locked with keys only the district holds before they leave our servers, and they go only to places the district chose and a second person there approved, such as the district's own computer, storage or Google Drive or OneDrive. No system is perfectly secure; if we learn of a breach that affects your information, we'll tell you without unreasonable delay.",
+      "All traffic uses HTTPS. Our database provider encrypts data at rest. Access is limited by organization and role, every write goes through server rules, and each organization's audit log is chained so changes can't be hidden. A district's backups are locked with keys only the district holds before they leave our servers. They go only to places the district set up and a second person there approved, such as the district's own computer or storage, or to the district staff allowed to download them. No system is perfectly secure; if we learn of a breach that affects your information, we'll tell you without unreasonable delay.",
     ],
   },
   {
