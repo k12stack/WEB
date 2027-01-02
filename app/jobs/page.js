@@ -32,7 +32,7 @@ export default async function Jobs({ searchParams = {} }) {
       <div className="eyebrow mb-4">Jobs</div>
       <h1 className="font-display text-4xl md:text-6xl font-bold max-w-3xl">Work where students come first.</h1>
       <p className="mt-5 text-lg text-steel-300 max-w-2xl">
-        Every opening at every district on K12 Stack, in one search. Build your profile once, apply to any district in
+        Openings from the districts on K12 Stack, in one search. Build your profile once, apply to any district in
         minutes, and see where each application stands.
       </p>
       <div className="mt-6 flex flex-wrap items-start gap-3">
