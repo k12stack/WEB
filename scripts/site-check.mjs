@@ -71,7 +71,7 @@ const linksIn = (html, words) => [...html.matchAll(/<a\b[^>]*href="([^"]*)"[^>]*
 const get = async (path, init) => { const res = await fetch(base + path, init); return { res, html: await res.text() }; };
 
 // Each page's title, without the site's name at the end
-const TITLES = { "/": "K12 Stack — Free Operations Tools for K-12 Districts", "/stacks": "The Stackverse", "/jobs": "School jobs in one place", "/jobs/districts": "Districts on the job board",
+const TITLES = { "/": "K12 Stack — Custom Software Solutions for Every Aspect of K12 Education", "/stacks": "The Stackverse", "/jobs": "School jobs in one place", "/jobs/districts": "Districts on the job board",
   "/jobs/demo": "Sample jobs at Demo ISD", "/jobs/demo/J-2026-0004": "Sample posting: Paraprofessional at Demo ISD", "/tools": "Knowledge — Free Tools, Templates and Texas References",
   "/tools/software-cost": "Software True-Cost Calculator", "/tools/procurement": "Procurement Method and Timeline Planner", "/tools/public-information": "Public Information Deadline Calculator",
   "/tools/resources": "Resource Library", "/community": "Community — Tell Us What's Broken", "/about": "About us: technology districts own", "/contact": "Contact us", "/terms": "Terms of Service",
