@@ -46,7 +46,7 @@ function StackCard({ s, featured = false }) {
   const body = (
     <>
       <div className="flex items-center justify-between">
-        <span className={`pill ${live ? "pill-live" : "pill-progress"}`}>{live ? (SHOW_DEMO ? "Live demo" : "Built") : "Coming soon"}</span>
+        <span className={`pill ${live ? "pill-live" : "pill-progress"}`}>{live ? "Try in demo" : "Coming soon"}</span>
       </div>
       <h3 className={`mt-4 font-display font-semibold ${featured ? "text-3xl" : "text-xl"}`}>{s.name}</h3>
       {SCREENS[SCREEN_FOR_STACK[s.id]] && (
@@ -155,7 +155,7 @@ export default function Stacks() {
               <p className="mt-4 text-steel-300">
                 Every stack on this page is in one repository. Fork it or download it, run it on your own
                 servers and change what you need. The code comes with a made-up district to test with. It&rsquo;s
-                still in development, so don&rsquo;t load real records yet.
+                a seed, built to keep growing — download it and customize it for your own use, and test with made-up data, not real records.
               </p>
             )}
             {SHOW_DEMO && <p className="mt-4 text-steel-300">

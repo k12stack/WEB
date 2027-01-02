@@ -25,7 +25,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const HERO_LAYERS = [
   { screen: "core", label: "Core", rest: -46, open: -12, scale: 0.9 },
   { screen: "finance", label: "Business and Finance", rest: -23, open: -6, scale: 0.95 },
-  { screen: "capital", label: "Capital Projects", rest: 0, open: 0, scale: 1 },
+  { screen: "capital", label: "Project Management", rest: 0, open: 0, scale: 1 },
 ];
 const layerTransform = (l, q) => `translateY(${lerp(l.rest, l.open, q)}%) scale(${l.scale})`;
 const stackTransform = (q) => `rotateX(${lerp(20, 0, q)}deg) scale(${lerp(0.92, 1, q)})`;
@@ -62,7 +62,7 @@ export function Hero() {
     <section ref={section} className="relative overflow-hidden border-b border-line">
       <div className="wrap pt-12 text-center md:pt-16">
         <p className="k-rise text-[15px] font-semibold text-brand" style={{ "--k-y": "12px" }}>
-          Free, open-source operations software for public schools
+          Custom software solutions for every aspect of K12 education
         </p>
         <h1 className="mx-auto mt-4 max-w-4xl text-[clamp(2.75rem,6.4vw,4.75rem)] font-bold leading-[1.02] tracking-[-0.03em] text-fg">
           {["Invest in students,", "not systems."].map((line, i) => (
@@ -535,7 +535,7 @@ export function Showcases() {
         <div className="wrap">
           <Reveal className="grid gap-6 md:grid-cols-2 md:items-end">
             <div>
-              <div className="text-[15px] font-semibold text-brand">Facilities and maintenance</div>
+              <div className="text-[15px] font-semibold text-brand">Work Order Stack</div>
               <h2 className="mt-2 text-4xl font-bold leading-tight tracking-[-0.02em] text-fg md:text-5xl">
                 Every building, every deadline, in one view.
               </h2>
@@ -571,7 +571,7 @@ export function Showcases() {
       <section className="overflow-hidden bg-surface-subtle py-20 md:py-28">
         <div className="wrap grid items-center gap-12 lg:grid-cols-[0.75fr_1.25fr]">
           <Reveal>
-            <div className="text-[15px] font-semibold text-brand">Business and finance</div>
+            <div className="text-[15px] font-semibold text-brand">Business and Finance Stack</div>
             <h2 className="mt-2 text-4xl font-bold leading-tight tracking-[-0.02em] text-fg md:text-5xl">
               Purchasing that checks itself against the law.
             </h2>
@@ -622,7 +622,7 @@ export function Showcases() {
       <section className="overflow-hidden py-20 md:py-28">
         <div className="wrap">
           <Reveal className="mx-auto max-w-3xl text-center">
-            <div className="text-[15px] font-semibold text-brand">Capital projects and bonds</div>
+            <div className="text-[15px] font-semibold text-brand">Project Management Stack</div>
             <h2 className="mt-2 text-4xl font-bold leading-tight tracking-[-0.02em] text-fg md:text-5xl">
               Show voters where the bond money went.
             </h2>
@@ -654,7 +654,7 @@ export function Showcases() {
             <AppWindow screen="hr" sizes="(min-width: 1024px) 860px, 170vw" />
           </Parallax>
           <Reveal className="order-1 lg:order-2">
-            <div className="text-[15px] font-semibold text-brand">Human resources</div>
+            <div className="text-[15px] font-semibold text-brand">Human Resource Stack</div>
             <h2 className="mt-2 text-4xl font-bold leading-tight tracking-[-0.02em] text-fg md:text-5xl">
               Know who's certified before the first bell.
             </h2>

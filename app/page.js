@@ -16,7 +16,7 @@ import {
 const PROBLEMS = [
   {
     t: "Rented, not owned",
-    d: "Most districts lease their operations software year after year. Prices rise, contracts renew, and the district never owns what it pays for.",
+    d: "Most districts lease their software year after year. Prices rise, contracts renew, and the district never owns what it pays for.",
   },
   {
     t: "A dozen systems that don't talk",
@@ -63,8 +63,8 @@ const BELIEFS = [
     d: "Open code the district can run, change and keep. No per-seat license and no lock-in. The data stays the district's.",
   },
   {
-    t: "Built by the people who run operations",
-    d: "Designed by school operations leaders around the work as it really happens: the approvals, the audits and the board meeting.",
+    t: "Built by the people who run schools",
+    d: "Designed by school leaders around the work as it really happens: the approvals, the audits and the board meeting.",
   },
   {
     t: "Your district decides who runs each part",
@@ -98,7 +98,7 @@ const EVERYONE = [
   },
   {
     t: "A district getting started",
-    d: "Start with one stack and add more when you're ready. In the demo you can set up a practice district with made-up data, and it's deleted overnight. Sign-ups for real districts are closed for now.",
+    d: "Start with one stack and add more when you're ready. In the demo you can set up a practice district with made-up data, and it's private to you and deleted after seven days. The shared demo is different: everybody shares it and it starts over every night at 3 AM Central, so don't type real details there. Sign-ups for real districts are closed for now.",
   },
   {
     t: "The people who set it up",
@@ -307,7 +307,7 @@ export default function Home() {
                 </h2>
                 <p className="mx-auto mt-5 max-w-xl text-fg-secondary">
                   No sign-up and no sales call. Fork or download the code, run it on your own servers and change
-                  what you need. It&rsquo;s still in development, so test with made-up data, not real records.
+                  what you need. K12 Stack is a seed — free, open source, and built to keep growing. Download it and customize it for your own use, and test with made-up data, not real records.
                 </p>
                 <div className="mt-8 flex flex-wrap justify-center gap-3">
                   <a href={SITE.githubRepoUrl} target="_blank" rel="noopener" className={buttonVariants({ size: "lg" })}>

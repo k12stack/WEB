@@ -7,12 +7,12 @@ import { GROUPS, stacksIn, liveStacks, comingStacks, shortName, listOf, numberWo
 export const metadata = {
   title: "About us: technology districts own",
   description:
-    "K12 Stack builds free, open operations software that school districts own, control, and shape. Our mission, the stack model, how a district decides who runs each stack, and where we're going.",
+    "K12 Stack builds custom software solutions for every aspect of K12 education — free, open source, and owned, controlled, and shaped by school districts. A seed, built to keep growing. Our mission, the stack model, how a district decides who runs each stack, and where we're going.",
 };
 
 const PRINCIPLES = [
   { t: "Districts own it", d: "No license you rent forever. K12 Stack is free and open source under the AGPL-3.0 license, and every line is on GitHub. Your data and your systems stay yours." },
-  { t: "Built for operations", d: "Business and finance, facilities, rentals, construction, people, classrooms and student records, technology, governance and communications. The unglamorous work that keeps schools open every single day." },
+  { t: "Built for every aspect of K12 education", d: "Business and finance, facilities, rentals, construction, people, classrooms and student records, technology, governance and communications. The unglamorous work that keeps schools open every single day." },
   { t: "Integrated, not bolted on", d: "Each stack speaks to the others through shared records and events. One cohesive platform instead of a dozen disconnected vendors and manual workarounds." },
   { t: "Free where it counts", d: "Public dollars are scarce. The tools that help you stretch them shouldn't cost a fortune to access." },
 ];
@@ -29,7 +29,7 @@ const LINKS = [
 // Stack names and statuses come from the demo's stack list, so this can't fall behind it.
 const ROADMAP = [
   {
-    when: "Live now",
+    when: "Try in demo now",
     tone: "live",
     items: [
       "Core Stack: people, org chart, approval paths, settings, bulk import and the audit log",
@@ -143,7 +143,7 @@ export default function About() {
                 {stacksIn(g.id).map((s) => (
                   <li key={s.id} className="flex items-center justify-between gap-3 text-sm">
                     <span className="text-steel-200">{s.name}</span>
-                    <span className={`pill ${s.live ? "pill-live" : "pill-progress"}`}>{s.live ? "Live" : "Coming soon"}</span>
+                    <span className={`pill ${s.live ? "pill-live" : "pill-progress"}`}>{s.live ? "Try in demo" : "Coming soon"}</span>
                   </li>
                 ))}
               </ul>
