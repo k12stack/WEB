@@ -16,7 +16,7 @@ export default function Footer() {
           </div>
           <p className="mt-3 text-steel-300 max-w-sm">{SITE.tagline}</p>
           <p className="mt-4 text-sm text-steel-400 max-w-sm">
-            Free, open-source operations software that K-12 school districts own. Built by operators, for operators.
+            Custom software solutions for every aspect of K12 education. Free + open source. Districts own it. Invest in students, not systems.
           </p>
         </div>
 

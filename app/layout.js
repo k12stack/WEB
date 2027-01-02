@@ -22,7 +22,7 @@ const SHARE_IMAGE = {
 export const metadata = {
   metadataBase: new URL(`https://${SITE.domain}`),
   title: {
-    default: "K12 Stack — Free Operations Tools for K-12 Districts",
+    default: "K12 Stack — Custom Software Solutions for Every Aspect of K12 Education",
     template: "%s — K12 Stack",
   },
   description: SITE.description,
